@@ -2,7 +2,7 @@
 Last updated: 2026-11-28 by Codex
 
 ## Current focus
-Sequential figure review is active on branch `figure-review-2026-11-28`, beginning with Figure 1. One manually editable notebook now exists for every main figure in `notebooks/paper_figures/`. Figure 1 recomputes from canonical trial tables; Figures 2–7 mirror the current plotting code and identify versioned fit/simulation/bootstrap dependencies. Figures 5–7 keep alternatives inside one notebook. All seven executed successfully without refitting decision models. Report: `reports/2026-11-28-all-figure-notebooks.md`. Plan: `plans/2026-11-28-figure-by-figure-review.md`.
+Sequential figure review is active on branch `figure-review-2026-11-28`, beginning with Figure 1. One manually editable notebook now exists for every main figure in `notebooks/paper_figures/`. The suite includes 28 independent subfigure export cells: live panels save editable-text SVG plus directly rendered 600-dpi PNG; Figure 3 preserves its native SVG/PNG assembly artifacts. All seven executed successfully without refitting decision models. Reports: `reports/2026-11-28-individual-panel-exports.md` and `reports/2026-11-28-all-figure-notebooks.md`. Plan: `plans/2026-11-28-figure-by-figure-review.md`.
 
 Figure-by-figure review will now use the author-approved framework in `reports/2026-11-28-figure-review-framework.md`: descriptive logistic fits only for behavioral psychometrics; direct model predictions for DDM panels; fit-domain-specific winners; explicit N/filtering; temporal attenuation without uniquely claiming leak; and unresolved pulse mismatch shown as a model constraint.
 
@@ -160,6 +160,7 @@ Primary paper question: integration versus extrema detection; primacy secondary,
   (3.3 confirmed the strict model); next: guess-bias fits, fit quality, gate 1 first pass, recovery (jobs running)
 
 ## Recent reports (newest first, keep about 10)
+- reports/2026-11-28-individual-panel-exports.md : All seven figure notebooks now provide 28 independent, revisioned PNG/SVG panel exports; 24 live panels render directly at 600 dpi.
 - reports/2026-11-28-all-figure-notebooks.md : Seven editable figure notebooks execute successfully; variants remain within Figures 5–7 and exports are non-overwriting.
 - reports/2026-11-28-direct-data-figure-notebook.md : Figure 1 notebook now recomputes from canonical trials; accepted summaries match and stale-CSV/OpenCV dependency issues are removed
 - reports/2026-11-28-figure-review-framework.md : fixed standards for figure review, model-domain labels, direct predictions, support, and pulse-claim scope
@@ -241,6 +242,7 @@ Primary paper question: integration versus extrema detection; primacy secondary,
 - reports/2026-11-13-pulse-weight-signatures.md : free pulse weights (shared / per time) raise PSUIM6/7 early effect only to 6.5-7.5 pp (data 15.5 / 13.5); best early chi2 74.6, worse than normalized UGM no sv; BIC +274 to +907
 
 ## Known issues
+- Figure 3 remains an assembly notebook: its four individual panel cells copy native vector SVG and 240–300 dpi PNG artifacts without resampling. Prefer SVG for publication or rebuild panels directly during Figure 3 review. See reports/2026-11-28-individual-panel-exports.md.
 - The remaining early low-coherence pulse mismatch is not rescued by pulse weighting, primacy/leak variants, informed guesses, choice-likelihood reweighting, or the transient high-pass channel. Treat it as a model limitation/constraint rather than evidence for an identified missing mechanism. See reports/2026-11-28-transient-channel-results.md.
 - Choice–RT Pareto sweep is complete. Weighted objectives/BIC remain incomparable; common weight-1 rescoring shows no moderate-weight rescue. Choice-only conditional-RT terms can be zero in sparse cells, but fixed simulations independently show catastrophic RT/nonresponse failure. See reports/2026-11-27-choice-rt-pareto-results.md.
 - Figure 7 panel A uses matched fit-browser summaries and is not the exact final Figure 4A trial table; B/C use the exact Figure 4C/4D estimators. Keep panel-specific populations explicit. Two-seed model bands are simulation stability only.
@@ -278,6 +280,7 @@ Primary paper question: integration versus extrema detection; primacy secondary,
 - Screen geometry not corrected in ME (ME methods §3.7).
 
 ## Decisions
+- 2026-11-28: Use independent revision-tagged panel cells as the manual figure-editing workflow; live panels export directly at 600 dpi and editable-text SVG, with no implicit overwrite. See reports/2026-11-28-individual-panel-exports.md.
 - 2026-11-28: Review figures against the corrected accumulation/pulse framework; do not revert to the older unqualified “confirmed primacy/leaky+urgency winner” summary. See reports/2026-11-28-figure-review-framework.md.
 - 2026-11-28: Retain `pulse_norm_ugm_no_sv`; the transient high-pass family fails A/A2 and does not replace the Figure 6/7 pulse-only winner. See reports/2026-11-28-transient-channel-results.md.
 - 2026-11-27: Retain the weight-1 normalized UGM/no-sv pulse model; weighted refits are supplementary/internal diagnostics, not replacement models. See reports/2026-11-27-choice-rt-pareto-results.md.
