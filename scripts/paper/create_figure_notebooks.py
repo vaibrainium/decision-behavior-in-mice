@@ -59,7 +59,9 @@ def notebook(cells: list[dict], sources: list[str]) -> dict:
     }
 
 
-def script_source(relative_path: str) -> str:
+def script_source(
+    relative_path: str, replacements: dict[str, str] | None = None
+) -> str:
     """Return source without its terminal command-line guard."""
     text = (ROOT / relative_path).read_text()
     lines = text.splitlines(keepends=True)
@@ -67,7 +69,12 @@ def script_source(relative_path: str) -> str:
         if line.startswith("if __name__"):
             lines = lines[:index]
             break
-    return "".join(lines).rstrip() + "\n"
+    text = "".join(lines)
+    for old, new in (replacements or {}).items():
+        if old not in text:
+            raise ValueError(f"Notebook capture hook not found in {relative_path}: {old!r}")
+        text = text.replace(old, new, 1)
+    return text.rstrip() + "\n"
 
 
 SETUP = """from pathlib import Path
@@ -95,7 +102,43 @@ BASE = ROOT / 'dissemination/paper_accumulation/draft_2026-11-15'
 EXPORT_ROOT = BASE / 'notebook_exports'
 EXPORT_ROOT.mkdir(parents=True, exist_ok=True)
 assert processed_dir.exists(), processed_dir
+
+from scripts.paper.notebook_panel_export import export_panel, copy_panel_artifacts
 """
+
+
+def panel_export_cells(
+    *,
+    figure_expression: str,
+    output_expression: str,
+    prefix: str,
+    panels: list[tuple],
+) -> list[dict]:
+    cells: list[dict] = []
+    for panel in panels:
+        label, bounds, *options = panel
+        hide_axes_expression = options[0] if options else "None"
+        hide_artists_expression = options[1] if len(options) > 1 else "None"
+        variable = f"PANEL_{prefix}_{label}_REVISION".upper().replace("-", "_")
+        cells.extend(
+            [
+                markdown(f"### Panel {label} — export PNG and SVG"),
+                code(
+                    f"""{variable} = 'v1'  # change this tag for the next revision
+panel_{label.lower()} = export_panel(
+    {figure_expression}, {bounds!r},
+    {output_expression} / 'panels' / f'{prefix}_{label}_{{{variable}}}',
+    png_dpi=600,
+    hide_axes={hide_axes_expression},
+    hide_artists={hide_artists_expression},
+)
+display(IPythonImage(filename=str(panel_{label.lower()}['png'])))
+print(panel_{label.lower()}['svg'])
+"""
+                ),
+            ]
+        )
+    return cells
 
 
 def runner(script: str, arguments: str, image: str, output_expression: str) -> str:
@@ -132,10 +175,27 @@ Exports are isolated from accepted artwork and never overwritten. Change `RUN_TA
         markdown("""## Editable plotting source
 
 This is a notebook snapshot of `scripts/paper/figure2_models.py`. Its generated coordinates and comparison table are provenance outputs."""),
-        code(script_source(source), tags=["figure-source", "editable"]),
+        code(
+            script_source(
+                source,
+                {"        plt.close(fig)\n": "        globals()['_NOTEBOOK_FIG_2'] = fig\n        plt.close(fig)\n"},
+            ),
+            tags=["figure-source", "editable"],
+        ),
         markdown("## Render and preview"),
         code(runner(source, "['--output', str(OUTPUT)]", "figure2.png", "OUTPUT")),
     ]
+    cells.append(markdown("""## Export individual subfigures
+
+Each cell saves one independently tagged panel as editable-text SVG and a directly rendered 600-dpi PNG. Bounds are normalized figure coordinates and can be adjusted in that panel's cell."""))
+    cells.extend(
+        panel_export_cells(
+            figure_expression="_NOTEBOOK_FIG_2",
+            output_expression="OUTPUT",
+            prefix="figure02",
+            panels=[("A", [0.02, 0.33, 0.97, 0.63]), ("B", [0.02, 0.0, 0.97, 0.32])],
+        )
+    )
     return "figure02_control_models.ipynb", notebook(cells, [source])
 
 
@@ -166,6 +226,32 @@ Edit `positions` and the canvas dimensions in `main()` to rearrange panels. Sour
             "OUTPUT",
         )),
     ]
+    cells.append(markdown("""## Export individual subfigures
+
+Figure 3 is currently assembled from native panel artifacts. Each cell copies the original SVG and PNG pair without raster resampling. The SVG remains the publication vector source; PNGs retain their native pixel dimensions and 240–300 dpi metadata. When a panel is rebuilt directly in this notebook, replace its copy cell with `export_panel(...)`."""))
+    panel_sources = {
+        "A": "DRAFT / PANELS['D']",
+        "B": "DRAFT / PANELS[DISPLAY_ALTERNATIVE]",
+        "C": "MODEL_FIT_STEM",
+        "D": "DRAFT / PANELS['C']",
+    }
+    for label, source_expression in panel_sources.items():
+        variable = f"PANEL_FIGURE03_{label}_REVISION"
+        cells.extend(
+            [
+                markdown(f"### Panel {label} — export native PNG and SVG"),
+                code(
+                    f"""{variable} = 'v1'  # change this tag for the next revision
+panel_{label.lower()} = copy_panel_artifacts(
+    {source_expression},
+    OUTPUT / 'panels' / f'figure03_{label}_{{{variable}}}',
+)
+display(IPythonImage(filename=str(panel_{label.lower()}['png'])))
+print(panel_{label.lower()}['svg'])
+"""
+                ),
+            ]
+        )
     return "figure03_control_results.ipynb", notebook(cells, [source])
 
 
@@ -190,7 +276,13 @@ for _path in (PREVIOUS, TIMING, INTERACTION, EXPONENTIAL):
         markdown("""## Editable plotting and assembly source
 
 The CSVs loaded below are versioned analysis artifacts (fit estimates/bootstrap summaries), not transient display exports. Every selected source is hashed in the figure manifest."""),
-        code(script_source(source), tags=["figure-source", "editable"]),
+        code(
+            script_source(
+                source,
+                {"        plt.close(fig)\n": "        globals()['_NOTEBOOK_FIG_4'] = fig\n        plt.close(fig)\n"},
+            ),
+            tags=["figure-source", "editable"],
+        ),
         markdown("## Render and preview"),
         code(runner(
             source,
@@ -199,6 +291,22 @@ The CSVs loaded below are versioned analysis artifacts (fit estimates/bootstrap 
             "OUTPUT",
         )),
     ]
+    cells.append(markdown("""## Export individual subfigures
+
+Each panel cell saves a separately versioned SVG and 600-dpi PNG from the live Figure 4 Matplotlib object. Panel B includes both paired-parameter axes."""))
+    cells.extend(
+        panel_export_cells(
+            figure_expression="_NOTEBOOK_FIG_4",
+            output_expression="OUTPUT",
+            prefix="figure04",
+            panels=[
+                ("A", [0.04, 0.51, 0.32, 0.43]),
+                ("B", [0.35, 0.45, 0.64, 0.52], "[_ax for _ax in _NOTEBOOK_FIG_4.axes if not (_ax.get_position().y0 > .5 and _ax.get_position().x0 > .35)]", "[_NOTEBOOK_FIG_4._suptitle]"),
+                ("C", [0.04, 0.07, 0.33, 0.43]),
+                ("D", [0.43, 0.07, 0.41, 0.43]),
+            ],
+        )
+    )
     return "figure04_pulse_effects.ipynb", notebook(cells, [source])
 
 
@@ -220,7 +328,13 @@ OUTPUT_5B = EXPORT_ROOT / 'figure05' / RUN_TAG / '5b_all_trials'
         markdown("""## 5A — pulse-only model comparison
 
 Edit this source cell for labels, ordering display, axes, or schematic geometry. The loader asserts 22 matched candidates, 10 mice, common test support, and the expected score/BIC winners."""),
-        code(script_source(pulse), tags=["figure-source", "editable", "variant-5a"]),
+        code(
+            script_source(
+                pulse,
+                {"        save(fig, args.output / \"figure5_bits_ranked\")\n": "        globals()['_NOTEBOOK_FIG_5A'] = fig\n        save(fig, args.output / \"figure5_bits_ranked\")\n"},
+            ),
+            tags=["figure-source", "editable", "variant-5a"],
+        ),
         code("""if RUN_VARIANTS['5a']:
     _script = ROOT / 'scripts/paper/figure5_pulse_only_bits.py'
     __file__ = str(_script)
@@ -235,7 +349,13 @@ Edit this source cell for labels, ordering display, axes, or schematic geometry.
         markdown("""## 5B — all-trial model comparison
 
 This source cell is intentionally separate so running it redefines its own constants and functions before rendering 5B."""),
-        code(script_source(all_trials), tags=["figure-source", "editable", "variant-5b"]),
+        code(
+            script_source(
+                all_trials,
+                {"        save(fig, args.output / \"figure5_all_trials_bits\")\n": "        globals()['_NOTEBOOK_FIG_5B'] = fig\n        save(fig, args.output / \"figure5_all_trials_bits\")\n"},
+            ),
+            tags=["figure-source", "editable", "variant-5b"],
+        ),
         code("""if RUN_VARIANTS['5b']:
     _script = ROOT / 'scripts/paper/figure5_all_trials_bits.py'
     __file__ = str(_script)
@@ -248,6 +368,25 @@ This source cell is intentionally separate so running it redefines its own const
     display(IPythonImage(filename=str(OUTPUT_5B / 'figure5_all_trials_bits.png')))
 """),
     ]
+    cells.append(markdown("""## Export individual subfigures
+
+Each alternative has independent cells for its conceptual panel A and comparison panel B. SVG text remains editable and each PNG is rendered directly at 600 dpi."""))
+    cells.extend(
+        panel_export_cells(
+            figure_expression="_NOTEBOOK_FIG_5A",
+            output_expression="OUTPUT_5A",
+            prefix="figure05a",
+            panels=[("A", [0.02, 0.69, 0.96, 0.28]), ("B", [0.02, 0.04, 0.96, 0.68])],
+        )
+    )
+    cells.extend(
+        panel_export_cells(
+            figure_expression="_NOTEBOOK_FIG_5B",
+            output_expression="OUTPUT_5B",
+            prefix="figure05b",
+            panels=[("A", [0.02, 0.77, 0.96, 0.21]), ("B", [0.02, 0.03, 0.96, 0.70])],
+        )
+    )
     return "figure05_model_comparison.ipynb", notebook(cells, [pulse, all_trials])
 
 
@@ -267,7 +406,13 @@ OUTPUT_6A = EXPORT_ROOT / 'figure06' / RUN_TAG / '6a_all_trials'
 OUTPUT_6B = EXPORT_ROOT / 'figure06' / RUN_TAG / '6b_pulse_only'
 """),
         markdown("## 6A — all-trial winner (editable source)"),
-        code(script_source(all_trials), tags=["figure-source", "editable", "variant-6a"]),
+        code(
+            script_source(
+                all_trials,
+                {"        plt.close(fig)\n": "        globals()['_NOTEBOOK_FIG_6A'] = fig\n        plt.close(fig)\n"},
+            ),
+            tags=["figure-source", "editable", "variant-6a"],
+        ),
         code("""if RUN_VARIANTS['6a']:
     _script = ROOT / 'scripts/paper/figure6_best_all_trial_fit.py'
     __file__ = str(_script)
@@ -280,7 +425,13 @@ OUTPUT_6B = EXPORT_ROOT / 'figure06' / RUN_TAG / '6b_pulse_only'
     display(IPythonImage(filename=str(OUTPUT_6A / 'figure6a_all_trial_model_fit.png')))
 """),
         markdown("## 6B — pulse-only winner (editable source)"),
-        code(script_source(pulse), tags=["figure-source", "editable", "variant-6b"]),
+        code(
+            script_source(
+                pulse,
+                {"        plt.close(fig)\n": "        globals()['_NOTEBOOK_FIG_6B'] = fig\n        plt.close(fig)\n"},
+            ),
+            tags=["figure-source", "editable", "variant-6b"],
+        ),
         code("""if RUN_VARIANTS['6b']:
     _script = ROOT / 'scripts/paper/figure6_best_pulse_only_fit.py'
     __file__ = str(_script)
@@ -293,6 +444,24 @@ OUTPUT_6B = EXPORT_ROOT / 'figure06' / RUN_TAG / '6b_pulse_only'
     display(IPythonImage(filename=str(OUTPUT_6B / 'figure6b_pulse_only_model_fit.png')))
 """),
     ]
+    cells.append(markdown("""## Export individual subfigures
+
+For each model-fit alternative, panel A is the four-condition psychometric row and panel B is the corresponding RT row. Each cell writes its own SVG and 600-dpi PNG revision."""))
+    for variation, figure_expression, output_expression in [
+        ("figure06a", "_NOTEBOOK_FIG_6A", "OUTPUT_6A"),
+        ("figure06b", "_NOTEBOOK_FIG_6B", "OUTPUT_6B"),
+    ]:
+        cells.extend(
+            panel_export_cells(
+                figure_expression=figure_expression,
+                output_expression=output_expression,
+                prefix=variation,
+                panels=[
+                    ("A", [0.00, 0.43, 0.99, 0.46], f"{figure_expression}.axes[4:]"),
+                    ("B", [0.00, 0.12, 0.99, 0.44], f"{figure_expression}.axes[:4]"),
+                ],
+            )
+        )
     return "figure06_model_fits.ipynb", notebook(cells, [all_trials, pulse])
 
 
@@ -315,7 +484,13 @@ OUTPUTS = {
         markdown("""## Editable plotting source
 
 The source cell recomputes displayed summaries from the versioned fit browser and fixed-seed readout tables; its CSV exports are notebook outputs for provenance."""),
-        code(script_source(source), tags=["figure-source", "editable"]),
+        code(
+            script_source(
+                source,
+                {"        plt.close(fig)\n": "        globals()[f'_NOTEBOOK_FIG_{variation.upper()}'] = fig\n        plt.close(fig)\n"},
+            ),
+            tags=["figure-source", "editable"],
+        ),
         markdown("## Render and preview both alternatives"),
         code("""for _variation, _run in RUN_VARIANTS.items():
     if not _run:
@@ -325,6 +500,24 @@ The source cell recomputes displayed summaries from the versioned fit browser an
     display(IPythonImage(filename=str(OUTPUTS[_variation] / f'figure_{_variation}.png')))
 """),
     ]
+    cells.append(markdown("""## Export individual subfigures
+
+Panels A–C can be saved independently for both 7A and 7B. Each cell produces editable-text SVG and a directly rendered 600-dpi PNG."""))
+    for variation in ("7A", "7B"):
+        figure_expression = f"_NOTEBOOK_FIG_{variation}"
+        panel_bounds = [
+            ("A", [0.00, 0.12, 0.35, 0.70], f"{figure_expression}.axes[1:]", f"{figure_expression}.legends"),
+            ("B", [0.30, 0.12, 0.38, 0.70], f"[{figure_expression}.axes[0], {figure_expression}.axes[2]]", f"{figure_expression}.legends"),
+            ("C", [0.63, 0.12, 0.37, 0.70], f"{figure_expression}.axes[:2]", f"{figure_expression}.legends"),
+        ]
+        cells.extend(
+            panel_export_cells(
+                figure_expression=figure_expression,
+                output_expression=f"OUTPUTS['{variation.lower()}']",
+                prefix=f"figure{variation.lower()}",
+                panels=panel_bounds,
+            )
+        )
     return "figure07_predictive_checks.ipynb", notebook(cells, [source])
 
 

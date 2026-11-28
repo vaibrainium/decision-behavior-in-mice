@@ -7,6 +7,8 @@ They follow the existing repository notebook conventions: paths come from `confi
 - Edit `FIGSIZE` and `PANELS` near the top of each notebook to move or resize panels.
 - Plotting code is kept in panel-specific functions so labels, legends and styles can be changed interactively.
 - Exports go to a separate `notebook_exports/` directory and do not overwrite approved figure artifacts.
+- Every labeled subfigure has its own export cell. Change that cell's panel-revision tag, then run only that cell to write an editable-text SVG and PNG without rerendering other panels.
+- Live Matplotlib panels are rendered directly at 600 dpi for PNG; SVG artists remain vector and text uses `svg.fonttype='none'`. Figure 3 currently copies each native panel SVG and native-resolution PNG (240–300 dpi metadata, at least 1176 px wide) without resampling because it is an assembly notebook.
 - Each notebook exposes its canonical inputs, filtering and denominator assertions before plotting.
 - Where a panel depends on an expensive fitted model or bootstrap, the notebook calls the versioned analysis loader rather than treating an exported plotting CSV as primary data.
 

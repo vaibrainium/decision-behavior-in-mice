@@ -16,6 +16,7 @@ Current review set is indexed in `dissemination/paper_accumulation/draft_2026-11
 
 ## Steps
 - [x] 0. Add one editable source-data-driven notebook per main figure. Figure 1 is direct-data; Figures 2–7 mirror the current plotting code and identify versioned fit/bootstrap dependencies. All seven execute without refitting decision models.
+- [x] 0b. Add one independent export cell per subfigure. Save live Matplotlib panels as editable-text SVG plus directly rendered 600-dpi PNG; preserve Figure 3's native panel SVG/PNG artifacts until its assembly panels are rebuilt directly.
 - [ ] 1. Review Figure 1 panel by panel; reconcile caption, Results, Methods, N, filtering, and fit/model legend.
 - [ ] 2. Review Figure 2 panel by panel and finalize conceptual model labels.
 - [ ] 3. Review Figure 3 control-model evidence and select the comparison-metric alternative.
@@ -35,3 +36,5 @@ New experimental data, new unconstrained model families, or changing raw data. A
 - 2026-11-28: Existing author notebooks/config inspected. Standardized new figure notebooks on `dir_config`, IPython autoreload, direct analysis/helper cells, and one notebook per numbered figure. Figures 5–7 keep selectable alternatives within a single notebook; notebooks are created during review to avoid freezing obsolete panel definitions.
 - 2026-11-28: Author requested all notebooks now rather than creating them sequentially. Scope changed to generate Figures 2–7 from the current plotting sources, keep variants inside Figures 5–7, and validate them without rerunning expensive fits.
 - 2026-11-28: Notebook suite complete and execution-validated. Figures 5–7 retain alternatives inside one notebook; all manual exports use non-overwriting revision tags. Next step returns to Figure 1 panel review.
+- 2026-11-28: Author requested one save cell per subfigure. Added a notebook-infrastructure step before resuming panel review; individual panel revisions must be independently tagged and must not overwrite prior exports.
+- 2026-11-28: Added and visually validated 28 independent panel export cells. Twenty-four live Matplotlib panels render directly at 600 dpi with editable-text SVG; four Figure 3 panels copy native SVG/PNG pairs without resampling. Unrelated axes/legends are temporarily hidden for clean composite-panel exports and restored afterward.
