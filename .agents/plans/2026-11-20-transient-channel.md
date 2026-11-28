@@ -1,7 +1,7 @@
 # Plan: Transient (change-sensitive) input channel on top of norm UGM no sv
-Status: active
+Status: done
 Created: 2026-11-20 by Claude (Opus 5.5)
-Related reports: reports/2026-11-20-pw-fits-criteria-a.md, reports/2026-11-20-pulse-weight-joint-criteria.md, reports/2026-11-19-top4-multiseed-pulse-effect.md
+Related reports: reports/2026-11-28-transient-channel-results.md, reports/2026-11-20-pw-fits-criteria-a.md, reports/2026-11-20-pulse-weight-joint-criteria.md, reports/2026-11-19-top4-multiseed-pulse-effect.md
 
 ## Goal
 Find the model that best explains the pulse effect with RT, as close to the data as possible (author, 2026-11-20). Current best is norm UGM without sv (pulse_norm_ugm_no_sv). Test one more model aimed at the remaining pulse gap: the same model plus a transient channel. If it passes the criteria it becomes the best model; otherwise norm UGM no sv stays, and the remaining pulse gap is a stated limitation.
@@ -22,10 +22,10 @@ Signed high-pass term added after the existing front end: x'' = x' + fe_h · (x'
 - [x] 1. Implement fe_h / fe_tau_h in front_end_numpy and front_end_torch (src/ddm/simulator.py). Add a fit-script option (scripts/ddm/fit_mouse_ddm.py `--front_end norm_transient`) and the make_model mapping. Unit checks: fe_h = 0 reproduces norm exactly; numpy == torch; a step input gives the expected overshoot.
 - [x] 2. Pre-fit profile (CPU, minutes): PSUIM6, PSUIM7 and two other mice. Held-out pcv NLL of the norm UGM no sv fits with fe_h on a grid (0, 1, 3, 10) × fe_tau_h (0.05, 0.15), other parameters fixed. If no improvement anywhere, report that and ask whether fitting is still worth it.
 - [x] 3. Write the criteria before fitting: tiers A and A2 unchanged. Pair: transient vs pulse_norm_ugm_no_sv. Rule 4: fe_h > 0 in the full fit and ≥ 3/5 folds (A2: fold median). Rule 5: control-trial choice excess of the full fit. Commit.
-- [ ] 4. New task table (new file + state; committed tables are never changed): 10 mice × (pcv0–4, pulse) = 60 fits; time limits from the norm UGM no sv fit times (16 h only where those took > 4 h). Author submits on Hyak.
-- [ ] 5. Score with the committed machinery (5 seeds, held-out + control), then evaluate criteria A/A2.
-- [ ] 6. Pick the winner by the decision table. Update the Figure 6 model-vs-data panels for the winner (psychometric, RT quantiles, pulse effect by time × coherence).
-- [ ] 7. Verify: fe_h = 0 reproduction check passes in scoring; report written.
+- [x] 4. New task table (new file + state; committed tables are never changed): 10 mice × (pcv0–4, pulse) = 60 fits; time limits from the norm UGM no sv fit times (16 h only where those took > 4 h). All 60 fits completed and were synced/validated on 2026-11-28.
+- [x] 5. Score with the committed machinery (5 seeds, held-out + control), then evaluate criteria A/A2.
+- [x] 6. Pick the winner by the decision table. Transient fails A/A2; baseline remains the winner, so Figure 6 is unchanged.
+- [x] 7. Verify: complete coverage and score-table consistency checks pass; exact fe_h=0 identity remains established by the pre-fit profile; stochastic reproduction caveat documented in the report.
 
 ## Criteria (written 2026-11-21, before the profile results and before any fit)
 Tiers A (confirmatory) and A2 (exploratory) exactly as in plans/2026-11-19-choice-misfit-followup.md, applied to the
@@ -50,3 +50,5 @@ Widening the fe_beta bound alone; joint (control + pulse) refits; other transien
 - 2026-11-20: Plan written. PSUIM7 fe_beta at bound noted; widening it is a cheaper partial test and can be added as a second family if the author wants.
 - 2026-11-21: Step 2 done (`scripts/paper/transient_profile.py`, output dissemination/paper_accumulation/draft_2026-11-15/transient_profile_2026-11-21/profile.csv; seeds 12345, 23456; commit e4bdc8d). fe_h = 0 reproduces stored test NLL exactly (max diff 0.0). With all other parameters fixed, no grid point improves held-out NLL beyond noise (best: PSUIM6 h=1, tau_h=0.05, -1.7 +/- 2.8). NLL worsens steeply with h, most in PSUIM6/7 (h=3, tau_h=0.15: +212 and +480). The early low-coherence residual does shrink with h (PSUIM7 9.8 -> 4.7 pp at h=3/0.15; sign flips at h=10). Reading: the term moves the pulse effect the right way, but with drift gain, bound etc. fixed it distorts everything else; a fixed-parameter profile cannot show whether a refit compensates. Stopped before step 4, as the plan says; asked the author.
 - 2026-11-21: Author: "go" (fit despite the flat fixed-parameter profile). Table scripts/slurm/tasks_2026-11-21_transient.csv (60 tasks, batch TR_norm_ugm, own state slurm-logs/autosubmit_state_transient.json) committed; author submits on Hyak. Next: step 5 once fits are synced.
+- 2026-11-27: Resumed at author's request. Revalidated 60 rows, 60 unique outputs, 10 mice with 6 splits each, required `norm_transient` and warm-start arguments, and all 60 local baseline warm-start files. No local transient outputs exist. Local autosubmit dry-run is not meaningful because it correctly requires the Hyak `/gscratch/.../processed` tree; run it on Hyak before starting the watcher.
+- 2026-11-28: All 60 fits synced and scored with five seeds. Transient fails A and A2: total held-out delta NLL -1.72, 0/10 reliably improved, cohort median +0.004 (p=1.0), PSUIM6/7 residuals unchanged, mechanism unstable. Control choice excess improves but does not rescue held-out prediction. Baseline retained; report `reports/2026-11-28-transient-channel-results.md`.

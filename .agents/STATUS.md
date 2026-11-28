@@ -1,7 +1,9 @@
 # Status
-Last updated: 2026-11-27 by Codex
+Last updated: 2026-11-28 by Codex
 
 ## Current focus
+Transient-channel test is complete and fails strict A and exploratory A2. Total held-out delta NLL is -1.72, 0/10 mice reliably improve, cohort median is +0.004 (p=1.0), and PSUIM6/7 early residuals are unchanged. Control choice excess improves, but the transient is not stable across folds. Retain normalized UGM/no-sv and leave Figure 6/7 winner panels unchanged. Report: `reports/2026-11-28-transient-channel-results.md`.
+
 Choice–RT Pareto sweep is complete. Moderate choice weighting does not rescue the Figure 7 timing mismatch; choice-only partly steepens onset primacy only by destroying RT/nonresponse adequacy. Retain the weight-1 Figure 6B/7B model. Final previews: `choice_rt_pareto_preview_2026-11-27_v3/` and `choice_weight_figure7_preview_2026-11-27_v5/`. Report: `reports/2026-11-27-choice-rt-pareto-results.md`.
 
 Figure 7 simulated pulse-check alternatives are ready: **7A** uses the Figure 6a all-trial `power_leak_urgency` winner and **7B** uses the Figure 6b pulse-only `pulse_norm_ugm_no_sv` winner. Current previews are `figure7_7a_simulated_pulse_checks_2026-11-25_v3/` and `figure7_7b_simulated_pulse_checks_2026-11-25_v3/`. Fixed-parameter predictions are compared with choice shifts, onset-stage influence and dilution-adjusted persistence. 7B is closer on all three, but still underpredicts pulse-shift magnitude and primacy. Report: `reports/2026-11-25-figure7-simulated-pulse-checks.md`.
@@ -153,6 +155,7 @@ Primary paper question: integration versus extrema detection; primacy secondary,
   (3.3 confirmed the strict model); next: guess-bias fits, fit quality, gate 1 first pass, recovery (jobs running)
 
 ## Recent reports (newest first, keep about 10)
+- reports/2026-11-28-transient-channel-results.md : transient high-pass channel fails A/A2; no reliable held-out or early-pulse-residual improvement, baseline retained
 - reports/2026-11-27-choice-rt-pareto-results.md : weighted likelihood does not rescue pulse timing; choice-only fails RT/nonresponse adequacy
 - reports/2026-11-26-choice-rt-pareto-preparation.md : Prepared 240 checkpointed choice-weight refits and common-scale held-out scorer; no jobs submitted or results interpreted.
 - reports/2026-11-25-figure7-simulated-pulse-checks.md : Fixed-parameter 7A/7B checks; pulse-only winner is closer on choice shift, onset primacy and persistence, but still underpredicts pulse magnitude and timing dependence.
@@ -230,6 +233,7 @@ Primary paper question: integration versus extrema detection; primacy secondary,
 - reports/2026-11-13-pulse-weight-signatures.md : free pulse weights (shared / per time) raise PSUIM6/7 early effect only to 6.5-7.5 pp (data 15.5 / 13.5); best early chi2 74.6, worse than normalized UGM no sv; BIC +274 to +907
 
 ## Known issues
+- The remaining early low-coherence pulse mismatch is not rescued by pulse weighting, primacy/leak variants, informed guesses, choice-likelihood reweighting, or the transient high-pass channel. Treat it as a model limitation/constraint rather than evidence for an identified missing mechanism. See reports/2026-11-28-transient-channel-results.md.
 - Choice–RT Pareto sweep is complete. Weighted objectives/BIC remain incomparable; common weight-1 rescoring shows no moderate-weight rescue. Choice-only conditional-RT terms can be zero in sparse cells, but fixed simulations independently show catastrophic RT/nonresponse failure. See reports/2026-11-27-choice-rt-pareto-results.md.
 - Figure 7 panel A uses matched fit-browser summaries and is not the exact final Figure 4A trial table; B/C use the exact Figure 4C/4D estimators. Keep panel-specific populations explicit. Two-seed model bands are simulation stability only.
 - 2026-11-19: container GPU lost mid-session (NVML init fails, torch.cuda False); simulations fall back to CPU Numba (<=0.17 NLL per fold vs CUDA archives). Restore before CUDA-matched rescoring.
@@ -266,6 +270,7 @@ Primary paper question: integration versus extrema detection; primacy secondary,
 - Screen geometry not corrected in ME (ME methods §3.7).
 
 ## Decisions
+- 2026-11-28: Retain `pulse_norm_ugm_no_sv`; the transient high-pass family fails A/A2 and does not replace the Figure 6/7 pulse-only winner. See reports/2026-11-28-transient-channel-results.md.
 - 2026-11-27: Retain the weight-1 normalized UGM/no-sv pulse model; weighted refits are supplementary/internal diagnostics, not replacement models. See reports/2026-11-27-choice-rt-pareto-results.md.
 - 2026-11-15 (client date): Author explicitly requested local commits of all accumulated work in digestible chunks. Checkpointed without pushing; reports/2026-11-15-commit-work.md.
 - 2026-11-16: Follow author-selected figures → captions → Methods → Results order; apply comparable decision-making paper structure in original prose. First packet complete; Introduction/Discussion/Summary next. reports/2026-11-16-figures-first-draft.md.
