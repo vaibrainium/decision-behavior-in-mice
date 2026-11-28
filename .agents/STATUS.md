@@ -2,6 +2,8 @@
 Last updated: 2026-11-28 by Codex
 
 ## Current focus
+Figure-by-figure review will now use the author-approved framework in `reports/2026-11-28-figure-review-framework.md`: descriptive logistic fits only for behavioral psychometrics; direct model predictions for DDM panels; fit-domain-specific winners; explicit N/filtering; temporal attenuation without uniquely claiming leak; and unresolved pulse mismatch shown as a model constraint.
+
 Transient-channel test is complete and fails strict A and exploratory A2. Total held-out delta NLL is -1.72, 0/10 mice reliably improve, cohort median is +0.004 (p=1.0), and PSUIM6/7 early residuals are unchanged. Control choice excess improves, but the transient is not stable across folds. Retain normalized UGM/no-sv and leave Figure 6/7 winner panels unchanged. Report: `reports/2026-11-28-transient-channel-results.md`.
 
 Choice–RT Pareto sweep is complete. Moderate choice weighting does not rescue the Figure 7 timing mismatch; choice-only partly steepens onset primacy only by destroying RT/nonresponse adequacy. Retain the weight-1 Figure 6B/7B model. Final previews: `choice_rt_pareto_preview_2026-11-27_v3/` and `choice_weight_figure7_preview_2026-11-27_v5/`. Report: `reports/2026-11-27-choice-rt-pareto-results.md`.
@@ -155,6 +157,7 @@ Primary paper question: integration versus extrema detection; primacy secondary,
   (3.3 confirmed the strict model); next: guess-bias fits, fit quality, gate 1 first pass, recovery (jobs running)
 
 ## Recent reports (newest first, keep about 10)
+- reports/2026-11-28-figure-review-framework.md : fixed standards for figure review, model-domain labels, direct predictions, support, and pulse-claim scope
 - reports/2026-11-28-transient-channel-results.md : transient high-pass channel fails A/A2; no reliable held-out or early-pulse-residual improvement, baseline retained
 - reports/2026-11-27-choice-rt-pareto-results.md : weighted likelihood does not rescue pulse timing; choice-only fails RT/nonresponse adequacy
 - reports/2026-11-26-choice-rt-pareto-preparation.md : Prepared 240 checkpointed choice-weight refits and common-scale held-out scorer; no jobs submitted or results interpreted.
@@ -270,6 +273,7 @@ Primary paper question: integration versus extrema detection; primacy secondary,
 - Screen geometry not corrected in ME (ME methods §3.7).
 
 ## Decisions
+- 2026-11-28: Review figures against the corrected accumulation/pulse framework; do not revert to the older unqualified “confirmed primacy/leaky+urgency winner” summary. See reports/2026-11-28-figure-review-framework.md.
 - 2026-11-28: Retain `pulse_norm_ugm_no_sv`; the transient high-pass family fails A/A2 and does not replace the Figure 6/7 pulse-only winner. See reports/2026-11-28-transient-channel-results.md.
 - 2026-11-27: Retain the weight-1 normalized UGM/no-sv pulse model; weighted refits are supplementary/internal diagnostics, not replacement models. See reports/2026-11-27-choice-rt-pareto-results.md.
 - 2026-11-15 (client date): Author explicitly requested local commits of all accumulated work in digestible chunks. Checkpointed without pushing; reports/2026-11-15-commit-work.md.
