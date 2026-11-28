@@ -2,7 +2,7 @@
 Last updated: 2026-11-28 by Codex
 
 ## Current focus
-Sequential figure review is active on branch `figure-review-2026-11-28`, beginning with Figure 1. The author requested one manually editable notebook per main figure; Figure 1 is the validated template at `notebooks/paper_figures/figure01_task_behavior.ipynb`, and subsequent notebooks will be added during each figure review. Plan: `plans/2026-11-28-figure-by-figure-review.md`.
+Sequential figure review is active on branch `figure-review-2026-11-28`, beginning with Figure 1. The author requested one manually editable notebook per main figure and rejected exported plotting CSVs as inputs. Figure 1 is the direct-data template at `notebooks/paper_figures/figure01_task_behavior.ipynb`: canonical trial tables and versioned analysis loaders are inputs; panel CSVs are outputs only. Subsequent notebooks will follow this pattern. Plan: `plans/2026-11-28-figure-by-figure-review.md`.
 
 Figure-by-figure review will now use the author-approved framework in `reports/2026-11-28-figure-review-framework.md`: descriptive logistic fits only for behavioral psychometrics; direct model predictions for DDM panels; fit-domain-specific winners; explicit N/filtering; temporal attenuation without uniquely claiming leak; and unresolved pulse mismatch shown as a model constraint.
 
@@ -160,6 +160,7 @@ Primary paper question: integration versus extrema detection; primacy secondary,
   (3.3 confirmed the strict model); next: guess-bias fits, fit quality, gate 1 first pass, recovery (jobs running)
 
 ## Recent reports (newest first, keep about 10)
+- reports/2026-11-28-direct-data-figure-notebook.md : Figure 1 notebook now recomputes from canonical trials; accepted summaries match and stale-CSV/OpenCV dependency issues are removed
 - reports/2026-11-28-figure-review-framework.md : fixed standards for figure review, model-domain labels, direct predictions, support, and pulse-claim scope
 - reports/2026-11-28-transient-channel-results.md : transient high-pass channel fails A/A2; no reliable held-out or early-pulse-residual improvement, baseline retained
 - reports/2026-11-27-choice-rt-pareto-results.md : weighted likelihood does not rescue pulse timing; choice-only fails RT/nonresponse adequacy

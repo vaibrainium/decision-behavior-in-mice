@@ -31,3 +31,4 @@ New experimental data, new unconstrained model families, or changing raw data. A
 ## Log
 - 2026-11-28: Author requested a clean branch and sequential figure review under the approved framework; branch created and Figure 1 review started.
 - 2026-11-28: Author requested an editable notebook for every figure. Adopted one notebook per main figure, with variants grouped in Figures 5–7; notebooks expose normalized panel rectangles and export only to a separate manual-output directory. Figure 1 notebook added as the template.
+- 2026-11-28: Author rejected exported panel CSVs as notebook inputs because they can become stale. Notebook standard revised: recompute from canonical processed data or call versioned analysis loaders; exported panel CSVs are provenance outputs only. Figure 1 refactored accordingly.

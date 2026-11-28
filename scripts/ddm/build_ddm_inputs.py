@@ -30,17 +30,10 @@ import pandas as pd
 from config import dir_config
 from scripts.assemble_motion_energy import load_shards
 from scripts.compute_motion_energy_full import convert_to_frame_units
+from scripts.ddm.trial_labels import scheduled_pulse
 
 FRAME_RATE = 60
-PULSE_BINS_S = [0.0, 0.16, 0.32, 0.48]  # onset bins of preprocessing notebook 0.1 (early, middle, late)
 PULSE_RESPONSE_FRAMES = 60  # 1 s: the ME response to a 50-67 ms pulse is over well before this
-
-
-def scheduled_pulse(data):
-    """Scheduled pulse condition: sign(pulse coherence) * onset bin (1-3), 0 if no coherence change was scheduled."""
-    has_pulse = data["is_pulse_trial"] & (data["pulse_coherence"] != data["signed_coherence"])
-    onset_bin = np.digitize(data["pulse_onset"].fillna(-1), PULSE_BINS_S[1:]) + 1
-    return np.where(has_pulse, onset_bin * np.sign(data["pulse_coherence"].fillna(0)), 0).astype(int)
 
 
 def step_response(me, coherence):

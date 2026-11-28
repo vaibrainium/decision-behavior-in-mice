@@ -1,11 +1,12 @@
 # Editable paper-figure notebooks
 
-These notebooks reconstruct the current manuscript figures from versioned source tables. They are intended for manual layout and styling changes, not for changing statistical analyses.
+These notebooks reconstruct the manuscript figures from canonical processed data and versioned analysis outputs. Exported panel CSVs are outputs for provenance, never figure inputs. They are intended for manual layout and styling changes, not for silently changing statistical analyses.
 
 - Edit `FIGSIZE` and `PANELS` near the top of each notebook to move or resize panels.
 - Plotting code is kept in panel-specific functions so labels, legends and styles can be changed interactively.
 - Exports go to a separate `notebook_exports/` directory and do not overwrite approved figure artifacts.
-- Source tables and the analysis scripts that produced them remain the provenance record.
+- Each notebook exposes its canonical inputs, filtering and denominator assertions before plotting.
+- Where a panel depends on an expensive fitted model or bootstrap, the notebook calls the versioned analysis loader rather than treating an exported plotting CSV as primary data.
 
 Planned notebooks:
 

@@ -73,7 +73,7 @@ def load_trials():
     Preprocessing's `pulse_type` is not used: it is set to 0 when the response came before the pulse ended.
     """
     # Keep figure-only imports independent of replay/OpenCV system libraries.
-    from scripts.ddm.build_ddm_inputs import scheduled_pulse
+    from scripts.ddm.trial_labels import scheduled_pulse
 
     valid = pd.read_csv(PROCESSED / "valid_data.csv").assign(censored=False)
     censored = pd.read_csv(PROCESSED / "censored_trials.csv").assign(censored=True)
