@@ -15,7 +15,7 @@ Current review set is indexed in `dissemination/paper_accumulation/draft_2026-11
 - Show previews directly in chat after material artwork changes.
 
 ## Steps
-- [ ] 0. Add one editable source-data-driven notebook per main figure; create each notebook during that figure's review. Figure 1 notebook is the template.
+- [x] 0. Add one editable source-data-driven notebook per main figure. Figure 1 is direct-data; Figures 2–7 mirror the current plotting code and identify versioned fit/bootstrap dependencies. All seven execute without refitting decision models.
 - [ ] 1. Review Figure 1 panel by panel; reconcile caption, Results, Methods, N, filtering, and fit/model legend.
 - [ ] 2. Review Figure 2 panel by panel and finalize conceptual model labels.
 - [ ] 3. Review Figure 3 control-model evidence and select the comparison-metric alternative.
@@ -33,3 +33,5 @@ New experimental data, new unconstrained model families, or changing raw data. A
 - 2026-11-28: Author requested an editable notebook for every figure. Adopted one notebook per main figure, with variants grouped in Figures 5–7; notebooks expose normalized panel rectangles and export only to a separate manual-output directory. Figure 1 notebook added as the template.
 - 2026-11-28: Author rejected exported panel CSVs as notebook inputs because they can become stale. Notebook standard revised: recompute from canonical processed data or call versioned analysis loaders; exported panel CSVs are provenance outputs only. Figure 1 refactored accordingly.
 - 2026-11-28: Existing author notebooks/config inspected. Standardized new figure notebooks on `dir_config`, IPython autoreload, direct analysis/helper cells, and one notebook per numbered figure. Figures 5–7 keep selectable alternatives within a single notebook; notebooks are created during review to avoid freezing obsolete panel definitions.
+- 2026-11-28: Author requested all notebooks now rather than creating them sequentially. Scope changed to generate Figures 2–7 from the current plotting sources, keep variants inside Figures 5–7, and validate them without rerunning expensive fits.
+- 2026-11-28: Notebook suite complete and execution-validated. Figures 5–7 retain alternatives inside one notebook; all manual exports use non-overwriting revision tags. Next step returns to Figure 1 panel review.

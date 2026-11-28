@@ -10,7 +10,7 @@ They follow the existing repository notebook conventions: paths come from `confi
 - Each notebook exposes its canonical inputs, filtering and denominator assertions before plotting.
 - Where a panel depends on an expensive fitted model or bootstrap, the notebook calls the versioned analysis loader rather than treating an exported plotting CSV as primary data.
 
-Planned notebooks:
+Available notebooks:
 
 1. `figure01_task_behavior.ipynb`
 2. `figure02_control_models.ipynb`
@@ -20,4 +20,6 @@ Planned notebooks:
 6. `figure06_model_fits.ipynb` (all-trial and pulse-only variants)
 7. `figure07_predictive_checks.ipynb` (7A and 7B variants)
 
-The notebooks are added as each figure is reviewed so that they reflect the accepted analysis and panel definitions rather than obsolete drafts. There will be exactly one notebook per numbered main figure; alternative versions are selected inside that figure's notebook.
+There is exactly one notebook per numbered main figure; alternative versions are selected inside that figure's notebook. Figure 1 recomputes its behavioral summaries directly. Figures 2–7 contain editable snapshots of the current plotting/assembly scripts and use canonical processed data or explicitly versioned fit, simulation, bootstrap, and analysis artifacts. They never use notebook-exported panel tables as inputs.
+
+`scripts/paper/create_figure_notebooks.py` generated the Figure 2–7 starting points. It refuses to overwrite notebooks unless `--force` is supplied, because later manual edits take priority over regeneration.
