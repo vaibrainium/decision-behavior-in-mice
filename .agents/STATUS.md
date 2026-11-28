@@ -2,6 +2,8 @@
 Last updated: 2026-11-28 by Codex
 
 ## Current focus
+Sequential figure review is active on branch `figure-review-2026-11-28`, beginning with Figure 1. The author requested one manually editable notebook per main figure; Figure 1 is the validated template at `notebooks/paper_figures/figure01_task_behavior.ipynb`, and subsequent notebooks will be added during each figure review. Plan: `plans/2026-11-28-figure-by-figure-review.md`.
+
 Figure-by-figure review will now use the author-approved framework in `reports/2026-11-28-figure-review-framework.md`: descriptive logistic fits only for behavioral psychometrics; direct model predictions for DDM panels; fit-domain-specific winners; explicit N/filtering; temporal attenuation without uniquely claiming leak; and unresolved pulse mismatch shown as a model constraint.
 
 Transient-channel test is complete and fails strict A and exploratory A2. Total held-out delta NLL is -1.72, 0/10 mice reliably improve, cohort median is +0.004 (p=1.0), and PSUIM6/7 early residuals are unchanged. Control choice excess improves, but the transient is not stable across folds. Retain normalized UGM/no-sv and leave Figure 6/7 winner panels unchanged. Report: `reports/2026-11-28-transient-channel-results.md`.
@@ -144,6 +146,7 @@ Older draft dissemination/paper/manuscript_2026-10-22.md includes first-pass gat
 Primary paper question: integration versus extrema detection; primacy secondary, conditional on adequacy/sensitivity.
 
 ## Active plans
+- plans/2026-11-28-figure-by-figure-review.md : sequential review on clean branch; next step Figure 1 panel-by-panel alignment
 - plans/2026-11-19-choice-misfit-followup.md : choice misfit follow-up; PW and pulse-weight fits scored 2026-11-20 (neither fixes the PSUIM6/7 residual); next: author OK on rig check, then 4i
 - plans/2026-10-29-control-paper.md : third paper (control trials only, Stine 2020 framing) in dissemination/paper_control/; G1 approved 2026-10-30 (D004), spine locked, stage S2; paired recovery 42579825 analysed: E separated (provisional, ES fits not yet submitted)
 - plans/2026-10-28-full-recovery-matrix.md : ON HOLD (author); recovery rerun on fixed CPU datasets if it becomes necessary
