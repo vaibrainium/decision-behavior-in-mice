@@ -1,7 +1,13 @@
 # Status
-Last updated: 2026-11-28 by Codex
+Last updated: 2026-12-04 by Codex
 
 ## Current focus
+Figure 5 now has a separate exploratory notebook with a 19-model fitted-`sᵥ` core heatmap, a grouped 23-model non-core panel, and a compact family comparison that includes the overall `power_leak_urgency` winner. Canonical Figure 5 remains unchanged pending author selection. Report: `reports/2026-12-04-figure5-family-alternatives.md`.
+
+Figure-notebook migration is active. Figures 2–5 now render/export standalone notebook-native panels before assembling their final composites; they no longer import completed artwork or crop a full figure. Figures 6–7 remain on the older snapshot/crop scaffolding and are the next migration targets. Plan: `plans/2026-11-28-figure-by-figure-review.md`.
+
+Figure 2 control-model nomenclature is standardized across active presentation sources: ACC-ME, RF-ME, ED-ME, ACC-Coh and ED-Coh. Internal IDs and archived artifacts remain unchanged and are translated through `scripts/paper/model_labels.py`. Report: `reports/2026-11-30-model-nomenclature.md`.
+
 Sequential figure review is active on branch `figure-review-2026-11-28`, beginning with Figure 1. One manually editable notebook now exists for every main figure in `notebooks/paper_figures/`. The suite includes 28 independent subfigure export cells: live panels save editable-text SVG plus directly rendered 600-dpi PNG; Figure 3 preserves its native SVG/PNG assembly artifacts. All seven executed successfully without refitting decision models. Reports: `reports/2026-11-28-individual-panel-exports.md` and `reports/2026-11-28-all-figure-notebooks.md`. Plan: `plans/2026-11-28-figure-by-figure-review.md`.
 
 Figure-by-figure review will now use the author-approved framework in `reports/2026-11-28-figure-review-framework.md`: descriptive logistic fits only for behavioral psychometrics; direct model predictions for DDM panels; fit-domain-specific winners; explicit N/filtering; temporal attenuation without uniquely claiming leak; and unresolved pulse mismatch shown as a model constraint.
@@ -160,6 +166,10 @@ Primary paper question: integration versus extrema detection; primacy secondary,
   (3.3 confirmed the strict model); next: guess-bias fits, fit quality, gate 1 first pass, recovery (jobs running)
 
 ## Recent reports (newest first, keep about 10)
+- reports/2026-12-04-figure5-family-alternatives.md : Figure 5 alternatives separate a 19-model fitted-sv core from 23 grouped non-core candidates and add a family-level winner comparison
+- reports/2026-12-01-notebook-native-figure5.md : Figure 5 now builds four standalone panels and both 5A/5B composites directly in the notebook from canonical score tables; no completed artwork or crop operations remain.
+- reports/2026-11-30-notebook-native-figures-3-4.md : Figures 3–4 now render/export standalone notebook-native panels before their composites; Figures 5–7 remain pending.
+- reports/2026-11-30-model-nomenclature.md : active figures/manuscript use canonical ACC/RF/ED × ME/Coh labels while immutable analysis IDs remain reproducible
 - reports/2026-11-28-individual-panel-exports.md : All seven figure notebooks now provide 28 independent, revisioned PNG/SVG panel exports; 24 live panels render directly at 600 dpi.
 - reports/2026-11-28-all-figure-notebooks.md : Seven editable figure notebooks execute successfully; variants remain within Figures 5–7 and exports are non-overwriting.
 - reports/2026-11-28-direct-data-figure-notebook.md : Figure 1 notebook now recomputes from canonical trials; accepted summaries match and stale-CSV/OpenCV dependency issues are removed
@@ -280,6 +290,7 @@ Primary paper question: integration versus extrema detection; primacy secondary,
 - Screen geometry not corrected in ME (ME methods §3.7).
 
 ## Decisions
+- 2026-11-30: Use ACC-ME, RF-ME, ED-ME, ACC-Coh and ED-Coh in all active presentation surfaces; retain C/E/ES/DDMx/ESx only as internal analysis IDs and in historical provenance. See reports/2026-11-30-model-nomenclature.md.
 - 2026-11-28: Use independent revision-tagged panel cells as the manual figure-editing workflow; live panels export directly at 600 dpi and editable-text SVG, with no implicit overwrite. See reports/2026-11-28-individual-panel-exports.md.
 - 2026-11-28: Review figures against the corrected accumulation/pulse framework; do not revert to the older unqualified “confirmed primacy/leaky+urgency winner” summary. See reports/2026-11-28-figure-review-framework.md.
 - 2026-11-28: Retain `pulse_norm_ugm_no_sv`; the transient high-pass family fails A/A2 and does not replace the Figure 6/7 pulse-only winner. See reports/2026-11-28-transient-channel-results.md.
