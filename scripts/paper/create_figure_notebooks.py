@@ -103,7 +103,9 @@ EXPORT_ROOT = BASE / 'notebook_exports'
 EXPORT_ROOT.mkdir(parents=True, exist_ok=True)
 assert processed_dir.exists(), processed_dir
 
-from scripts.paper.notebook_panel_export import export_panel, copy_panel_artifacts
+from scripts.paper.notebook_panel_export import (
+    allocate_revision_dir, copy_panel_artifacts, export_panel, next_revision_stem,
+)
 """
 
 
@@ -119,15 +121,16 @@ def panel_export_cells(
         label, bounds, *options = panel
         hide_axes_expression = options[0] if options else "None"
         hide_artists_expression = options[1] if len(options) > 1 else "None"
-        variable = f"PANEL_{prefix}_{label}_REVISION".upper().replace("-", "_")
         cells.extend(
             [
                 markdown(f"### Panel {label} — export PNG and SVG"),
                 code(
-                    f"""{variable} = 'v1'  # change this tag for the next revision
+                    f"""panel_{label.lower()}_stem = next_revision_stem(
+    {output_expression} / 'panels', '{prefix}_{label}'
+)
 panel_{label.lower()} = export_panel(
     {figure_expression}, {bounds!r},
-    {output_expression} / 'panels' / f'{prefix}_{label}_{{{variable}}}',
+    panel_{label.lower()}_stem,
     png_dpi=600,
     hide_axes={hide_axes_expression},
     hide_artists={hide_artists_expression},
@@ -141,8 +144,15 @@ print(panel_{label.lower()}['svg'])
     return cells
 
 
-def runner(script: str, arguments: str, image: str, output_expression: str) -> str:
-    return f"""# The plotting script refuses to overwrite a prior revision. Change RUN_TAG to rerun.
+def runner(
+    script: str,
+    arguments: str,
+    image: str,
+    output_expression: str,
+    output_root_expression: str,
+) -> str:
+    return f"""# Every render gets a new run path; the plotting script creates the directory.
+{output_expression} = next_revision_stem({output_root_expression}, 'run')
 _script = ROOT / {script!r}
 __file__ = str(_script)
 _old_argv = sys.argv[:]
@@ -170,8 +180,8 @@ Editable reconstruction of the current conceptual model figure. The trajectories
         code(SETUP),
         markdown("""## Revision control
 
-Exports are isolated from accepted artwork and never overwritten. Change `RUN_TAG` for each manual revision."""),
-        code("RUN_TAG = 'manual_v1'\nOUTPUT = EXPORT_ROOT / 'figure02' / RUN_TAG\n"),
+Exports are isolated from accepted artwork. Every render automatically creates the next `run_vNNN` directory, and every panel cell automatically creates its next revision."""),
+        code("OUTPUT_ROOT = EXPORT_ROOT / 'figure02'\n"),
         markdown("""## Editable plotting source
 
 This is a notebook snapshot of `scripts/paper/figure2_models.py`. Its generated coordinates and comparison table are provenance outputs."""),
@@ -183,7 +193,7 @@ This is a notebook snapshot of `scripts/paper/figure2_models.py`. Its generated 
             tags=["figure-source", "editable"],
         ),
         markdown("## Render and preview"),
-        code(runner(source, "['--output', str(OUTPUT)]", "figure2.png", "OUTPUT")),
+        code(runner(source, "['--output', str(OUTPUT)]", "figure2.png", "OUTPUT", "OUTPUT_ROOT")),
     ]
     cells.append(markdown("""## Export individual subfigures
 
@@ -208,8 +218,7 @@ Editable assembly of the current Figure 3 panels. This notebook preserves the ac
 
 This is presently an assembly notebook: component analyses remain versioned upstream artifacts. During panel review, a component can be replaced by direct plotting code without changing the other panels."""),
         code(SETUP),
-        code("""RUN_TAG = 'manual_v1'
-OUTPUT = EXPORT_ROOT / 'figure03' / RUN_TAG
+        code("""OUTPUT_ROOT = EXPORT_ROOT / 'figure03'
 DISPLAY_ALTERNATIVE = 'A2'  # 'A1' = LL+BIC; 'A2' = bits/trial+BIC
 MODEL_FIT_STEM = BASE / 'figure3B_direct_model_points_2026-11-25_v2/figure3B_model_C'
 assert MODEL_FIT_STEM.with_suffix('.png').exists()
@@ -224,6 +233,7 @@ Edit `positions` and the canvas dimensions in `main()` to rearrange panels. Sour
             "['--output', str(OUTPUT), '--behavior-first', '--panel-b', str(MODEL_FIT_STEM)]",
             "figure3_{DISPLAY_ALTERNATIVE}.png",
             "OUTPUT",
+            "OUTPUT_ROOT",
         )),
     ]
     cells.append(markdown("""## Export individual subfigures
@@ -236,15 +246,16 @@ Figure 3 is currently assembled from native panel artifacts. Each cell copies th
         "D": "DRAFT / PANELS['C']",
     }
     for label, source_expression in panel_sources.items():
-        variable = f"PANEL_FIGURE03_{label}_REVISION"
         cells.extend(
             [
                 markdown(f"### Panel {label} — export native PNG and SVG"),
                 code(
-                    f"""{variable} = 'v1'  # change this tag for the next revision
+                    f"""panel_{label.lower()}_stem = next_revision_stem(
+    OUTPUT / 'panels', 'figure03_{label}'
+)
 panel_{label.lower()} = copy_panel_artifacts(
     {source_expression},
-    OUTPUT / 'panels' / f'figure03_{label}_{{{variable}}}',
+    panel_{label.lower()}_stem,
 )
 display(IPythonImage(filename=str(panel_{label.lower()}['png'])))
 print(panel_{label.lower()}['svg'])
@@ -264,8 +275,7 @@ Editable reconstruction of the latest finalized Figure 4. It reuses versioned an
 
 Important sampling constraint: the overall early/middle analysis has 10 mice, whereas late-pulse support has 6 mice. The notebook must retain the support labels and filtered/responded-only scope when panels are modified."""),
         code(SETUP),
-        code("""RUN_TAG = 'manual_v1'
-OUTPUT = EXPORT_ROOT / 'figure04' / RUN_TAG
+        code("""OUTPUT_ROOT = EXPORT_ROOT / 'figure04'
 PREVIOUS = BASE / 'figure4_revision_2026-11-18_v5'
 TIMING = BASE / 'pulse_time_ordinal_2026-11-18'
 INTERACTION = BASE / 'pulse_time_direction_interaction_2026-11-18'
@@ -289,6 +299,7 @@ The CSVs loaded below are versioned analysis artifacts (fit estimates/bootstrap 
             "['--previous', str(PREVIOUS), '--timing', str(TIMING), '--interaction', str(INTERACTION), '--output', str(OUTPUT), '--persistence-sequence', '--dilution-only', '--exponential-overlay', str(EXPONENTIAL), '--compact-connected']",
             "figure4.png",
             "OUTPUT",
+            "OUTPUT_ROOT",
         )),
     ]
     cells.append(markdown("""## Export individual subfigures
@@ -320,10 +331,8 @@ One notebook contains both current alternatives: **5A**, models fitted to pulse-
 
 The score tables are versioned outputs of expensive cross-validation/model fits. This notebook verifies and plots them but does not rerun optimization."""),
         code(SETUP),
-        code("""RUN_TAG = 'manual_v1'
-RUN_VARIANTS = {'5a': True, '5b': True}
-OUTPUT_5A = EXPORT_ROOT / 'figure05' / RUN_TAG / '5a_pulse_only'
-OUTPUT_5B = EXPORT_ROOT / 'figure05' / RUN_TAG / '5b_all_trials'
+        code("""RUN_VARIANTS = {'5a': True, '5b': True}
+OUTPUT_ROOT = EXPORT_ROOT / 'figure05'
 """),
         markdown("""## 5A — pulse-only model comparison
 
@@ -336,6 +345,7 @@ Edit this source cell for labels, ordering display, axes, or schematic geometry.
             tags=["figure-source", "editable", "variant-5a"],
         ),
         code("""if RUN_VARIANTS['5a']:
+    OUTPUT_5A = next_revision_stem(OUTPUT_ROOT / '5a_pulse_only', 'run')
     _script = ROOT / 'scripts/paper/figure5_pulse_only_bits.py'
     __file__ = str(_script)
     _old_argv = sys.argv[:]
@@ -357,6 +367,7 @@ This source cell is intentionally separate so running it redefines its own const
             tags=["figure-source", "editable", "variant-5b"],
         ),
         code("""if RUN_VARIANTS['5b']:
+    OUTPUT_5B = next_revision_stem(OUTPUT_ROOT / '5b_all_trials', 'run')
     _script = ROOT / 'scripts/paper/figure5_all_trials_bits.py'
     __file__ = str(_script)
     _old_argv = sys.argv[:]
@@ -400,10 +411,8 @@ One notebook contains both alternatives: **6A**, the best all-trial model; and *
 
 The saved full-fit simulations are versioned fit products. These panels are goodness-of-fit displays, not held-out validation; controls in 6B are predictions rather than fitted trials."""),
         code(SETUP),
-        code("""RUN_TAG = 'manual_v1'
-RUN_VARIANTS = {'6a': True, '6b': True}
-OUTPUT_6A = EXPORT_ROOT / 'figure06' / RUN_TAG / '6a_all_trials'
-OUTPUT_6B = EXPORT_ROOT / 'figure06' / RUN_TAG / '6b_pulse_only'
+        code("""RUN_VARIANTS = {'6a': True, '6b': True}
+OUTPUT_ROOT = EXPORT_ROOT / 'figure06'
 """),
         markdown("## 6A — all-trial winner (editable source)"),
         code(
@@ -414,6 +423,7 @@ OUTPUT_6B = EXPORT_ROOT / 'figure06' / RUN_TAG / '6b_pulse_only'
             tags=["figure-source", "editable", "variant-6a"],
         ),
         code("""if RUN_VARIANTS['6a']:
+    OUTPUT_6A = next_revision_stem(OUTPUT_ROOT / '6a_all_trials', 'run')
     _script = ROOT / 'scripts/paper/figure6_best_all_trial_fit.py'
     __file__ = str(_script)
     _old_argv = sys.argv[:]
@@ -433,6 +443,7 @@ OUTPUT_6B = EXPORT_ROOT / 'figure06' / RUN_TAG / '6b_pulse_only'
             tags=["figure-source", "editable", "variant-6b"],
         ),
         code("""if RUN_VARIANTS['6b']:
+    OUTPUT_6B = next_revision_stem(OUTPUT_ROOT / '6b_pulse_only', 'run')
     _script = ROOT / 'scripts/paper/figure6_best_pulse_only_fit.py'
     __file__ = str(_script)
     _old_argv = sys.argv[:]
@@ -474,12 +485,8 @@ This notebook renders **7A** for the Figure 6A all-trial winner and **7B** for t
 
 The model lines are predictive checks, not proof that temporal attenuation uniquely identifies leak. The remaining early-pulse/timing mismatch is part of the result."""),
         code(SETUP),
-        code("""RUN_TAG = 'manual_v1'
-RUN_VARIANTS = {'7a': True, '7b': True}
-OUTPUTS = {
-    key: EXPORT_ROOT / 'figure07' / RUN_TAG / key
-    for key in RUN_VARIANTS
-}
+        code("""RUN_VARIANTS = {'7a': True, '7b': True}
+OUTPUT_ROOT = EXPORT_ROOT / 'figure07'
 """),
         markdown("""## Editable plotting source
 
@@ -492,7 +499,9 @@ The source cell recomputes displayed summaries from the versioned fit browser an
             tags=["figure-source", "editable"],
         ),
         markdown("## Render and preview both alternatives"),
-        code("""for _variation, _run in RUN_VARIANTS.items():
+        code("""RUN_DIR = allocate_revision_dir(OUTPUT_ROOT)
+OUTPUTS = {key: RUN_DIR / key for key in RUN_VARIANTS}
+for _variation, _run in RUN_VARIANTS.items():
     if not _run:
         continue
     __file__ = str(ROOT / 'scripts/paper/figure7_simulated_pulse_checks.py')

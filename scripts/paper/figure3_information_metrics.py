@@ -22,6 +22,7 @@ import numpy as np
 import pandas as pd
 import torch
 from scripts.paper.style import RC
+from scripts.paper.model_labels import model_display_labels
 from scripts.ddm.fit_mouse_ddm import load_inputs, responded_only, select, cv_folds, heldout_nll
 from scripts.ddm.primacy import make_model
 
@@ -54,7 +55,7 @@ def draw(values, title, ylabel, direction, letter, path, book):
         for j,value in enumerate(y):
             label=f'{value:.3f}' if 'bits' in ylabel else f'{value:.1f}'
             ax.text(j,value+pad*.20,label,ha='center',fontsize=6.3)
-        ax.set(xticks=range(5),xticklabels=MODELS,xlabel='Model',ylabel=ylabel,
+        ax.set(xticks=range(5),xticklabels=model_display_labels(MODELS),xlabel='Model',ylabel=ylabel,
                xlim=(-.45,4.45),ylim=(float(y.min())-pad,float(y.max())+pad))
         ax.yaxis.set_major_locator(MaxNLocator(nbins=4))
         ax.ticklabel_format(axis='y',style='plain',useOffset=False)
@@ -162,7 +163,7 @@ def main():
     with PdfPages(args.output/'information_metrics.pdf') as book:
         draw(group.joint_test_logscore_bits_per_trial,'Joint test log score','Test choice + RT log score\n(bits/trial)','higher','B',args.output/'test_joint_bits',book)
         draw(group.choice_test_gain_bits_per_trial,'Choice prediction gain','Choice test gain over bias null\n(bits/trial)','higher','B',args.output/'test_choice_gain_bits',book)
-        draw(group.delta_bic_vs_C,'Complexity-adjusted model fit','Mean ΔBIC relative to C','lower','C',args.output/'delta_bic',book)
+        draw(group.delta_bic_vs_C,'Complexity-adjusted model fit','Mean ΔBIC relative to ACC-ME','lower','C',args.output/'delta_bic',book)
     manifest={'scope':'Score transformations, training-only choice null and independent fixed-parameter training rescoring; no fitting.',
               'models':MODELS,'mice':mice,'seeds':args.seeds,'simulation_repetitions':args.n_reps,
               'formulas':{'joint_test_bits':'-saved_test_nll/(n_test*ln(2)); joint quantile log score, not a Bernoulli-normalized information gain',

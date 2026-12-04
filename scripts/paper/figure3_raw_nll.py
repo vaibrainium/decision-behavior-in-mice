@@ -11,6 +11,7 @@ from matplotlib.ticker import MaxNLocator
 import numpy as np
 import pandas as pd
 from scripts.paper.style import RC
+from scripts.paper.model_labels import model_display_labels
 
 ROOT = Path(__file__).resolve().parents[2]
 MODELS = ['C','E','ES','DDMx','ESx']
@@ -57,7 +58,7 @@ def main():
             padding = max(span*.30,1.)
             for pos,value in enumerate(group['mean']):
                 ax.text(pos,value+padding*.20,f'{value:,.1f}',ha='center',fontsize=6.4)
-            ax.set(xticks=range(5),xticklabels=MODELS,ylabel='Mean total held-out NLL',
+            ax.set(xticks=range(5),xticklabels=model_display_labels(MODELS),ylabel='Mean total held-out NLL',
                    xlabel='Model',xlim=(-.45,4.45),ylim=(float(group['mean'].min())-padding,float(group['mean'].max())+padding))
             ax.yaxis.set_major_locator(MaxNLocator(nbins=4))
             ax.ticklabel_format(axis='y',style='plain',useOffset=False)
@@ -76,7 +77,7 @@ def main():
                 for pos,value in enumerate(values.test_nll):
                     ax.text(value+largest*.025,pos,f'{value:.2f}',va='center',fontsize=5.8)
                 ax.set_title(f'{mouse}\nn = {int(values.control_trials.iloc[0]):,}',fontsize=7,pad=5)
-                ax.set_yticks(range(5),MODELS,fontsize=6.2)
+                ax.set_yticks(range(5),model_display_labels(MODELS),fontsize=6.2)
                 ax.tick_params(axis='x',labelsize=6.2)
                 ax.tick_params(axis='y',length=0)
                 ax.xaxis.set_major_locator(MaxNLocator(nbins=2))

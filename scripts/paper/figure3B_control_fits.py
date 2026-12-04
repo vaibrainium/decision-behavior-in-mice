@@ -17,6 +17,7 @@ from scripts.ddm.fit_mouse_ddm import load_inputs, responded_only, select
 from scripts.ddm.primacy import make_model, simulate_outcomes
 from scripts.paper.figure3_information_metrics import SPECS, MODELS
 from scripts.paper.style import RC
+from scripts.paper.model_labels import MODEL_ABBREVIATION_NOTE, model_display_label
 
 ROOT = Path(__file__).resolve().parents[2]
 DDM = Path('/mnt/data/processed/ddm')
@@ -45,7 +46,7 @@ def draw(out, pg, rg):
         fig.text(.075,.91,'Points: data   |   Lines: full-control model fits   |   Shading: data SEM across mice',fontsize=7,color='.3')
         for j,model in enumerate(MODELS):
             p, t = axes[:,j]
-            p.set_title(model,fontsize=9,pad=8)
+            p.set_title(model_display_label(model),fontsize=9,pad=8)
             z=pg[pg.model=='data'];q=pg[pg.model==model]
             p.fill_between(z.coh,z['mean']-z['sem'],z['mean']+z['sem'],color='.5',alpha=.15,lw=0)
             p.plot(z.coh,z['mean'],'o',c='.15',ms=3)
@@ -149,7 +150,7 @@ def main():
         'aggregation':'Pool simulation response counts and RT sums across repetitions within mouse, then equal-mouse means',
         'figure1_difference':'One additional Figure 1 control trial PSUIM7_14_1_344 is absent in model inputs; B uses modeled population.',
         'checks':{'fifty_successful_control_fits_counts_match':True,'same_rt_mouse_cells_all_candidates':True,'other_figure1_choice_cells_match':True}},indent=2)+'\n')
-    (a.output/'caption.md').write_text('''Panel B. Control psychometric and chronometric functions with model fits. Columns show C, E, ES, DDMx and ESx. Top: P(right choice) versus signed coherence. Bottom: mean RT conditional on right (orange circles) or left choice (blue squares), using solid model traces. Points show observed equal-mouse means and shaded bands show pointwise SEM across contributing mice. Lines are fixed-parameter predictions from saved full-control fits on each mouse's actual control input schedules, conditional on a simulated response between 0.3 and 5 s. Predictions pool response counts/RT sums across 20 repetitions within mouse before averaging mice. These are descriptive in-sample fits, distinct from A's held-out test score. RT curves use the same mouse/coherence/choice cells as data, restricted to at least 10 observed trials per cell. Mouse counts vary by cell and are exported. All 14,014 modeled controls are included. Figure 1 includes one additional control trial (PSUIM7_14_1_344) absent from model inputs. No new fits or significance tests. No four-parameter logistic is fitted to these model curves.\n''')
+    (a.output/'caption.md').write_text(f'''Panel B. Control psychometric and chronometric functions with model fits. Columns show ACC-ME, RF-ME, ED-ME, ACC-Coh and ED-Coh. Top: P(right choice) versus signed coherence. Bottom: mean RT conditional on right (orange circles) or left choice (blue squares), using solid model traces. Points show observed equal-mouse means and shaded bands show pointwise SEM across contributing mice. Lines are fixed-parameter predictions from saved full-control fits on each mouse's actual control input schedules, conditional on a simulated response between 0.3 and 5 s. Predictions pool response counts/RT sums across 20 repetitions within mouse before averaging mice. These are descriptive in-sample fits, distinct from A's held-out test score. RT curves use the same mouse/coherence/choice cells as data, restricted to at least 10 observed trials per cell. Mouse counts vary by cell and are exported. All 14,014 modeled controls are included. Figure 1 includes one additional control trial (PSUIM7_14_1_344) absent in model inputs. No new fits or significance tests. No four-parameter logistic is fitted to these model curves. {MODEL_ABBREVIATION_NOTE}\n''')
     print('Panel B exported:',a.output,flush=True)
 
 

@@ -9,6 +9,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from scripts.paper.style import RC
+from scripts.paper.model_labels import model_display_labels
 
 
 def main():
@@ -26,13 +27,14 @@ def main():
         for i in range(5):
             for j in range(5):
                 n=int(c.iloc[i,j]);ax.text(j,i,str(n),ha='center',va='center',color='white' if n>=12 else 'black',fontsize=8)
-        ax.set(xticks=range(5),xticklabels=order,yticks=range(5),yticklabels=order,xlabel='Best-scoring candidate',ylabel='Generating model')
+        display_order=model_display_labels(order)
+        ax.set(xticks=range(5),xticklabels=display_order,yticks=range(5),yticklabels=display_order,xlabel='Best-scoring candidate',ylabel='Generating model')
         fig.colorbar(im,ax=ax,shrink=.8,pad=.03).set_label('Fraction of 20 dataset pairs',fontsize=6.5)
         ax.set_title('C   Model recovery',fontsize=9,pad=14,loc='left')
         ax=axes[1];yy=np.arange(3)
-        for key,offset,color,marker,label in [('rep_E',-.12,'#0072B2','o','C better than E'),('rep_ES',.12,'#D55E00','s','C better than ES')]:
+        for key,offset,color,marker,label in [('rep_E',-.12,'#0072B2','o','ACC-ME better than RF-ME'),('rep_ES',.12,'#D55E00','s','ACC-ME better than ED-ME')]:
             ax.scatter(d[key],yy+offset,c=color,marker=marker,s=26,label=label)
-        ax.set(xlim=(-.08,1.08),ylim=(2.6,-.6),xticks=[0,.5,1],yticks=yy,yticklabels=['C-generated','E-generated','ES-generated'],xlabel='Fraction of recombined cohorts\nreproducing accumulation preference')
+        ax.set(xlim=(-.08,1.08),ylim=(2.6,-.6),xticks=[0,.5,1],yticks=yy,yticklabels=['ACC-ME-generated','RF-ME-generated','ED-ME-generated'],xlabel='Fraction of recombined cohorts\nreproducing accumulation preference')
         ax.legend(frameon=False,fontsize=6,loc='center',bbox_to_anchor=(.52,.40))
         ax.set_title('D   Cohort-level recovery',fontsize=9,pad=14,loc='left')
         ax.text(.5,-.36,'1,024 recombinations of the same replicates',transform=ax.transAxes,ha='center',fontsize=5.7,color='.3')

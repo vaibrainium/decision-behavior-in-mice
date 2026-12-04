@@ -10,6 +10,7 @@ from matplotlib.ticker import MaxNLocator
 import numpy as np
 import pandas as pd
 from scripts.paper.style import RC
+from scripts.paper.model_labels import model_display_labels
 
 MODELS = ['C', 'E', 'ES', 'DDMx', 'ESx']
 BLUE = '#0072B2'
@@ -17,7 +18,7 @@ ORANGE = '#C45B00'
 
 
 def axis_style(ax, values, ylabel, color='.2'):
-    ax.set(xticks=range(5), xticklabels=MODELS, xlabel='Model', ylabel=ylabel, xlim=(-.45, 4.45))
+    ax.set(xticks=range(5), xticklabels=model_display_labels(MODELS), xlabel='Model', ylabel=ylabel, xlim=(-.45, 4.45))
     ax.yaxis.set_major_locator(MaxNLocator(nbins=4))
     ax.ticklabel_format(axis='y', style='plain', useOffset=False)
     ax.margins(y=.25)

@@ -7,6 +7,7 @@ import re
 import xml.etree.ElementTree as ET
 from PIL import Image, ImageDraw, ImageFont
 from matplotlib.font_manager import findfont, FontProperties
+from scripts.paper.model_labels import model_display_label
 
 DRAFT=Path('dissemination/paper_accumulation/draft_2026-11-15')
 PANELS={
@@ -28,10 +29,14 @@ def relabel(node, raster, key):
         elif key=='B' and text=='B' and 'font-weight: 700' in style:new='C'
         elif key=='C' and text=='C   Model recovery':new='D   Model recovery'
         elif key=='C' and text.startswith('Approved Figure 3C'):new=''  # Drop historical review annotation only.
+        elif key=='B' and 'Model C' in text:new=text.replace('Model C','ACC-ME')
+        elif key in ['A1','A2','B','C'] and text in {'C','E','ES','DDMx','ESx'}:
+            new=model_display_label(text)
         if new is None:continue
         size=float(re.search(r'font-size: ([0-9.]+)',style).group(1))*scale
         font=ImageFont.truetype(findfont(FontProperties(family='DejaVu Sans',weight='bold' if 'font-weight: 700' in style else 'normal')),round(size))
-        anchor='ms' if 'text-anchor: middle' in style else 'ls'
+        anchor=('ms' if 'text-anchor: middle' in style else
+                'rs' if 'text-anchor: end' in style else 'ls')
         xy=(float(el.get('x'))*scale,float(el.get('y'))*scale)
         draw=ImageDraw.Draw(raster);box=draw.textbbox(xy,text,font=font,anchor=anchor)
         draw.rectangle((box[0]-3,box[1]-3,box[2]+3,box[3]+3),fill='white')

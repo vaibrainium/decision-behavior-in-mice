@@ -28,6 +28,7 @@ from scripts.paper.fig1_task_behaviour import (
 )
 from scripts.behavior.huk_shadlen_replication import load as load_huk
 from scripts.behavior.pulse_decomposition import design
+from scripts.paper.model_labels import model_display_labels
 
 ROOT = Path(__file__).resolve().parents[2]
 TABLES = 'dissemination/paper_accumulation/tables/'
@@ -265,7 +266,7 @@ def figure2(b, book):
         offset=np.linspace(-.12,.12,len(MICE))[MICE.index(mouse)]
         ax.plot([offset,1+offset],[z.loc['E','per_1000'],z.loc['ES','per_1000']],c='.75',lw=.5,zorder=0)
     ax.axhline(0,c='.5',lw=.8)
-    ax.set(xticks=[0,1],xticklabels=['Rapid forgetting\n(E)','Sample extrema\n(ES)'],ylabel='Alternative − accumulation NLL\n(per 1,000 control trials)',xlim=(-.35,1.48))
+    ax.set(xticks=[0,1],xticklabels=['RF-ME\nRapid forgetting','ED-ME\nExtrema detection'],ylabel='Alternative − ACC-ME NLL\n(per 1,000 control trials)',xlim=(-.35,1.48))
     ax.text(.02,.98,'Points: mice; diamonds: mean ± SEM',transform=ax.transAxes,va='top',fontsize=6.1)
     label(ax,'A','Control prediction favors accumulation')
     ax=axes[0,1]
@@ -275,7 +276,7 @@ def figure2(b, book):
         ax.bar(j,vals['rt'],bottom=vals['choice'],color=ORANGE,label='RT' if j==0 else None,width=.56,hatch='//',lw=.25,edgecolor='white')
         ax.text(j,vals.sum()+.7,f'{vals.sum():.2f}',ha='center',fontsize=7)
     ax.axhline(0,c='.5',lw=.7)
-    ax.set(xticks=[0,1],xticklabels=['E','ES'],ylabel='Mean NLL advantage for accumulation\n(per 1,000 control trials)',ylim=(0,24))
+    ax.set(xticks=[0,1],xticklabels=['RF-ME','ED-ME'],ylabel='Mean NLL advantage for ACC-ME\n(per 1,000 control trials)',ylim=(0,24))
     ax.legend(loc='upper left')
     label(ax,'B','Most discrimination comes from RTs')
     ax=axes[1,0]
@@ -283,15 +284,16 @@ def figure2(b, book):
     for i in range(5):
         for j in range(5):
             n=int(conf.iloc[i,j]); ax.text(j,i,str(n),ha='center',va='center',color='white' if n>=12 else 'black',fontsize=7.7)
-    ax.set(xticks=range(5),xticklabels=order,yticks=range(5),yticklabels=order,xlabel='Best-scoring candidate',ylabel='Generating model')
+    display_order=model_display_labels(order)
+    ax.set(xticks=range(5),xticklabels=display_order,yticks=range(5),yticklabels=display_order,xlabel='Best-scoring candidate',ylabel='Generating model')
     cb=fig.colorbar(im,ax=ax,shrink=.75,pad=.025); cb.set_label('Fraction of 20 dataset pairs')
     label(ax,'C','Fixed-data strategy recovery')
     ax=axes[1,1]
     cc=cohort.set_index('generator').loc[['C','E','ES']]
     yy=np.arange(3)
-    for col,offset,color,marker,lab in [('rep_E',-.12,BLUE,'o','C better than E'),('rep_ES',.12,ORANGE,'s','C better than ES')]:
+    for col,offset,color,marker,lab in [('rep_E',-.12,BLUE,'o','ACC-ME better than RF-ME'),('rep_ES',.12,ORANGE,'s','ACC-ME better than ED-ME')]:
         ax.scatter(cc[col],yy+offset,c=color,marker=marker,s=32,label=lab)
-    ax.set(xlim=(-.08,1.08),ylim=(2.6,-.6),xticks=[0,.5,1],yticks=yy,yticklabels=['C-generated','E-generated','ES-generated'],xlabel='Fraction of recombined cohorts\nreproducing accumulation preference')
+    ax.set(xlim=(-.08,1.08),ylim=(2.6,-.6),xticks=[0,.5,1],yticks=yy,yticklabels=['ACC-ME-generated','RF-ME-generated','ED-ME-generated'],xlabel='Fraction of recombined cohorts\nreproducing accumulation preference')
     ax.legend(loc='center',bbox_to_anchor=(.55,.36))
     ax.text(.5,.03,'1,024 recombinations of the same replicates',transform=ax.transAxes,ha='center',fontsize=6.0)
     label(ax,'D','Cohort-level discrimination')

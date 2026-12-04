@@ -46,10 +46,10 @@ def pretty_family(family: str) -> str:
         "pw_shared_no_sv": "Linear · Shared pulse weight · no sᵥ",
         "pw_per_time": "Linear · Pulse weight by time · sᵥ",
         "pw_per_time_no_sv": "Linear · Pulse weight by time · no sᵥ",
-        "extrema_E_leak20-200": "Linear · Extrema detection E",
-        "extrema_sampling_ES": "Linear · Extrema sampling ES",
-        "stine_nominal_DDM": "Nominal coherence · Stine DDM",
-        "stine_nominal_ES": "Nominal coherence · Stine ES",
+        "extrema_E_leak20-200": "Linear · Rapid forgetting (RF-ME)",
+        "extrema_sampling_ES": "Linear · Extrema detection (ED-ME)",
+        "stine_nominal_DDM": "ACC-Coh · Stine implementation",
+        "stine_nominal_ES": "ED-Coh · Stine implementation",
     }
     if family in exact:
         return exact[family]
@@ -76,8 +76,8 @@ def pretty_family(family: str) -> str:
         "urgency": "Urgency",
         "leak_urgency": "Leak + urgency",
         "ugm": "UGM region",
-        "extrema_E_leak20-200": "Extrema detection E",
-        "extrema_sampling_ES": "Extrema sampling ES",
+        "extrema_E_leak20-200": "Rapid forgetting (RF-ME)",
+        "extrema_sampling_ES": "Extrema detection (ED-ME)",
     }
     if stem not in names:
         raise ValueError(f"unmapped joint family: {family}")

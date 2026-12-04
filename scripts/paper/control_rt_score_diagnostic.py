@@ -15,6 +15,7 @@ import pandas as pd
 import torch
 from scripts.ddm.fit_mouse_ddm import CENSOR_AT,EVAL_SEED,MIN_RT,MouseDDM,cv_folds,heldout_nll,load_inputs,make_params,responded_only,select
 from scripts.paper.style import RC
+from scripts.paper.model_labels import model_display_label
 
 MODELS=['C','E','ES']
 QUANTILES=[.1,.3,.5,.7,.9]
@@ -70,12 +71,12 @@ def plots(out,qgroup,bingroup,cohgroup,mouseparts):
         fig.suptitle('Why mean RT curves and held-out scores can rank differently',fontsize=9,y=.98)
         ax=axes[0,0]
         for model in MODELS:
-            z=qgroup[qgroup.model==model];ax.plot(z['quantile'],z.mae_ms,'o-',c=colors[model],ms=3,lw=1,label=model)
+            z=qgroup[qgroup.model==model];ax.plot(z['quantile'],z.mae_ms,'o-',c=colors[model],ms=3,lw=1,label=model_display_label(model))
         ax.set(xlabel='Conditional RT quantile',ylabel='Mean absolute quantile error (ms)',title='Matched held-out RT quantile accuracy')
         ax.legend(frameon=False,ncol=3,fontsize=6)
         ax=axes[0,1]
         for model in ['E','ES']:
-            z=bingroup[bingroup.model==model];ax.plot(z['bin'],z.adv_per1000,'o-',c=colors[model],ms=3,lw=1,label='C versus '+model)
+            z=bingroup[bingroup.model==model];ax.plot(z['bin'],z.adv_per1000,'o-',c=colors[model],ms=3,lw=1,label='ACC-ME versus '+model_display_label(model))
         ax.axhline(0,c='.7',ls=':',lw=.7);ax.set(xlabel='Observed RT bin (1 = fastest; 9 = slowest)',ylabel='Mean RT score advantage for C\n(NLL units / 1,000 controls)',title='Exact score contribution by RT bin',xticks=range(1,10))
         ax.legend(frameon=False,fontsize=6)
         ax=axes[1,0]
@@ -87,10 +88,10 @@ def plots(out,qgroup,bingroup,cohgroup,mouseparts):
         for j,model in enumerate(['E','ES']):
             z=mouseparts[(mouseparts.model==model)&(mouseparts.component=='rt')].set_index('mouse').loc[mice]
             ax.plot(range(len(mice)),z.adv_per1000,'o-',c=colors[model],ms=3,lw=.7)
-        ax.axhline(0,c='.7',ls=':',lw=.7);ax.set(xticks=range(len(mice)),xticklabels=mice,ylabel='RT score advantage for C\n(NLL units / 1,000 controls)',title='Individual-mouse contributions')
+        ax.axhline(0,c='.7',ls=':',lw=.7);ax.set(xticks=range(len(mice)),xticklabels=mice,ylabel='RT score advantage for ACC-ME\n(NLL units / 1,000 controls)',title='Individual-mouse contributions')
         ax.tick_params(axis='x',rotation=60,labelsize=5.5)
         for ax in axes.flat:ax.title.set_fontsize(7)
-        fig.text(.10,.025,'Diagnostic only. Positive score differences favor C; no new significance tests. All curves use CV fits.',fontsize=6,color='.3')
+        fig.text(.10,.025,'Diagnostic only. Positive score differences favor ACC-ME; no new significance tests. All curves use CV fits.',fontsize=6,color='.3')
         for ext in ['png','pdf','svg']:fig.savefig(out/f'control_rt_diagnostic.{ext}',dpi=300,facecolor='white')
         plt.close(fig)
 

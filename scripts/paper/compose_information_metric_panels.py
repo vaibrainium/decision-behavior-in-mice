@@ -9,6 +9,7 @@ from matplotlib.ticker import MaxNLocator
 import numpy as np
 import pandas as pd
 from scripts.paper.style import RC
+from scripts.paper.model_labels import model_display_labels
 
 
 def main():
@@ -19,7 +20,7 @@ def main():
     models=['C','E','ES','DDMx','ESx']
     g=pd.read_csv(a.input/'group_metrics.csv',index_col='model').loc[models]
     specs=[('B','Joint test likelihood', 'joint_test_logscore_bits_per_trial','Test choice + RT log score\n(bits/trial)','Higher is better'),
-           ('C','Complexity-adjusted fit','delta_bic_vs_C','Mean ΔBIC relative to C','Lower is better')]
+           ('C','Complexity-adjusted fit','delta_bic_vs_C','Mean ΔBIC relative to ACC-ME','Lower is better')]
     with plt.rc_context({**RC,'font.family':'DejaVu Sans'}):
         fig,axs=plt.subplots(1,2,figsize=(180/25.4,85/25.4))
         fig.subplots_adjust(left=.10,right=.98,bottom=.18,top=.74,wspace=.50)
@@ -29,7 +30,7 @@ def main():
             for j,v in enumerate(y):
                 label=f'{v:.3f}' if 'bits' in ylabel else f'{v:.1f}'
                 ax.text(j,v+pad*.2,label,ha='center',fontsize=6.2)
-            ax.set(xticks=range(5),xticklabels=models,xlabel='Model',ylabel=ylabel,
+            ax.set(xticks=range(5),xticklabels=model_display_labels(models),xlabel='Model',ylabel=ylabel,
                    xlim=(-.45,4.45),ylim=(y.min()-pad,y.max()+pad))
             ax.yaxis.set_major_locator(MaxNLocator(nbins=4));ax.ticklabel_format(axis='y',useOffset=False,style='plain')
             if 'BIC' in key.lower() or key=='delta_bic_vs_C': ax.axhline(0,c='.75',lw=.6,ls=':')

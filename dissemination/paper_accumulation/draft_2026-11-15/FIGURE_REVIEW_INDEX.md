@@ -56,15 +56,15 @@ Figure3 A–C panel review is checkpointed; A alternative choice remains deferre
 
 ## Figure 3 panels approved — 18 November 2026
 
-A: [both finalized alternatives](figure3A_final_alternatives_2026-11-17/README.md), final choice deferred. B: [approved model C fits](figure3B_final_2026-11-18/README.md). C: [approved recovery matrix](figure3C_final_2026-11-18/README.md). Former D result is in Results text only. All A–C panel reviews complete; combined figure assembly pending. This supersedes older C-review-pending notes below.
+A: [both finalized alternatives](figure3A_final_alternatives_2026-11-17/README.md), final choice deferred. B: [approved ACC-ME fits](figure3B_final_2026-11-18/README.md). C: [approved recovery matrix](figure3C_final_2026-11-18/README.md). Former D result is in Results text only. All A–C panel reviews complete; combined figure assembly pending. This supersedes older C-review-pending notes below.
 
 ## Current Figure 3 layout — A–C
 
-A: held-out model comparison with QMLE-based BIC (both accepted alternatives retained). B: approved model C psychometric/chronometric fits. C: model-recovery matrix (review pending). Cohort-level recombination recovery is reported in the [Results text](cohort_recovery_text_2026-11-18/results_paragraph.md), **not a figure panel**. This author decision supersedes older D preview/placement notes below. Earlier artwork remains archived.
+A: held-out model comparison with QMLE-based BIC (both accepted alternatives retained). B: approved ACC-ME psychometric/chronometric fits. C: model-recovery matrix (review pending). Cohort-level recombination recovery is reported in the [Results text](cohort_recovery_text_2026-11-18/results_paragraph.md), **not a figure panel**. This author decision supersedes older D preview/placement notes below. Earlier artwork remains archived.
 
 ## Approved Figure 3B — 18 November 2026
 
-[Accepted model C psychometric/chronometric panel](figure3B_final_2026-11-18/figure3B_model_C.pdf), [caption and source record](figure3B_final_2026-11-18/README.md). Author approved the smooth four-parameter psychometric version. Original full-control C estimates retained; optimization pilot not adopted. This supersedes older B-preview status below. Next: panel C recovery.
+[Accepted ACC-ME psychometric/chronometric panel](figure3B_final_2026-11-18/figure3B_model_C.pdf), [caption and source record](figure3B_final_2026-11-18/README.md). Author approved the smooth four-parameter psychometric version. Original full-control ACC-ME estimates retained; optimization pilot not adopted. This supersedes older B-preview status below. Next: panel C recovery.
 
 ## Finalized Figure 3A alternatives — selection pending
 
@@ -97,7 +97,7 @@ Current point-display A: figure3A_group_nll_points_2026-11-17_v3/figure3A.pdf. S
 Current A: figure3A_group_nll_connected_2026-11-17/figure3A.pdf — same raw mean points, now connected by an author-requested visual-guide line.
 
 
-Current B/C preview: figure3_information_metrics_panels_2026-11-17/bits_and_delta_bic.pdf — joint held-out choice + RT log score in bits/trial (higher better), and mean QMLE-based ΔBIC relative to C (lower better). Same five connected points/no error bars as A. Author assessment pending. Individual figures, full source tables, checks and captions: figure3_information_metrics_2026-11-17/. Separate test_choice_gain_bits.pdf implements the Ashwood GLM-HMM choice-only training-bias-null convention; it is not the joint choice/RT metric. BIC uses independent full-training fixed-parameter scoring, never CV NLL. See .agents/reports/2026-11-17-figure3-bits-bic.md from repo root for reproducibility/caveats. Earlier Figure 3 unchanged.
+Current B/C preview: figure3_information_metrics_panels_2026-11-17/bits_and_delta_bic.pdf — joint held-out choice + RT log score in bits/trial (higher better), and mean QMLE-based ΔBIC relative to ACC-ME (lower better). Same five connected points/no error bars as A. Author assessment pending. Individual figures, full source tables, checks and captions: figure3_information_metrics_2026-11-17/. Separate test_choice_gain_bits.pdf implements the Ashwood GLM-HMM choice-only training-bias-null convention; it is not the joint choice/RT metric. BIC uses independent full-training fixed-parameter scoring, never CV NLL. See .agents/reports/2026-11-17-figure3-bits-bic.md from repo root for reproducibility/caveats. Earlier Figure 3 unchanged.
 
 Current C at author request: figure3_absolute_bic_2026-11-17/absolute_bic.pdf (absolute mean QMLE-based BIC; no reference subtraction). Same verified scores, five connected points, no error bars. Previous ΔBIC preview preserved. Author assessment pending.
 
@@ -109,9 +109,9 @@ Latest panel A alternatives: figure3A_both_dual_axes_2026-11-17/A1_ll_bic_dual_a
 
 Current Figure3B preview: [control psychometric and choice-conditioned RT model overlays](figure3B_control_fits_2026-11-18/figure3B.pdf), with [caption](figure3B_control_fits_2026-11-18/caption.md). Author rejects earlier decomposition B. Predictions use saved full-control parameters (descriptive in-sample), not held-out curves. Five candidates; data points/SEM, model lines. One extra Figure1 missing-timing control is absent from modeled population and documented. B awaits author review; A alternatives unchanged.
 
-Latest B: [model C psychometric and chronometric fits](figure3B_model_C_2026-11-18/figure3B_model_C.pdf), [caption](figure3B_model_C_2026-11-18/caption.md). Author chooses C alone, superseding the five-model B preview for current review. Full-control parameters/curves; held-out scores in A assess unseen controls. Pulse deferred. B awaits author review.
+Latest B: [ACC-ME psychometric and chronometric fits](figure3B_model_C_2026-11-18/figure3B_model_C.pdf), [caption](figure3B_model_C_2026-11-18/caption.md). Author chooses ACC-ME alone, superseding the five-model B preview for current review. Full-control parameters/curves; held-out scores in A assess unseen controls. Pulse deferred. B awaits author review.
 
-Current smooth-psychometric B: [model C artwork](figure3B_model_C_logit4_2026-11-18/figure3B_model_C.pdf), [caption](figure3B_model_C_logit4_2026-11-18/caption.md). Author logit_4 curves fitted separately to data and model C group probabilities; raw data points and RT plot unchanged. Coefficients/dense curves exported. Descriptive smoothing does not refit DDM parameters. Supersedes joined-segment psychometric preview for current review.
+Current smooth-psychometric B: [ACC-ME artwork](figure3B_model_C_logit4_2026-11-18/figure3B_model_C.pdf), [caption](figure3B_model_C_logit4_2026-11-18/caption.md). Author logit_4 curves fitted separately to data and ACC-ME group probabilities; raw data points and RT plot unchanged. Coefficients/dense curves exported. Descriptive smoothing does not refit DDM parameters. Supersedes joined-segment psychometric preview for current review.
 
 Held-out RT diagnostic (not yet a manuscript panel): [plot](control_rt_score_diagnostic_2026-11-18_v2/control_rt_diagnostic.pdf), [results](control_rt_score_diagnostic_2026-11-18_v2/RESULTS.md). Exact C/E/ES CV score decomposition and matched conditional-quantile errors explain mean-fit versus score ranking. Existing A/B untouched; author to decide placement.
 
@@ -129,7 +129,7 @@ Current Figure4 v4: [full figure with paired α/β B](figure4_revision_2026-11-1
 
 ## Selected Figure 3D — 18 November 2026
 
-Author approved the [exponential conditional-accuracy panel](figure3_exponential_2026-11-18/figure3D_exponential.pdf), with [caption](figure3_exponential_2026-11-18/caption.md) and [acceptance record](figure3_exponential_2026-11-18/acceptance.json). Figure 3 now comprises A: model comparison (both accepted alternatives retained); B: model C psychometric/chronometric fits; C: model recovery; D: conditional accuracy with descriptive exponential fits. Main shading is data SEM, not fitted-curve uncertainty. Weak-coherence time constants remain poorly identified. This supersedes earlier candidate-D/selection-pending notes. The former cohort-recovery D remains in Results text. Final A choice and combined artwork assembly remain pending.
+Author approved the [exponential conditional-accuracy panel](figure3_exponential_2026-11-18/figure3D_exponential.pdf), with [caption](figure3_exponential_2026-11-18/caption.md) and [acceptance record](figure3_exponential_2026-11-18/acceptance.json). Figure 3 now comprises A: model comparison (both accepted alternatives retained); B: ACC-ME psychometric/chronometric fits; C: model recovery; D: conditional accuracy with descriptive exponential fits. Main shading is data SEM, not fitted-curve uncertainty. Weak-coherence time constants remain poorly identified. This supersedes earlier candidate-D/selection-pending notes. The former cohort-recovery D remains in Results text. Final A choice and combined artwork assembly remain pending.
 
 ## Figure3 working order approved — 18 November 2026
 

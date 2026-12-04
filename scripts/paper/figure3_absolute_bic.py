@@ -10,6 +10,7 @@ from matplotlib.ticker import MaxNLocator
 import numpy as np
 import pandas as pd
 from scripts.paper.style import RC
+from scripts.paper.model_labels import model_display_labels
 
 
 def main():
@@ -41,7 +42,7 @@ def main():
         ax.plot(range(5), y, 'o-', color='.2', lw=1, ms=5.5)
         for j, v in enumerate(y):
             ax.text(j, v+pad*.20, f'{v:.1f}', ha='center', fontsize=6.3)
-        ax.set(xticks=range(5), xticklabels=models, xlabel='Model', ylabel='Mean BIC (QMLE-based)',
+        ax.set(xticks=range(5), xticklabels=model_display_labels(models), xlabel='Model', ylabel='Mean BIC (QMLE-based)',
                xlim=(-.45, 4.45), ylim=(y.min()-pad, y.max()+pad))
         ax.yaxis.set_major_locator(MaxNLocator(nbins=4))
         ax.ticklabel_format(axis='y', style='plain', useOffset=False)

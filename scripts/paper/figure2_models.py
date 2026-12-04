@@ -1,4 +1,9 @@
-"""Draw Figure 2 model schematics and implementation table; no fitted predictions.
+"""Legacy command-line assembly for Figure 2.
+
+The current editable paper source of truth is
+``notebooks/paper_figures/figure02_control_models.ipynb``. This module remains
+for historical command-line reproduction and must not be imported for panel
+plotting by the paper notebook.
 
 Uses the C/E/ES update rules on one deliberately constructed increment sequence.
 The illustrative thresholds and time constants are exported, not fit to behavior.
@@ -14,6 +19,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from scripts.paper.style import RC, RIGHT_COLOR, LEFT_COLOR
+from scripts.paper.model_labels import MODEL_ABBREVIATION_NOTE, model_display_title
 
 
 def main():
@@ -40,9 +46,9 @@ def main():
         ('ES', 'Extrema detection', samples, .08, 'Test each sample;\nno sum across samples'),
     ]
     implementations = {
-        'C': ('C / DDMx', 'C: motion-energy input\nDrift variability + fast guesses\nDDMx: nominal-coherence input\nNo drift variability or fast guesses'),
-        'E': ('E', 'E: C with rapid leakage\nSame sensory and response components'),
-        'ES': ('ES / ESx', 'ES: motion-energy input\nDrift variability + fast guesses\nESx: nominal-coherence input\nNo drift variability or fast guesses'),
+        'C': ('ACC-ME / ACC-Coh', 'ACC-ME: motion-energy input\nDrift variability + fast guesses\nACC-Coh: nominal-coherence input\nNo drift variability or fast guesses'),
+        'E': ('RF-ME', 'RF-ME: ACC-ME with rapid leakage\nSame sensory and response components'),
+        'ES': ('ED-ME / ED-Coh', 'ED-ME: motion-energy input\nDrift variability + fast guesses\nED-Coh: nominal-coherence input\nNo drift variability or fast guesses'),
     }
     coordinates = pd.DataFrame({'time_s':time,'illustrative_increment':samples,'constructed_mean_increment':mean_increment})
     settings = {'scope':'Illustrative decision-stage dynamics only; not data or fitted predictions.',
@@ -51,19 +57,19 @@ def main():
                 'starting_state_centered':0,'thresholds':{},'first_crossing_indices':{},
                 'inspiration':{'doi':'10.7554/eLife.55365','figure':'1',
                                'url':'https://elifesciences.org/articles/55365/figures'},
-                'differences_from_reference':'C, E and ES are the locally tested matched candidates; no snapshot candidate is depicted.',
+                'differences_from_reference':'ACC-ME, RF-ME and ED-ME are the locally tested matched candidates; no snapshot candidate is depicted.',
                 'normalization':'Each decision signal is divided by its own illustrative threshold. Thresholds are not equated across models.',
                 'omitted_shared_components':'Sensory representation, across-trial drift variation, fast guesses, nondecision time and minimum-RT floor are not drawn.',
                 'checks':{'rapid_forgetting_matches_convolution':True,'C_matches_cumulative_sum':True,'ES_tests_single_samples':True}}
     settings['implementation_labels'] = {key: {'models': pair[0], 'description': pair[1]} for key, pair in implementations.items()}
     settings['scope'] += ' Three decision rules introduce five tested implementations; shared example increments do not imply identical fitted sensory inputs.'
     comparison = pd.DataFrame([
-        ['C','Accumulation','Motion energy','Yes','Yes'],
-        ['E','Rapid forgetting','Motion energy','Yes','Yes'],
-        ['ES','Extrema detection','Motion energy','Yes','Yes'],
-        ['DDMx','Accumulation','Nominal coherence','No','No'],
-        ['ESx','Extrema detection','Nominal coherence','No','No'],
-    ], columns=['Model','Decision rule','Input','Drift variability','Fast guesses'])
+        [model_display_title('C'),'Motion energy','Yes','Yes'],
+        [model_display_title('E'),'Motion energy','Yes','Yes'],
+        [model_display_title('ES'),'Motion energy','Yes','Yes'],
+        [model_display_title('DDMx'),'Nominal coherence','No','No'],
+        [model_display_title('ESx'),'Nominal coherence','No','No'],
+    ], columns=['Model','Input','Drift variability','Fast guesses'])
     with plt.rc_context({**RC, 'font.family':'DejaVu Sans'}):
         fig = plt.figure(figsize=(180/25.4,138/25.4))
         grid = fig.add_gridspec(2,3,left=.10,right=.985,bottom=.44,top=.80,
@@ -110,8 +116,8 @@ def main():
         table_ax = fig.add_axes([.10,.075,.885,.205])
         table_ax.set_axis_off()
         table = table_ax.table(cellText=comparison.values,
-                              colLabels=['Model','Decision rule','Input','Across-trial\ndrift variability','Fast guesses'],
-                              colWidths=[.09,.24,.27,.24,.16],
+                              colLabels=['Model','Input','Across-trial\ndrift variability','Fast guesses'],
+                              colWidths=[.35,.25,.24,.16],
                               cellLoc='left',colLoc='left',bbox=[0,0,1,1])
         table.auto_set_font_size(False)
         table.set_fontsize(6.8)
@@ -121,7 +127,7 @@ def main():
             cell.set_linewidth(.4)
             if row == 0:
                 cell.set_text_props(weight='medium')
-        fig.text(.10,.025,'Illustrative trajectories; scales normalized separately. Orange dots mark the first bound crossing.',fontsize=6.2,c='.35')
+        fig.text(.10,.025,MODEL_ABBREVIATION_NOTE + '\nIllustrative trajectories; scales normalized separately. Orange dots mark the first bound crossing.',fontsize=6.2,c='.35')
         for suffix in ['pdf','svg','png']:
             fig.savefig(args.output/f'figure2.{suffix}',dpi=300,facecolor='white')
         plt.close(fig)

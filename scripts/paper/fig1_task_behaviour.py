@@ -1,4 +1,9 @@
-"""Assemble manuscript Figure 1: task, pulse schedule, and control behaviour.
+"""Legacy command-line assembly for Figure 1.
+
+The current editable paper source of truth is
+``notebooks/paper_figures/figure01_task_behavior.ipynb``. This module remains
+for historical command-line reproduction and must not be imported for panel
+plotting by the paper notebook.
 
 The behavioral panels use scheduled-control trials.  Mouse-level summaries are
 computed before group means and SEMs.  Every plotted value is exported beside
@@ -78,21 +83,22 @@ def panel_task(ax):
                                  lw=1.1, color=RIGHT_COLOR))
     ax.text(1.67, 6.15, "dynamic random-dot\nmotion", ha="center", va="center", fontsize=6.2)
 
-    # Mouse head, eye, head post and lick ports.
-    ax.add_patch(Ellipse((5.10, 3.67), 2.65, 2.15, facecolor="#D9D9D9", edgecolor="0.25", lw=0.8))
-    ax.add_patch(Ellipse((4.35, 4.72), 0.72, 0.95, angle=25, facecolor="#D9D9D9", edgecolor="0.25", lw=0.7))
-    ax.add_patch(Circle((4.45, 3.94), 0.105, color="0.1"))
-    ax.add_patch(Polygon([[6.22, 3.80], [6.72, 3.57], [6.18, 3.34]], closed=True,
+    # Mouse faces the display; both lick-port tips sit immediately in front of
+    # the snout (between the animal and the visual stimulus).
+    ax.add_patch(Ellipse((6.10, 3.67), 2.65, 2.15, facecolor="#D9D9D9", edgecolor="0.25", lw=0.8))
+    ax.add_patch(Ellipse((6.85, 4.72), 0.72, 0.95, angle=-25, facecolor="#D9D9D9", edgecolor="0.25", lw=0.7))
+    ax.add_patch(Circle((6.75, 3.94), 0.105, color="0.1"))
+    ax.add_patch(Polygon([[4.98, 3.80], [4.48, 3.57], [5.02, 3.34]], closed=True,
                          facecolor="#D9D9D9", edgecolor="0.25", lw=0.8))
-    ax.add_patch(Rectangle((4.82, 5.02), 0.55, 1.30, facecolor="0.65", edgecolor="0.25", lw=0.7))
-    ax.plot([5.10, 5.10], [6.32, 6.72], color="0.25", lw=1.1)
-    ax.text(5.72, 6.22, "head post", ha="left", va="center", fontsize=5.8)
-    ax.plot([6.69, 7.83], [3.40, 2.65], color=LEFT_COLOR, lw=1.4)
-    ax.plot([6.69, 7.83], [3.54, 4.28], color=RIGHT_COLOR, lw=1.4)
-    ax.add_patch(Circle((7.92, 2.58), 0.13, facecolor=LEFT_COLOR, edgecolor="none"))
-    ax.add_patch(Circle((7.92, 4.35), 0.13, facecolor=RIGHT_COLOR, edgecolor="none"))
-    ax.text(8.18, 2.58, "left port", va="center", fontsize=6.2)
-    ax.text(8.18, 4.35, "right port", va="center", fontsize=6.2)
+    ax.add_patch(Rectangle((5.82, 5.02), 0.55, 1.30, facecolor="0.65", edgecolor="0.25", lw=0.7))
+    ax.plot([6.10, 6.10], [6.32, 6.72], color="0.25", lw=1.1)
+    ax.text(6.72, 6.22, "head post", ha="left", va="center", fontsize=5.8)
+    ax.plot([3.42, 4.34], [2.72, 3.38], color=LEFT_COLOR, lw=1.4)
+    ax.plot([3.42, 4.34], [4.42, 3.76], color=RIGHT_COLOR, lw=1.4)
+    ax.add_patch(Circle((4.38, 3.36), 0.13, facecolor=LEFT_COLOR, edgecolor="none", zorder=4))
+    ax.add_patch(Circle((4.38, 3.78), 0.13, facecolor=RIGHT_COLOR, edgecolor="none", zorder=4))
+    ax.text(3.38, 2.62, "left port", ha="center", va="top", fontsize=6.2)
+    ax.text(3.38, 4.52, "right port", ha="center", va="bottom", fontsize=6.2)
 
     # Minimal event sequence.  The 5-s line is explicitly analytical.
     y = 0.72
@@ -111,40 +117,33 @@ def make_schedule(data):
     pulsed = data[data["sched_pulse_type"] != 0].copy()
     pulsed["timing"] = pulsed["sched_pulse_type"].abs()
     pulsed["pulse_sign"] = np.sign(pulsed["sched_pulse_type"]).astype(int)
-    schedule = (pulsed.groupby(["data_source", "timing", "pulse_sign"], as_index=False)
+    schedule = (pulsed.groupby(["timing", "pulse_sign"], as_index=False)
                 .agg(n_trials=("subject_id", "size"), n_mice=("subject_id", "nunique"),
                      onset_median_s=("pulse_onset", "median"), onset_min_s=("pulse_onset", "min"),
                      onset_max_s=("pulse_onset", "max"), duration_median_s=("pulse_duration", "median")))
+    timing_support = pulsed.groupby("timing")["subject_id"].nunique()
+    schedule["n_mice_timing"] = schedule["timing"].map(timing_support).astype(int)
     return schedule
 
 
 def panel_schedule(ax, schedule):
     ax.set_xlim(-0.03, 0.56)
-    ax.set_ylim(-0.75, 2.8)
+    ax.set_ylim(-0.72, 0.92)
     ax.axvspan(0, MIN_VIEWING_S, color="0.93", zorder=0)
     ax.axvline(MIN_VIEWING_S, color="0.35", lw=0.8, ls=":")
-    ax.text(MIN_VIEWING_S, 2.71, "responses allowed", ha="center", va="bottom", fontsize=5.8)
-    y_by_rig = {"ucla": 1.85, "uw": 0.45}
-    for rig in RIGS:
-        y0 = y_by_rig[rig]
-        ax.hlines(y0, 0, 0.53, color="0.45", lw=1.0)
-        ax.text(-0.025, y0, RIG_LABEL[rig], color=RIG_COLOR[rig], fontweight="bold", ha="right", va="center")
-        sub = schedule[schedule["data_source"] == rig]
-        for timing in sorted(sub["timing"].unique()):
-            # The two signs share the same nominal time window; use their pooled median.
-            pair = sub[sub["timing"] == timing]
-            onset = pair["onset_median_s"].median()
-            duration = pair["duration_median_s"].median()
-            for sign, offset, color in [(-1, -0.22, LEFT_COLOR), (1, 0.22, RIGHT_COLOR)]:
-                row = pair[pair["pulse_sign"] == sign].iloc[0]
-                ax.add_patch(Rectangle((onset, y0 + offset - 0.10), duration, 0.20,
-                                       facecolor=color, edgecolor="none", alpha=0.92))
-                ax.text(onset + duration / 2, y0 + offset + (0.16 if sign > 0 else -0.16),
-                        TIMING_LABEL[int(timing)][0], color=color, ha="center",
-                        va="bottom" if sign > 0 else "top", fontsize=5.3)
-                # UCLA onset is jittered; show its observed onset span as a fine line.
-                if rig == "ucla":
-                    ax.hlines(y0 + offset, row["onset_min_s"], row["onset_max_s"], color=color, lw=0.45, alpha=0.7)
+    ax.text(MIN_VIEWING_S, 0.87, "responses allowed", ha="center", va="bottom", fontsize=5.8)
+    ax.hlines(0, 0, 0.53, color="0.45", lw=1.0)
+    for timing in sorted(schedule["timing"].unique()):
+        pair = schedule[schedule["timing"] == timing]
+        onset = pair["onset_median_s"].median()
+        duration = pair["duration_median_s"].median()
+        center = onset + duration / 2
+        for sign, y, color in [(-1, -0.31, LEFT_COLOR), (1, 0.09, RIGHT_COLOR)]:
+            ax.add_patch(Rectangle((onset, y), duration, 0.22,
+                                   facecolor=color, edgecolor="none", alpha=0.92))
+        n_mice = int(pair["n_mice_timing"].iloc[0])
+        ax.text(center, 0.40, f"{TIMING_LABEL[int(timing)]}\nN = {n_mice} mice",
+                ha="center", va="bottom", fontsize=5.6)
     ax.set_xticks([0, 0.1, 0.2, 0.3, 0.4, 0.5])
     ax.set_xlabel("Time from motion onset (s)")
     ax.set_yticks([])
@@ -152,7 +151,7 @@ def panel_schedule(ax, schedule):
     ax.set_title("Scheduled ±100% coherence pulses", loc="left", pad=2)
     handles = [Line2D([0], [0], color=RIGHT_COLOR, lw=4, label="Rightward pulse"),
                Line2D([0], [0], color=LEFT_COLOR, lw=4, label="Leftward pulse")]
-    ax.legend(handles=handles, loc="lower right", ncols=1, handlelength=1.2, columnspacing=0.9)
+    ax.legend(handles=handles, loc="lower right", ncols=2, handlelength=1.2, columnspacing=0.9)
 
 
 def psychometric_table(ctrl):

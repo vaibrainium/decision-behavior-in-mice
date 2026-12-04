@@ -9,6 +9,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 import pandas as pd
 from scripts.paper.style import RC
+from scripts.paper.model_labels import model_display_title
 
 
 def main():
@@ -28,9 +29,9 @@ def main():
         ax.text(.005,.99,'D',fontsize=12,fontweight='bold',va='top')
         ax.text(.08,.99,'Can the group analysis recover accumulation?',fontsize=9,va='top')
         ax.text(.09,.84,'Model generating the behavior',fontsize=8,fontweight='bold')
-        ax.text(.72,.84,'Group analysis favored C',fontsize=8,fontweight='bold',ha='center')
-        ax.text(.72,.78,'Same rates against E and ES',fontsize=6.5,color='.35',ha='center')
-        labels={'C':'C — accumulation','E':'E — rapid forgetting','ES':'ES — sample extrema'}
+        ax.text(.72,.84,'Group analysis favored ACC-ME',fontsize=8,fontweight='bold',ha='center')
+        ax.text(.72,.78,'Same rates against RF-ME and ED-ME',fontsize=6.5,color='.35',ha='center')
+        labels={model:model_display_title(model) for model in ['C','E','ES']}
         for model,y in zip(['C','E','ES'],[.64,.43,.22]):
             box=FancyBboxPatch((.07,y-.067),.36,.135,boxstyle='round,pad=.01,rounding_size=.012',
                                facecolor='.95',edgecolor='.75',linewidth=.6)
@@ -43,7 +44,7 @@ def main():
                 ha='center',va='center',fontsize=6.1,color='.35')
         for ext in ['png','pdf','svg']:fig.savefig(a.output/f'figure3D.{ext}',dpi=300,facecolor='white')
         plt.close(fig)
-    (a.output/'caption.md').write_text('''Panel D. Group-level recovery from simulated behavior. Rows identify the model used to generate choices and RTs. Each percentage is the fraction of1,024 recombined ten-mouse cohorts for which the original group analysis favored C over the indicated alternative. The C-versus-E and C-versus-ES rates are identical in every displayed row, so a single percentage is shown for both comparisons: C-generated100%, E-generated0%, ES-generated0%. “Favored C” requires a positive mean normalized held-out NLL advantage and a two-sided mouse-level t-test with Holm-adjusted p<0.05 across the four alternative comparisons. This is not five-way winner selection. Cohorts select one of two simulated dataset replicates per mouse (2^10 combinations); they reuse datasets and are not independent experiments. Percentages are conditional on the tested generating parameters, schedules and candidate set; they are not universal false-positive rates. Values are unchanged from the preceding D.\n''')
+    (a.output/'caption.md').write_text('''Panel D. Group-level recovery from simulated behavior. Rows identify the model used to generate choices and RTs. Each percentage is the fraction of 1,024 recombined ten-mouse cohorts for which the original group analysis favored ACC-ME over the indicated alternative. The ACC-ME-versus-RF-ME and ACC-ME-versus-ED-ME rates are identical in every displayed row, so one percentage is shown for both comparisons: ACC-ME-generated 100%, RF-ME-generated 0%, and ED-ME-generated 0%. “Favored ACC-ME” requires a positive mean normalized held-out NLL advantage and a two-sided mouse-level t-test with Holm-adjusted p < 0.05 across the four alternative comparisons. This is not five-way winner selection. Cohorts select one of two simulated dataset replicates per mouse (2^10 combinations); they reuse datasets and are not independent experiments. Percentages are conditional on the tested generating parameters, schedules and candidate set; they are not universal false-positive rates. Values are unchanged from the preceding D.\n''')
     (a.output/'manifest.json').write_text(json.dumps({'source':str(a.input.resolve()),'source_sha256':hashlib.sha256(a.input.read_bytes()).hexdigest(),
         'script_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         'scope':'Rendering-only redesign, identical existing group-recovery rates',
