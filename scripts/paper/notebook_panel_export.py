@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 from pathlib import Path
 from typing import Sequence
@@ -10,6 +11,54 @@ from typing import Sequence
 import matplotlib as mpl
 from matplotlib.transforms import Bbox
 from PIL import Image
+
+
+def next_revision_stem(
+    directory: str | Path,
+    prefix: str,
+    *,
+    digits: int = 3,
+) -> Path:
+    """Return the next unused ``<prefix>_vNNN`` stem in ``directory``.
+
+    Existing multi-format siblings (for example PNG, SVG and JSON) count as a
+    single revision.  The exporters still perform their own collision check,
+    so an unexpected concurrent write cannot overwrite an existing artifact.
+    """
+    if digits < 1:
+        raise ValueError("digits must be positive")
+    directory = Path(directory)
+    directory.mkdir(parents=True, exist_ok=True)
+    pattern = re.compile(rf"^{re.escape(prefix)}_v(\d+)(?:\.[^.]+)?$")
+    revisions = {
+        int(match.group(1))
+        for path in directory.iterdir()
+        if (match := pattern.match(path.name)) is not None
+    }
+    revision = max(revisions, default=0) + 1
+    return directory / f"{prefix}_v{revision:0{digits}d}"
+
+
+def allocate_revision_dir(
+    parent: str | Path,
+    prefix: str = "run",
+    *,
+    digits: int = 3,
+) -> Path:
+    """Create and return the next unused versioned output directory."""
+    if digits < 1:
+        raise ValueError("digits must be positive")
+    parent = Path(parent)
+    parent.mkdir(parents=True, exist_ok=True)
+    revision = 1
+    while True:
+        candidate = parent / f"{prefix}_v{revision:0{digits}d}"
+        try:
+            candidate.mkdir()
+        except FileExistsError:
+            revision += 1
+        else:
+            return candidate
 
 
 def _available(paths: Sequence[Path], overwrite: bool) -> None:
@@ -104,6 +153,47 @@ def export_panel(
         "svg_text": "editable; svg.fonttype=none",
         "hidden_axes": len(hidden),
         "hidden_artists": len(hidden_artists),
+    }
+    manifest.write_text(json.dumps(record, indent=2) + "\n")
+    return {"png": png, "svg": svg, "manifest": manifest, **record}
+
+
+def export_figure(
+    fig,
+    stem: str | Path,
+    *,
+    png_dpi: int = 600,
+    overwrite: bool = False,
+    facecolor: str = "white",
+) -> dict:
+    """Save a standalone Matplotlib figure directly as SVG and PNG.
+
+    Unlike :func:`export_panel`, this does not crop a rectangle from another
+    figure.  The figure's own canvas, dimensions and layout are the exported
+    subfigure.
+    """
+    if png_dpi < 300:
+        raise ValueError("publication figure PNGs must be rendered at >=300 dpi")
+    stem = Path(stem)
+    stem.parent.mkdir(parents=True, exist_ok=True)
+    png = stem.with_suffix(".png")
+    svg = stem.with_suffix(".svg")
+    manifest = stem.with_suffix(".json")
+    _available([png, svg, manifest], overwrite)
+    with mpl.rc_context({"svg.fonttype": "none", "pdf.fonttype": 42}):
+        fig.savefig(svg, format="svg", facecolor=facecolor)
+        fig.savefig(png, format="png", dpi=png_dpi, facecolor=facecolor)
+    with Image.open(png) as image:
+        image.verify()
+    with Image.open(png) as image:
+        pixel_size = list(image.size)
+    record = {
+        "source": "standalone Matplotlib figure",
+        "figure_size_inches": list(map(float, fig.get_size_inches())),
+        "png_dpi": int(png_dpi),
+        "png_pixels": pixel_size,
+        "svg_text": "editable; svg.fonttype=none",
+        "crop": "none; direct figure canvas export",
     }
     manifest.write_text(json.dumps(record, indent=2) + "\n")
     return {"png": png, "svg": svg, "manifest": manifest, **record}
