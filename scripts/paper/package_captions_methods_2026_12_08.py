@@ -5,6 +5,7 @@ alter them, and refuses to overwrite an existing Word document.
 """
 from __future__ import annotations
 
+import argparse
 import re
 from pathlib import Path
 
@@ -129,9 +130,9 @@ def append_markdown(document: Document, markdown: str, *, skip_title: bool = Fal
                 run.italic = True
 
 
-def build() -> Path:
-    if OUTPUT.exists():
-        raise FileExistsError(f"Refusing to overwrite existing output: {OUTPUT}")
+def build(output: Path = OUTPUT) -> Path:
+    if output.exists():
+        raise FileExistsError(f"Refusing to overwrite existing output: {output}")
     for source in (CAPTIONS, METHODS):
         if not source.exists():
             raise FileNotFoundError(source)
@@ -174,9 +175,13 @@ def build() -> Path:
     document.add_page_break()
     append_markdown(document, METHODS.read_text(encoding="utf-8"))
 
-    document.save(OUTPUT)
-    return OUTPUT
+    output.parent.mkdir(parents=True, exist_ok=True)
+    document.save(output)
+    return output
 
 
 if __name__ == "__main__":
-    print(build())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=OUTPUT)
+    args = parser.parse_args()
+    print(build(args.output))

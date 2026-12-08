@@ -1,7 +1,17 @@
 # Status
-Last updated: 2026-12-04 by Codex
+Last updated: 2026-12-08 by Codex
 
 ## Current focus
+Captions for the current six-page `Figures draft.pdf` and a provenance-checked Methods draft are complete, with a combined editable Word export at `figure_captions_and_methods_draft_2026-12-08.docx`. Figure 6 is captioned as four panels (A–D); Figure 5 bits/trial is explicitly distinguished from choice-only information gain; Figure 6 is labeled a descriptive full-fit check rather than held-out validation. Missing animal, ethics, acquisition, availability, and frozen software details remain explicit author placeholders. Report: `reports/2026-12-08-figure-captions-methods-draft.md`.
+
+Figure 6's legend is now complete and unclipped: it identifies all three data conditions, dotted observed-RT connections, SEM bars/ribbons, and control/pulse model predictions. The verified standalone source is `figure06_legend_v010.svg`, and the latest editable collection is `editable_panel_svg_sets/set_v008/`. Report: `reports/2026-12-08-figure6-legend-completion.md`.
+
+Figure 5B has been redesigned as a compact 42-candidate model-lineage panel with aligned held-out bits/trial and BIC columns, following the author's supplied reference. Each family label now enters its lineage with a straight horizontal leader before any vertical branching; the winner is traced in black, BIC ticks use compact thousands labels, and the latest editable collection is `editable_panel_svg_sets/set_v008/`. Report: `reports/2026-12-07-figure5b-model-score-redesign.md`.
+
+The selected-figures notebook now applies the requested typography to quantitative panels across Figures 1–6: 9-pt tick labels, 10-pt axis labels, and plot annotations at least 9 pt. Figure-level schematic prose is intentionally excluded from this plot rule to preserve the supplied layouts. All 44 cells execute, and the current one-folder editable collection is `editable_panel_svg_sets/set_v008/` (20 panels plus the Figure 6 legend).
+
+The author's seven-page `Figures (1).pdf` selection is represented by six unique pages in `notebooks/paper_figures/selected_figures_pdf_layout.ipynb` (pages 1–2 were duplicates). The PDF is used only as a layout map: every scientific panel is regenerated from individual subplot setup/data/draw code, with no source composite calls or completed-figure imports. Each constituent panel is also exported independently. The final cell gathers 20 panel SVGs plus Figure 6's shared legend into a non-overwriting `editable_panel_svg_sets/set_vNNN/` folder; the verified collection is `set_v008`. Report: `reports/2026-12-06-selected-figures-pdf-layout.md`.
+
 Figure 5 now has a separate exploratory notebook with a 19-model fitted-`sᵥ` core heatmap, a grouped 23-model non-core panel, and a compact family comparison that includes the overall `power_leak_urgency` winner. Canonical Figure 5 remains unchanged pending author selection. Report: `reports/2026-12-04-figure5-family-alternatives.md`.
 
 Figure-notebook migration is active. Figures 2–5 now render/export standalone notebook-native panels before assembling their final composites; they no longer import completed artwork or crop a full figure. Figures 6–7 remain on the older snapshot/crop scaffolding and are the next migration targets. Plan: `plans/2026-11-28-figure-by-figure-review.md`.
@@ -166,6 +176,9 @@ Primary paper question: integration versus extrema detection; primacy secondary,
   (3.3 confirmed the strict model); next: guess-bias fits, fit quality, gate 1 first pass, recovery (jobs running)
 
 ## Recent reports (newest first, keep about 10)
+- reports/2026-12-08-figure-captions-methods-draft.md : six current figure captions and a complete Methods draft, with analysis scope reconciled and missing author details retained as placeholders
+- reports/2026-12-08-figure6-legend-completion.md : Figure 6 legend restored clipped entries and added the previously unexplained observed-RT and SEM encodings.
+- reports/2026-12-06-selected-figures-pdf-layout.md : six unique PDF-selected pages redraw from individual subplot code; 20 panels plus the Figure 6 legend are collected as independently editable SVGs
 - reports/2026-12-04-figure5-family-alternatives.md : Figure 5 alternatives separate a 19-model fitted-sv core from 23 grouped non-core candidates and add a family-level winner comparison
 - reports/2026-12-01-notebook-native-figure5.md : Figure 5 now builds four standalone panels and both 5A/5B composites directly in the notebook from canonical score tables; no completed artwork or crop operations remain.
 - reports/2026-11-30-notebook-native-figures-3-4.md : Figures 3–4 now render/export standalone notebook-native panels before their composites; Figures 5–7 remain pending.
