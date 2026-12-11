@@ -238,8 +238,52 @@ def informed_main():
     print(f"\n{len(df)} tasks -> {out}")
 
 
+NOMINAL_NONLINEAR_LU_VARIANT = "L1U1V1Z0G1"
+NOMINAL_NONLINEAR_LU_SPLITS = ["cv0", "cv1", "cv2", "cv3", "cv4", "all"]
+NOMINAL_NONLINEAR_LU_DATE = "2026-12-11"
+
+
+def nominal_nonlinear_lu_main():
+    """Two missing all-trial cells: nonlinear nominal coherence followed by ordinary leak + urgency.
+
+    These are matched-model extensions, not UGM fits.  Warm starts from the nominal-input parent are exact at
+    fe_gamma=1 (power) or fe_beta=0 (normalization).  Keep this table separate from the frozen 2026-11-06 table and
+    its autosubmit state.
+    """
+    inputs = load_inputs(DDM / "ddm_inputs_global_ucla_nofreeze.npz")
+    parent = fit_hours("fits_joint_nominal_integrators")
+    parent = parent[parent.variant == NOMINAL_NONLINEAR_LU_VARIANT].set_index(["mouse", "split"]).hours
+    common = (f"{PJ} --nominal_input --nominal_matched --warm_start_from ddm/fits_joint_nominal_integrators "
+              f"--variants {NOMINAL_NONLINEAR_LU_VARIANT} --splits {' '.join(NOMINAL_NONLINEAR_LU_SPLITS)}")
+    batches = [
+        ("NNLU_power", "power", SLOWDOWN["power"], "ddm/fits_joint_nominal_power_leak_urgency"),
+        ("NNLU_norm", "norm", SLOWDOWN["norm"], "ddm/fits_joint_nominal_norm_leak_urgency"),
+    ]
+    rows = []
+    for priority, (name, front_end, slowdown, out_dir) in enumerate(batches):
+        args = f"{common} --front_end {front_end} --out_dir {out_dir}"
+        grid = build_grid(inputs, [NOMINAL_NONLINEAR_LU_VARIANT], NOMINAL_NONLINEAR_LU_SPLITS)
+        for i, job in enumerate(grid):
+            base = parent[(job["mouse"], job["split"])]
+            rows.append({"batch": name, "priority": priority, "index": i, **job,
+                         "out": f"{out_dir}/{job['mouse']}_{job['variant']}_{job['split']}.pkl",
+                         "est_hours": round(base * slowdown, 2), "time_hours": limit(base * slowdown), "args": args})
+    df = pd.DataFrame(rows)
+    out = Path(__file__).with_name(f"tasks_{NOMINAL_NONLINEAR_LU_DATE}_nominal_nonlinear_lu.csv")
+    assert not out.exists(), f"{out} exists; not overwriting"
+    expected = len(batches) * len(NOMINAL_NONLINEAR_LU_SPLITS) * len(set(inputs["subject_id"]))
+    assert len(df) == expected and not df.duplicated(["batch", "index"]).any()
+    assert set(df.variant) == {NOMINAL_NONLINEAR_LU_VARIANT}
+    assert set(df.split) == set(NOMINAL_NONLINEAR_LU_SPLITS)
+    df.to_csv(out, index=False)
+    print(df.groupby(["batch", "time_hours"]).size().to_string())
+    print(f"\n{len(df)} tasks -> {out}")
+
+
 def main():
     import sys
+    if "--nominal_nonlinear_lu" in sys.argv:
+        return nominal_nonlinear_lu_main()
     if "--informed" in sys.argv:
         return informed_main()
     if "--transient" in sys.argv:

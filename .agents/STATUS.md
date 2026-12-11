@@ -1,7 +1,11 @@
 # Status
-Last updated: 2026-12-08 by Codex
+Last updated: 2026-12-11 by Codex
 
 ## Current focus
+Two missing all-trial candidates are ready for author-run Hyak fitting: power-transformed nominal coherence + ordinary leak/urgency and normalized nominal coherence + ordinary leak/urgency. The versioned table contains 120 tasks; no jobs have been submitted. Next step is the Hyak dry run in `reports/2026-12-11-nominal-nonlinear-lu-fit-setup.md`, followed by completion audit and scoring against the frozen 42 candidates.
+
+Urgency/UGM terminology is now fixed for the next Figure 5 and Methods revision: UGM is a constrained short-memory leak-plus-urgency variant, not a fundamentally separate decision rule. Active presentation should distinguish decision rule, leak, and time-dependent urgency gain, while retaining separate fitted-candidate names because their constraints change predictions and scores. Report: `reports/2026-12-11-urgency-ugm-naming.md`.
+
 Captions for the current six-page `Figures draft.pdf` and a provenance-checked Methods draft are complete, with a combined editable Word export at `figure_captions_and_methods_draft_2026-12-08.docx`. Figure 6 is captioned as four panels (A–D); Figure 5 bits/trial is explicitly distinguished from choice-only information gain; Figure 6 is labeled a descriptive full-fit check rather than held-out validation. Missing animal, ethics, acquisition, availability, and frozen software details remain explicit author placeholders. Report: `reports/2026-12-08-figure-captions-methods-draft.md`.
 
 Figure 6's legend is now complete and unclipped: it identifies all three data conditions, dotted observed-RT connections, SEM bars/ribbons, and control/pulse model predictions. The verified standalone source is `figure06_legend_v010.svg`, and the latest editable collection is `editable_panel_svg_sets/set_v008/`. Report: `reports/2026-12-08-figure6-legend-completion.md`.
@@ -162,6 +166,7 @@ Older draft dissemination/paper/manuscript_2026-10-22.md includes first-pass gat
 Primary paper question: integration versus extrema detection; primacy secondary, conditional on adequacy/sensitivity.
 
 ## Active plans
+- plans/2026-12-11-nominal-nonlinear-leak-urgency.md : 120-task all-trial fit setup complete; next author runs the Hyak dry run/submission, then results are synced and scored
 - plans/2026-11-28-figure-by-figure-review.md : sequential review on clean branch; next step Figure 1 panel-by-panel alignment
 - plans/2026-11-19-choice-misfit-followup.md : choice misfit follow-up; PW and pulse-weight fits scored 2026-11-20 (neither fixes the PSUIM6/7 residual); next: author OK on rig check, then 4i
 - plans/2026-10-29-control-paper.md : third paper (control trials only, Stine 2020 framing) in dissemination/paper_control/; G1 approved 2026-10-30 (D004), spine locked, stage S2; paired recovery 42579825 analysed: E separated (provisional, ES fits not yet submitted)
@@ -176,6 +181,8 @@ Primary paper question: integration versus extrema detection; primacy secondary,
   (3.3 confirmed the strict model); next: guess-bias fits, fit quality, gate 1 first pass, recovery (jobs running)
 
 ## Recent reports (newest first, keep about 10)
+- reports/2026-12-11-nominal-nonlinear-lu-fit-setup.md : two missing nonlinear nominal-coherence leak-plus-urgency candidates are validated and ready as 120 author-run Hyak tasks
+- reports/2026-12-11-urgency-ugm-naming.md : UGM is a constrained short-memory leak-plus-urgency candidate, not a separate decision rule; Figure 5 and Methods terminology queued for coordinated revision
 - reports/2026-12-08-figure-captions-methods-draft.md : six current figure captions and a complete Methods draft, with analysis scope reconciled and missing author details retained as placeholders
 - reports/2026-12-08-figure6-legend-completion.md : Figure 6 legend restored clipped entries and added the previously unexplained observed-RT and SEM encodings.
 - reports/2026-12-06-selected-figures-pdf-layout.md : six unique PDF-selected pages redraw from individual subplot code; 20 panels plus the Figure 6 legend are collected as independently editable SVGs
@@ -303,6 +310,7 @@ Primary paper question: integration versus extrema detection; primacy secondary,
 - Screen geometry not corrected in ME (ME methods §3.7).
 
 ## Decisions
+- 2026-12-11: Do not present urgency and UGM as fundamentally different decision mechanisms. Use accumulator-with-urgency, leaky-accumulator-with-urgency, and short-memory leaky accumulator with urgency (UGM variant); distinguish fitted candidates by their constraints and normalization. See reports/2026-12-11-urgency-ugm-naming.md.
 - 2026-11-30: Use ACC-ME, RF-ME, ED-ME, ACC-Coh and ED-Coh in all active presentation surfaces; retain C/E/ES/DDMx/ESx only as internal analysis IDs and in historical provenance. See reports/2026-11-30-model-nomenclature.md.
 - 2026-11-28: Use independent revision-tagged panel cells as the manual figure-editing workflow; live panels export directly at 600 dpi and editable-text SVG, with no implicit overwrite. See reports/2026-11-28-individual-panel-exports.md.
 - 2026-11-28: Review figures against the corrected accumulation/pulse framework; do not revert to the older unqualified “confirmed primacy/leaky+urgency winner” summary. See reports/2026-11-28-figure-review-framework.md.
