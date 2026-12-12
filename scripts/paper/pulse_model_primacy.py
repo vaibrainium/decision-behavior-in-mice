@@ -59,15 +59,21 @@ def simulate(out,families,seeds,reps,mice=None):
                     continue
                 target=cache/f'{family}_{mouse}_seed{seed}_r{reps}.csv'
                 if target.exists():continue
-                path=model_path(family)(mouse);r=pickle.load(path.open('rb'));opt=OPTIONS.get(family,{})
+                path=model_path(family)(mouse);r=pickle.load(path.open('rb'));opt={'fixed_guess_bias':False}|OPTIONS.get(family,{})
                 expected_split = 'pulse' if family.startswith('pulse_') else 'all'
                 if 'split' in r:
                     assert r['split'] == expected_split, (family, r['split'], expected_split)
                 else:
                     assert str(path).endswith(f'_{expected_split}.pkl'), (family, path, expected_split)
+                assert bool(r.get('nominal_input'))==opt.get('nominal_input',False)
                 assert r.get('front_end')==opt.get('front_end') and bool(r.get('ugm'))==opt.get('ugm',False)
-                ddm=make_model(r['variant'],m.rig.iloc[0],fixed_guess_bias=False,responded=True,front_end=opt.get('front_end'),ugm=opt.get('ugm',False))
-                rows=m.row.to_numpy();data,stim=select(x,rows);seed_mouse=zlib.crc32(f'{mouse}|primacy|{seed}'.encode());start=time.monotonic()
+                pw,nt=bool(r.get('pulse_weight')),int(r.get('n_pulse_times') or 0)
+                ddm=make_model(r['variant'],m.rig.iloc[0],fixed_guess_bias=opt['fixed_guess_bias'],responded=True,
+                               leak_bounds=opt.get('leak_bounds'),front_end=opt.get('front_end'),ugm=opt.get('ugm',False),
+                               nominal_input=opt.get('nominal_input',False),nominal_matched=opt.get('nominal_matched',False),
+                               pulse_weight=pw,n_pulse_times=nt)
+                rows=m.row.to_numpy();data,stim=select(x,rows,nominal=opt.get('nominal_input',False),pulse_weight=pw,pulse_times=nt)
+                seed_mouse=zlib.crc32(f'{mouse}|primacy|{seed}'.encode());start=time.monotonic()
                 raw=simulate_outcomes(ddm,dict(r['parameters']),stim,data['condition'],reps,seed_mouse)
                 assert len(raw)==len(rows)*reps
                 raw['row']=rows[raw.trial.to_numpy()];u=raw.merge(m.reset_index(drop=True),on='row',validate='many_to_one')
@@ -115,8 +121,8 @@ if __name__=='__main__':
     if a.phase=='prepare':a.output.mkdir(parents=True,exist_ok=False);prepare(a.output)
     else:
         score=pd.read_csv(SCORE);families=a.families or score[score.kind=='pulse_only'].sort_values('heldout').family.tolist()
-        from scripts.ddm.pulse_joint_signatures import CHOICE_WEIGHT_PULSE_FAMILIES
-        registered=set(score.family)|set(CHOICE_WEIGHT_PULSE_FAMILIES)
+        from scripts.ddm.pulse_joint_signatures import CHOICE_WEIGHT_PULSE_FAMILIES,OPTIONS
+        registered=set(score.family)|set(CHOICE_WEIGHT_PULSE_FAMILIES)|set(OPTIONS)
         assert set(families) <= registered, sorted(set(families) - registered)
         if a.phase=='simulate':simulate(a.output,families,a.seeds,a.reps,a.mice)
         else:analyze(a.output,families,a.seeds,a.reps,a.comparison)

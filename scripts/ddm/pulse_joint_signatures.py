@@ -55,6 +55,21 @@ PULSE_ONLY_FAMILIES = {f"pulse_{fe}_{name}": (f"fits_pulse_{fe}_integrators", va
 UGM_VARIANTS = [("ugm", "L1U1V1Z0G1"), ("ugm_no_sv", "L1U1V0Z0G1")]
 UGM_FAMILIES = {f"{fe}_{name}": (f"fits_joint_{fe}_ugm", var) for fe in ("linear", "power", "norm") for name, var in UGM_VARIANTS}
 UGM_PULSE_FAMILIES = {f"pulse_{fe}_{name}": (f"fits_pulse_{fe}_ugm", var) for fe in ("linear", "power", "norm") for name, var in UGM_VARIANTS}
+# Nonlinear transforms of the nominal coherence sequence followed by ordinary leak + urgency (2026-12-11/12).
+# These are opt-in scoring families: they are deliberately not added to build_fit_browser.GROUPS until the extended
+# comparison is finalized, so the frozen 42/22-candidate figures do not change implicitly.
+NOMINAL_NONLINEAR_FAMILIES = {
+    "nominal_power_leak_urgency": ("fits_joint_nominal_power_leak_urgency", "L1U1V1Z0G1"),
+    "nominal_power_leak_urgency_no_sv": ("fits_joint_nominal_power_leak_urgency_no_sv", "L1U1V0Z0G1"),
+    "nominal_norm_leak_urgency": ("fits_joint_nominal_norm_leak_urgency", "L1U1V1Z0G1"),
+    "nominal_norm_leak_urgency_no_sv": ("fits_joint_nominal_norm_leak_urgency_no_sv", "L1U1V0Z0G1"),
+}
+NOMINAL_NONLINEAR_PULSE_FAMILIES = {
+    "pulse_nominal_power_leak_urgency": ("fits_pulse_nominal_power_leak_urgency", "L1U1V1Z0G1"),
+    "pulse_nominal_power_leak_urgency_no_sv": ("fits_pulse_nominal_power_leak_urgency_no_sv", "L1U1V0Z0G1"),
+    "pulse_nominal_norm_leak_urgency": ("fits_pulse_nominal_norm_leak_urgency", "L1U1V1Z0G1"),
+    "pulse_nominal_norm_leak_urgency_no_sv": ("fits_pulse_nominal_norm_leak_urgency_no_sv", "L1U1V0Z0G1"),
+}
 # Same normalized UGM/no-sv architecture, refitted with progressively less
 # weight on the conditional-RT likelihood (choice--RT Pareto diagnostic).
 CHOICE_WEIGHT_PULSE_FAMILIES = {
@@ -94,14 +109,21 @@ for _fam in PULSE_WEIGHT_FAMILIES:
 for _fam in (*UGM_FAMILIES, *UGM_PULSE_FAMILIES):
     _fe = _fam.removeprefix("pulse_").split("_")[0]
     OPTIONS[_fam] = dict(ugm=True) | ({} if _fe == "linear" else dict(front_end=_fe))
+for _fam in (*NOMINAL_NONLINEAR_FAMILIES, *NOMINAL_NONLINEAR_PULSE_FAMILIES):
+    OPTIONS[_fam] = dict(
+        nominal_input=True,
+        nominal_matched=True,
+        front_end="power" if "_power_" in _fam else "norm",
+    )
 
 
 def model_path(fam: str):
     """Fit file per mouse: joint families use the "all" fit, pulse-only families the "pulse" fit."""
-    if fam in PULSE_ONLY_FAMILIES or fam in UGM_PULSE_FAMILIES:
-        folder, variant = (PULSE_ONLY_FAMILIES.get(fam) or UGM_PULSE_FAMILIES[fam])
+    if fam in PULSE_ONLY_FAMILIES or fam in UGM_PULSE_FAMILIES or fam in NOMINAL_NONLINEAR_PULSE_FAMILIES:
+        folder, variant = (PULSE_ONLY_FAMILIES.get(fam) or UGM_PULSE_FAMILIES.get(fam) or NOMINAL_NONLINEAR_PULSE_FAMILIES[fam])
         return lambda m: DDM / folder / f"{m}_{variant}_pulse.pkl"
-    folder, variant = (FAMILIES.get(fam) or EXTRA_FAMILIES.get(fam) or UGM_FAMILIES.get(fam) or PULSE_WEIGHT_FAMILIES[fam])[:2]
+    folder, variant = (FAMILIES.get(fam) or EXTRA_FAMILIES.get(fam) or UGM_FAMILIES.get(fam)
+                       or NOMINAL_NONLINEAR_FAMILIES.get(fam) or PULSE_WEIGHT_FAMILIES[fam])[:2]
     return lambda m: DDM / folder / f"{m}_{variant}_all.pkl"
 
 

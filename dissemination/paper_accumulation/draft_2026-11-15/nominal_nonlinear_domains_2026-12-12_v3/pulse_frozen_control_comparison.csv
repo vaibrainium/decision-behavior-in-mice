@@ -1,0 +1,2 @@
+candidate,reference,definition,mean_delta_bits_per_trial,median_delta_bits_per_trial,mice_better,n_mice,wilcoxon_two_sided_p
+pulse_nominal_norm_leak_urgency_no_sv,pulse_norm_ugm_no_sv,candidate minus reference control bits/trial; positive favors candidate,-0.006030984096002801,0.026371809434751814,9,10,0.083984375

@@ -1,0 +1,13 @@
+family,domain,folder,variant,n_files,n_mice,missing,duplicates,failed,iteration_cap,nonfinite,bound_fits,bounds
+nominal_power_leak_urgency,joint,fits_joint_nominal_power_leak_urgency,L1U1V1Z0G1,60,10,0,0,0,0,0,20,guess_tau:hi x11; leak_rate:lo x9
+nominal_power_leak_urgency_no_sv,joint,fits_joint_nominal_power_leak_urgency_no_sv,L1U1V0Z0G1,60,10,0,0,0,0,0,16,guess_tau:hi x8; leak_rate:lo x8
+nominal_norm_leak_urgency,joint,fits_joint_nominal_norm_leak_urgency,L1U1V1Z0G1,60,10,0,0,0,0,0,55,fe_beta:lo x44; fe_tau:lo x7; guess_tau:hi x10; leak_rate:lo x9
+nominal_norm_leak_urgency_no_sv,joint,fits_joint_nominal_norm_leak_urgency_no_sv,L1U1V0Z0G1,60,10,0,0,0,0,0,27,fe_beta:lo x10; fe_tau:hi x5; guess_tau:hi x7; leak_rate:lo x7; ndt:hi x1
+pulse_nominal_power_leak_urgency,pulse_only,fits_pulse_nominal_power_leak_urgency,L1U1V1Z0G1,60,10,0,0,0,0,0,9,guess_tau:hi x5; leak_rate:lo x2; sv:hi x2
+pulse_nominal_power_leak_urgency_no_sv,pulse_only,fits_pulse_nominal_power_leak_urgency_no_sv,L1U1V0Z0G1,60,10,0,0,0,0,0,6,guess_bias:lo x1; guess_tau:hi x2; leak_rate:lo x4
+pulse_nominal_norm_leak_urgency,pulse_only,fits_pulse_nominal_norm_leak_urgency,L1U1V1Z0G1,60,10,0,0,0,0,0,19,fe_beta:lo x2; fe_tau:lo x6; guess_bias:hi x1; guess_tau:hi x5; leak_rate:lo x1; ndt:hi x1; ndt:lo x1; sv:hi x2
+pulse_nominal_norm_leak_urgency_no_sv,pulse_only,fits_pulse_nominal_norm_leak_urgency_no_sv,L1U1V0Z0G1,60,10,0,0,0,0,0,14,fe_beta:lo x2; fe_tau:hi x3; fe_tau:lo x1; guess_tau:hi x4; leak_rate:lo x4; ndt:hi x1
+power_leak_urgency,joint,fits_joint_power_integrators,L1U1V1Z0G1,60,10,0,0,0,0,0,0,
+nominal_leak_urgency,joint,fits_joint_nominal_integrators,L1U1V1Z0G1,60,10,0,0,0,0,0,0,
+pulse_norm_ugm_no_sv,pulse_only,fits_pulse_norm_ugm,L1U1V0Z0G1,60,10,0,0,0,0,0,0,
+pulse_linear_leak_urgency,pulse_only,fits_pulse_linear_integrators,L1U1V1Z0G1,60,10,0,0,0,0,0,0,

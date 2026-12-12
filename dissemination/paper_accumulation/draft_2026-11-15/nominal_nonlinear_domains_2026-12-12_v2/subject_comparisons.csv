@@ -1,0 +1,4 @@
+candidate,reference,definition,sum_delta_nll,mean_delta_nll,median_delta_nll,mice_better,n_mice,wilcoxon_two_sided_p
+nominal_norm_leak_urgency,power_leak_urgency,candidate minus reference; negative favors candidate,109.76067935937209,10.976067935937209,4.570800455856187,1,10,0.037109375
+pulse_nominal_norm_leak_urgency_no_sv,pulse_norm_ugm_no_sv,candidate minus reference; negative favors candidate,-28.06511847729284,-2.806511847729284,-1.14438245420709,5,10,0.431640625
+pulse_nominal_norm_leak_urgency_no_sv,pulse_linear_leak_urgency,candidate minus reference; negative favors candidate,-37.16345212733545,-3.7163452127335446,-2.361034105398545,8,10,0.193359375

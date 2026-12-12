@@ -1,0 +1,68 @@
+{
+  "definitions": {
+    "nominal_power_leak_urgency": {
+      "folder": "fits_joint_nominal_power_leak_urgency",
+      "variant": "L1U1V1Z0G1",
+      "domain": "joint"
+    },
+    "nominal_power_leak_urgency_no_sv": {
+      "folder": "fits_joint_nominal_power_leak_urgency_no_sv",
+      "variant": "L1U1V0Z0G1",
+      "domain": "joint"
+    },
+    "nominal_norm_leak_urgency": {
+      "folder": "fits_joint_nominal_norm_leak_urgency",
+      "variant": "L1U1V1Z0G1",
+      "domain": "joint"
+    },
+    "nominal_norm_leak_urgency_no_sv": {
+      "folder": "fits_joint_nominal_norm_leak_urgency_no_sv",
+      "variant": "L1U1V0Z0G1",
+      "domain": "joint"
+    },
+    "pulse_nominal_power_leak_urgency": {
+      "folder": "fits_pulse_nominal_power_leak_urgency",
+      "variant": "L1U1V1Z0G1",
+      "domain": "pulse_only"
+    },
+    "pulse_nominal_power_leak_urgency_no_sv": {
+      "folder": "fits_pulse_nominal_power_leak_urgency_no_sv",
+      "variant": "L1U1V0Z0G1",
+      "domain": "pulse_only"
+    },
+    "pulse_nominal_norm_leak_urgency": {
+      "folder": "fits_pulse_nominal_norm_leak_urgency",
+      "variant": "L1U1V1Z0G1",
+      "domain": "pulse_only"
+    },
+    "pulse_nominal_norm_leak_urgency_no_sv": {
+      "folder": "fits_pulse_nominal_norm_leak_urgency_no_sv",
+      "variant": "L1U1V0Z0G1",
+      "domain": "pulse_only"
+    },
+    "power_leak_urgency": {
+      "folder": "fits_joint_power_integrators",
+      "variant": "L1U1V1Z0G1",
+      "domain": "joint"
+    },
+    "nominal_leak_urgency": {
+      "folder": "fits_joint_nominal_integrators",
+      "variant": "L1U1V1Z0G1",
+      "domain": "joint"
+    },
+    "pulse_norm_ugm_no_sv": {
+      "folder": "fits_pulse_norm_ugm",
+      "variant": "L1U1V0Z0G1",
+      "domain": "pulse_only"
+    },
+    "pulse_linear_leak_urgency": {
+      "folder": "fits_pulse_linear_integrators",
+      "variant": "L1U1V1Z0G1",
+      "domain": "pulse_only"
+    }
+  },
+  "heldout": "stored test_nll summed over five fixed folds; independent evaluation seed from fit_mouse_ddm",
+  "figure5_bits": "within-mouse -heldout_nll/(n_heldout ln(2)), then equal-mouse mean; higher is better",
+  "bic_stored_provisional": "2 * stored full-fit train_nll + k log(n), not independent-rescored; do not use for final ranking",
+  "bic_independent": "when --rescored is supplied: mean NLL over two independent seeds per mouse, then 2*NLL+k*ln(n), summed over mice"
+}

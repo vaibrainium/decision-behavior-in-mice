@@ -2,6 +2,12 @@ import numpy as np
 
 from scripts.ddm.fit_mouse_ddm import make_params
 from src.ddm.simulator import front_end_numpy
+from scripts.ddm.pulse_joint_signatures import (
+    NOMINAL_NONLINEAR_FAMILIES,
+    NOMINAL_NONLINEAR_PULSE_FAMILIES,
+    OPTIONS,
+    model_path,
+)
 
 
 VARIANT = "L1U1V1Z0G1"
@@ -48,3 +54,16 @@ def test_nominal_nonlinear_leak_urgency_without_drift_variability_is_supported()
         assert {"leak_rate", "time_constant", "drift_offset"} | expected <= set(free)
         assert "sv" not in free and fixed["sv"].value == 0.0
         assert "urgency_ref" not in fixed
+
+
+def test_nominal_nonlinear_families_are_opt_in_and_resolve_expected_paths():
+    families = {**NOMINAL_NONLINEAR_FAMILIES, **NOMINAL_NONLINEAR_PULSE_FAMILIES}
+    assert len(families) == 8
+    for family, (folder, variant) in families.items():
+        opt = OPTIONS[family]
+        assert opt["nominal_input"] and opt["nominal_matched"]
+        assert opt["front_end"] in {"power", "norm"}
+        mouse = "DBM12"
+        split = "pulse" if family.startswith("pulse_") else "all"
+        assert model_path(family)(mouse).name == f"{mouse}_{variant}_{split}.pkl"
+        assert model_path(family)(mouse).parent.name == folder

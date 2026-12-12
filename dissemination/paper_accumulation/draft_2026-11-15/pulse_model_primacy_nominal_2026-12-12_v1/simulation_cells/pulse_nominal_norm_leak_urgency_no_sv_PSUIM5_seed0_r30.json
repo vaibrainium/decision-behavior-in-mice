@@ -1,0 +1,14 @@
+{
+  "family": "pulse_nominal_norm_leak_urgency_no_sv",
+  "mouse": "PSUIM5",
+  "seed": 0,
+  "mouse_seed": 4262597772,
+  "reps": 30,
+  "fit_path": "/mnt/data/processed/ddm/fits_pulse_nominal_norm_leak_urgency_no_sv/PSUIM5_L1U1V0Z0G1_pulse.pkl",
+  "fit_sha256": "b0a5ba81bccd85ee039326d5c959a0bb4155a9d1b9a83dfdc6fe780f45fc049e",
+  "n_input": 2060,
+  "n_raw_outcomes": 61800,
+  "n_eligible_simulated": 46675,
+  "nonresponse_fraction": 0.23622977346278318,
+  "seconds": 8.51813498325646
+}
