@@ -242,6 +242,7 @@ NOMINAL_NONLINEAR_LU_VARIANT = "L1U1V1Z0G1"
 NOMINAL_NONLINEAR_LU_SPLITS = ["cv0", "cv1", "cv2", "cv3", "cv4", "all"]
 NOMINAL_NONLINEAR_LU_DATE = "2026-12-11"
 NOMINAL_NONLINEAR_DOMAIN_DATE = "2026-12-12"
+NOMINAL_PULSE_WEIGHT_DATE = "2026-12-12"
 
 
 def nominal_nonlinear_lu_main():
@@ -342,8 +343,54 @@ def nominal_nonlinear_domains_main():
     print(f"\n{len(df)} tasks -> {out}")
 
 
+def nominal_pulse_weights_main():
+    """All-trial shared and onset-specific pulse weights for one selected nominal model.
+
+    Both extend normalized nominal coherence + ordinary leak/urgency without sv.  The shared model is nested at
+    noise_weight=1; the onset-specific model is nested when every available pulse-time weight is one.  Runtime limits
+    use the completed fixed-weight fit of the same mouse and split, with conservative factors for added dimensions.
+    """
+    inputs = load_inputs(DDM / "ddm_inputs_global_ucla_nofreeze.npz")
+    variant, splits = "L1U1V0Z0G1", NOMINAL_NONLINEAR_LU_SPLITS
+    base_folder = "fits_joint_nominal_norm_leak_urgency_no_sv"
+    base = fit_hours(base_folder)
+    base = base[base.variant.eq(variant)].set_index(["mouse", "split"]).hours
+    common = (f"{PJ} --nominal_input --nominal_matched --front_end norm --variants {variant} "
+              f"--splits {' '.join(splits)}")
+    batches = [
+        ("NNLU_norm_no_sv_pw_shared", 0, "--pulse_weight", 1.5,
+         "ddm/fits_joint_nominal_norm_leak_urgency_no_sv_pw_shared",
+         f"ddm/{base_folder}"),
+        ("NNLU_norm_no_sv_pw_time", 1, "--pulse_time_weights", 2.0,
+         "ddm/fits_joint_nominal_norm_leak_urgency_no_sv_pw_per_time",
+         f"ddm/fits_joint_nominal_norm_leak_urgency_no_sv_pw_shared ddm/{base_folder}"),
+    ]
+    rows = []
+    for name, priority, flag, runtime_factor, out_dir, warm_dirs in batches:
+        args = f"{common} {flag} --warm_start_from {warm_dirs} --out_dir {out_dir}"
+        for index, job in enumerate(build_grid(inputs, [variant], splits)):
+            estimate = base[(job["mouse"], job["split"])] * runtime_factor
+            rows.append({"batch": name, "priority": priority, "index": index, **job,
+                         "out": f"{out_dir}/{job['mouse']}_{variant}_{job['split']}.pkl",
+                         "est_hours": round(estimate, 2), "time_hours": limit(estimate), "args": args})
+    df = pd.DataFrame(rows)
+    out = Path(__file__).with_name(f"tasks_{NOMINAL_PULSE_WEIGHT_DATE}_nominal_pulse_weights.csv")
+    assert not out.exists(), f"{out} exists; not overwriting"
+    assert len(df) == 120 and df.groupby("batch").size().eq(60).all()
+    assert not df.duplicated(["batch", "index"]).any() and df.out.is_unique
+    assert set(df.variant) == {variant} and set(df.split) == set(splits)
+    assert df[df.batch.str.endswith("shared")].args.str.contains("--pulse_weight").all()
+    assert df[df.batch.str.endswith("pw_time")].args.str.contains("--pulse_time_weights").all()
+    assert not df.args.str.contains("--ugm|--rt_nllh_weight", regex=True).any()
+    df.to_csv(out, index=False)
+    print(df.groupby(["batch", "time_hours"]).size().to_string())
+    print(f"\n{len(df)} tasks -> {out}")
+
+
 def main():
     import sys
+    if "--nominal_pulse_weights" in sys.argv:
+        return nominal_pulse_weights_main()
     if "--nominal_nonlinear_domains" in sys.argv:
         return nominal_nonlinear_domains_main()
     if "--nominal_nonlinear_lu" in sys.argv:

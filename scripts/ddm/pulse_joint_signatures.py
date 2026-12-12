@@ -70,6 +70,14 @@ NOMINAL_NONLINEAR_PULSE_FAMILIES = {
     "pulse_nominal_norm_leak_urgency": ("fits_pulse_nominal_norm_leak_urgency", "L1U1V1Z0G1"),
     "pulse_nominal_norm_leak_urgency_no_sv": ("fits_pulse_nominal_norm_leak_urgency_no_sv", "L1U1V0Z0G1"),
 }
+# All-trial, no-sv normalized-nominal L+U extensions with a shared or onset-specific pulse-component weight
+# (2026-12-12).  Opt-in only: do not change the frozen Figure 5 candidate set before the fits are scored.
+NOMINAL_PULSE_WEIGHT_FAMILIES = {
+    "nominal_norm_leak_urgency_no_sv_pw_shared":
+        ("fits_joint_nominal_norm_leak_urgency_no_sv_pw_shared", "L1U1V0Z0G1"),
+    "nominal_norm_leak_urgency_no_sv_pw_per_time":
+        ("fits_joint_nominal_norm_leak_urgency_no_sv_pw_per_time", "L1U1V0Z0G1"),
+}
 # Same normalized UGM/no-sv architecture, refitted with progressively less
 # weight on the conditional-RT likelihood (choice--RT Pareto diagnostic).
 CHOICE_WEIGHT_PULSE_FAMILIES = {
@@ -109,7 +117,7 @@ for _fam in PULSE_WEIGHT_FAMILIES:
 for _fam in (*UGM_FAMILIES, *UGM_PULSE_FAMILIES):
     _fe = _fam.removeprefix("pulse_").split("_")[0]
     OPTIONS[_fam] = dict(ugm=True) | ({} if _fe == "linear" else dict(front_end=_fe))
-for _fam in (*NOMINAL_NONLINEAR_FAMILIES, *NOMINAL_NONLINEAR_PULSE_FAMILIES):
+for _fam in (*NOMINAL_NONLINEAR_FAMILIES, *NOMINAL_NONLINEAR_PULSE_FAMILIES, *NOMINAL_PULSE_WEIGHT_FAMILIES):
     OPTIONS[_fam] = dict(
         nominal_input=True,
         nominal_matched=True,
@@ -123,7 +131,8 @@ def model_path(fam: str):
         folder, variant = (PULSE_ONLY_FAMILIES.get(fam) or UGM_PULSE_FAMILIES.get(fam) or NOMINAL_NONLINEAR_PULSE_FAMILIES[fam])
         return lambda m: DDM / folder / f"{m}_{variant}_pulse.pkl"
     folder, variant = (FAMILIES.get(fam) or EXTRA_FAMILIES.get(fam) or UGM_FAMILIES.get(fam)
-                       or NOMINAL_NONLINEAR_FAMILIES.get(fam) or PULSE_WEIGHT_FAMILIES[fam])[:2]
+                       or NOMINAL_NONLINEAR_FAMILIES.get(fam) or NOMINAL_PULSE_WEIGHT_FAMILIES.get(fam)
+                       or PULSE_WEIGHT_FAMILIES[fam])[:2]
     return lambda m: DDM / folder / f"{m}_{variant}_all.pkl"
 
 

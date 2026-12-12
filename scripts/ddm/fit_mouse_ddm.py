@@ -138,9 +138,11 @@ EXTREMA_SAMPLE_GAIN_MAX = 200.0
 # leak or urgency; the integrator starts midway (z = 0.5). Their kappa * (C - C0) is drift_gain * C + drift_offset, with
 # drift_offset bounds wide enough for |C0| <= NOMINAL_C0_MAX at any gain (C0 = -drift_offset / drift_gain).
 NOMINAL_VARIANT = "L0U0V0Z0G0"
-# Free pulse weight (plan 2026-10-29-pulse-weight-joint): drift input = no-pulse motion energy + w x pulse component on
-# pulse trials (controls have no pulse component); w = 1 is the model as built. The simulator calls the second channel's
-# weight noise_weight.
+# Free pulse weight (plan 2026-10-29-pulse-weight-joint): drift input = no-pulse input + w x pulse component on pulse
+# trials (controls have no pulse component); w = 1 is the model as built.  For motion energy, the no-pulse component is
+# reconstructed from the replay.  For nominal coherence, it is the constant baseline-coherence sequence and the pulse
+# component is the logged replacement sequence minus that baseline.  The simulator calls the second channel's weight
+# noise_weight and recombines channels before an optional nonlinear front end.
 PULSE_WEIGHT = ("noise_weight", (0.0, 20.0), 1.0)
 # Per-pulse-time weights (plan 2026-10-30-pulse-time-weights): one weight per pulse time, |sched_pulse_type| = 1, 2, 3
 # (UCLA 1-2, UW 1-3; early ~0.05-0.1 s, middle ~0.2-0.3 s, late 0.42 s). Channel k of the simulator stimulus.
@@ -191,12 +193,10 @@ def make_params(variant: str, guess_model: str = "single", time_varying_gain: bo
     if time_varying_gain:
         free[GAIN_DECAY[0]] = FreeParam(*GAIN_DECAY[1])
     if pulse_weight:
-        if nominal_input:
-            raise ValueError("pulse_weight is defined on the motion-energy input")
         free[PULSE_WEIGHT[0]] = FreeParam(*PULSE_WEIGHT[1])
     if n_pulse_times:
-        if nominal_input or pulse_weight:
-            raise ValueError("per-pulse-time weights are on the motion-energy input and replace pulse_weight")
+        if pulse_weight:
+            raise ValueError("per-pulse-time weights replace the shared pulse_weight")
         for name, bounds, _ in PULSE_TIME_WEIGHTS[:n_pulse_times]:
             free[name] = FreeParam(*bounds)
     flags = dict(zip(variant[0::2], map(int, variant[1::2])))
@@ -276,7 +276,8 @@ def select(inputs: dict, rows: np.ndarray, nominal: bool = False, pulse_weight: 
     data = {"rt": inputs["rt"][rows], "choice": inputs["choice"][rows], "condition": inputs["condition"][rows]}
     if nominal:
         n_steps = int(round(inputs["signal"].shape[1] / frame_rate / DT))
-        stimulus = np.repeat(inputs["signed_coherence"][rows, None].astype(np.float32), n_steps, axis=1)
+        baseline = np.repeat(inputs["signed_coherence"][rows, None].astype(np.float32), n_steps, axis=1)
+        stimulus = baseline.copy()
         pulsed = np.flatnonzero(inputs["sched_pulse_type"][rows] != 0)
         if len(pulsed):  # joint fits (plan 2026-10-29-joint-control-pulse-refits): scheduled pulse coherence over the
             if "pulse_onset_frame0" not in inputs:  # logged pulse frames, no lead (as primacy.nominal_stimuli, lead 0)
@@ -286,6 +287,13 @@ def select(inputs: dict, rows: np.ndarray, nominal: bool = False, pulse_weight: 
                 start = int(round(inputs["pulse_onset_frame0"][r] / frame_rate / DT))
                 stop = int(round((inputs["pulse_onset_frame0"][r] + inputs["pulse_n_frames"][r]) / frame_rate / DT))
                 stimulus[i, start:stop] = inputs["pulse_coherence"][r]
+        if pulse_weight or pulse_times:
+            pulse = stimulus - baseline
+            if pulse_times:
+                when = np.abs(inputs["sched_pulse_type"][rows])
+                channels = [np.where((when == k)[:, None], pulse, 0.0) for k in range(1, pulse_times + 1)]
+                return data, (baseline, *channels)
+            return data, (baseline, pulse)
         return data, stimulus
     if pulse_weight or pulse_times:  # (no-pulse input, pulse component) for PULSE_WEIGHT; as primacy.gain_stimuli
         rig = np.unique(inputs["data_source"][rows]).item()
@@ -486,8 +494,8 @@ if __name__ == "__main__":
     parser.add_argument("--drift_gain_max", type=float, help="upper bound of drift_gain (default 20); amendment 5: 200 for the extrema-detection model if its fits reach 20")
     parser.add_argument("--pulse_timing", default="ddm/pulse_timing_global.npz", help="scheduled pulse timing (build_pulse_timing.py); read only with --nominal_input, for pulse trials")
     parser.add_argument("--nominal_matched", action="store_true", help="with --nominal_input: any variant (control paper D003: C, E, ES on nominal coherence with their own components)")
-    parser.add_argument("--pulse_weight", action="store_true", help="free weight on the pulse component of pulse trials (noise_weight; plan 2026-10-29-pulse-weight-joint)")
-    parser.add_argument("--pulse_time_weights", action="store_true", help="a free pulse weight per pulse time (PULSE_TIME_WEIGHTS; plan 2026-10-30-pulse-time-weights)")
+    parser.add_argument("--pulse_weight", action="store_true", help="free weight on the pulse component of motion-energy or nominal-coherence pulse trials (noise_weight)")
+    parser.add_argument("--pulse_time_weights", action="store_true", help="a free pulse-component weight per scheduled pulse time (PULSE_TIME_WEIGHTS)")
     parser.add_argument("--nominal_input", action="store_true", help=f"paper-exact Stine et al. 2020 models (amendment 13): nominal coherence input, variant {NOMINAL_VARIANT}; with --extrema_samples their extrema detector")
     parser.add_argument("--ugm", action="store_true", help="urgency-gating model (Cisek et al. 2009) as a region of L1U1: leak 2-20 /s, urgency 0-50 /s normalized at 1 s, drift_gain up to 50 (plan 2026-11-10-ugm-corner-leak-urgency)")
     args = parser.parse_args()
