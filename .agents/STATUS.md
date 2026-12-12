@@ -2,6 +2,8 @@
 Last updated: 2026-12-12 by Codex
 
 ## Current focus
+The all-trial nominal-coherence pulse-weight extension is ready for author-run Hyak fits. Shared and early/middle/late weights on normalized nominal coherence + leak/urgency without `s_v` are exactly nested at unit weights; seven focused tests and a real-data likelihood smoke check pass. The versioned table has 120 unique tasks and no jobs were submitted. Report: `reports/2026-12-12-all-trial-nominal-pulse-weight-setup.md`.
+
 The nonlinear nominal-coherence fit extension is complete. All 480 fits passed audit. No new all-trial candidate displaced `power_leak_urgency`; `pulse_nominal_norm_leak_urgency_no_sv` is effectively tied with but does not beat `pulse_norm_ugm_no_sv` under equal-mouse Figure 5 bits/trial, and still captures only about 20% of the observed pulse-timing slope. Keep current main winners and move the extension to supplementary comparison. Report: `reports/2026-12-12-nominal-nonlinear-domain-results.md`.
 
 Urgency/UGM terminology is now fixed for the next Figure 5 and Methods revision: UGM is a constrained short-memory leak-plus-urgency variant, not a fundamentally separate decision rule. Active presentation should distinguish decision rule, leak, and time-dependent urgency gain, while retaining separate fitted-candidate names because their constraints change predictions and scores. Report: `reports/2026-12-11-urgency-ugm-naming.md`.
@@ -181,6 +183,7 @@ Primary paper question: integration versus extrema detection; primacy secondary,
   (3.3 confirmed the strict model); next: guess-bias fits, fit quality, gate 1 first pass, recovery (jobs running)
 
 ## Recent reports (newest first, keep about 10)
+- reports/2026-12-12-all-trial-nominal-pulse-weight-setup.md : shared and onset-specific nominal pulse weights exactly nest the selected all-trial model; 120 author-run Hyak tasks prepared
 - reports/2026-12-12-nominal-nonlinear-domain-results.md : Eight nominal nonlinear leak/urgency families audited and scored; current Figure 5 winners retained, temporal mismatch persists.
 - reports/2026-12-12-nominal-nonlinear-domain-fit-setup.md : six-batch, 360-task extension adds all-trial no-sv and pulse-only power/norm candidates with/without sv under a separate autosubmit state
 - reports/2026-12-11-nominal-nonlinear-lu-fit-setup.md : two missing nonlinear nominal-coherence leak-plus-urgency candidates are validated and ready as 120 author-run Hyak tasks
@@ -312,6 +315,7 @@ Primary paper question: integration versus extrema detection; primacy secondary,
 - Screen geometry not corrected in ME (ME methods §3.7).
 
 ## Decisions
+- 2026-12-12: Restrict the nominal pulse-weight test to all-trial normalized nominal coherence + ordinary leak/urgency without `s_v`; fit one shared and one onset-specific extension, with no pulse-only or broader factorial expansion. See reports/2026-12-12-all-trial-nominal-pulse-weight-setup.md.
 - 2026-12-12: Retain the existing all-trial `power_leak_urgency` and pulse-only `pulse_norm_ugm_no_sv` Figure 5 winners. Treat the new normalized-nominal no-`s_v` pulse model as a near-tied supplementary candidate; do not launch shared pulse weighting because it cannot provide the missing temporal dependence. See reports/2026-12-12-nominal-nonlinear-domain-results.md.
 - 2026-12-11: Do not present urgency and UGM as fundamentally different decision mechanisms. Use accumulator-with-urgency, leaky-accumulator-with-urgency, and short-memory leaky accumulator with urgency (UGM variant); distinguish fitted candidates by their constraints and normalization. See reports/2026-12-11-urgency-ugm-naming.md.
 - 2026-11-30: Use ACC-ME, RF-ME, ED-ME, ACC-Coh and ED-Coh in all active presentation surfaces; retain C/E/ES/DDMx/ESx only as internal analysis IDs and in historical provenance. See reports/2026-11-30-model-nomenclature.md.
