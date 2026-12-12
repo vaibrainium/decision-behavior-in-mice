@@ -2,7 +2,9 @@
 Last updated: 2026-12-11 by Codex
 
 ## Current focus
-Two missing all-trial candidates are ready for author-run Hyak fitting: power-transformed nominal coherence + ordinary leak/urgency and normalized nominal coherence + ordinary leak/urgency. The versioned table contains 120 tasks; no jobs have been submitted. Next step is the Hyak dry run in `reports/2026-12-11-nominal-nonlinear-lu-fit-setup.md`, followed by completion audit and scoring against the frozen 42 candidates.
+The nonlinear nominal-coherence fit-domain extension is ready: a separate 360-task table adds all-trial no-`s_v` and pulse-only with/without-`s_v` power/normalization candidates. It is designed to run beside the current 120 tasks under a separate autosubmit state and lock; no extension jobs have been submitted. Report: `reports/2026-12-12-nominal-nonlinear-domain-fit-setup.md`.
+
+The author is managing the first 120 Hyak tasks for power-transformed and normalized nominal coherence + ordinary leak/urgency with `s_v`. After both task tables finish, the next step is completion audit and domain-specific scoring against the frozen comparisons.
 
 Urgency/UGM terminology is now fixed for the next Figure 5 and Methods revision: UGM is a constrained short-memory leak-plus-urgency variant, not a fundamentally separate decision rule. Active presentation should distinguish decision rule, leak, and time-dependent urgency gain, while retaining separate fitted-candidate names because their constraints change predictions and scores. Report: `reports/2026-12-11-urgency-ugm-naming.md`.
 
@@ -166,7 +168,7 @@ Older draft dissemination/paper/manuscript_2026-10-22.md includes first-pass gat
 Primary paper question: integration versus extrema detection; primacy secondary, conditional on adequacy/sensitivity.
 
 ## Active plans
-- plans/2026-12-11-nominal-nonlinear-leak-urgency.md : 120-task all-trial fit setup complete; next author runs the Hyak dry run/submission, then results are synced and scored
+- plans/2026-12-11-nominal-nonlinear-leak-urgency.md : first 120 all-trial tasks are running/author-managed; 360-task fit-domain extension ready for separate Hyak submission, then both domains are synced and scored
 - plans/2026-11-28-figure-by-figure-review.md : sequential review on clean branch; next step Figure 1 panel-by-panel alignment
 - plans/2026-11-19-choice-misfit-followup.md : choice misfit follow-up; PW and pulse-weight fits scored 2026-11-20 (neither fixes the PSUIM6/7 residual); next: author OK on rig check, then 4i
 - plans/2026-10-29-control-paper.md : third paper (control trials only, Stine 2020 framing) in dissemination/paper_control/; G1 approved 2026-10-30 (D004), spine locked, stage S2; paired recovery 42579825 analysed: E separated (provisional, ES fits not yet submitted)
@@ -181,6 +183,7 @@ Primary paper question: integration versus extrema detection; primacy secondary,
   (3.3 confirmed the strict model); next: guess-bias fits, fit quality, gate 1 first pass, recovery (jobs running)
 
 ## Recent reports (newest first, keep about 10)
+- reports/2026-12-12-nominal-nonlinear-domain-fit-setup.md : six-batch, 360-task extension adds all-trial no-sv and pulse-only power/norm candidates with/without sv under a separate autosubmit state
 - reports/2026-12-11-nominal-nonlinear-lu-fit-setup.md : two missing nonlinear nominal-coherence leak-plus-urgency candidates are validated and ready as 120 author-run Hyak tasks
 - reports/2026-12-11-urgency-ugm-naming.md : UGM is a constrained short-memory leak-plus-urgency candidate, not a separate decision rule; Figure 5 and Methods terminology queued for coordinated revision
 - reports/2026-12-08-figure-captions-methods-draft.md : six current figure captions and a complete Methods draft, with analysis scope reconciled and missing author details retained as placeholders

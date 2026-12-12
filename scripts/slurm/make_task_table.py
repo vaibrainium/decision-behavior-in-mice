@@ -241,6 +241,7 @@ def informed_main():
 NOMINAL_NONLINEAR_LU_VARIANT = "L1U1V1Z0G1"
 NOMINAL_NONLINEAR_LU_SPLITS = ["cv0", "cv1", "cv2", "cv3", "cv4", "all"]
 NOMINAL_NONLINEAR_LU_DATE = "2026-12-11"
+NOMINAL_NONLINEAR_DOMAIN_DATE = "2026-12-12"
 
 
 def nominal_nonlinear_lu_main():
@@ -280,8 +281,71 @@ def nominal_nonlinear_lu_main():
     print(f"\n{len(df)} tasks -> {out}")
 
 
+def nominal_nonlinear_domains_main():
+    """Complete the fixed-pulse-weight fit-domain matrix around the two 2026-12-11 all-trial fits.
+
+    Adds all-trial no-sv fits and pulse-only fits with/without sv for both nonlinear nominal-coherence mappings.
+    The six batches use their own task table and autosubmit state; they do not alter the running NNLU_power/NNLU_norm
+    outputs.  Pulse weight remains fixed at one.
+    """
+    inputs = load_inputs(DDM / "ddm_inputs_global_ucla_nofreeze.npz")
+    all_splits, pulse_splits = NOMINAL_NONLINEAR_LU_SPLITS, PULSE_SPLITS
+    with_sv, no_sv = "L1U1V1Z0G1", "L1U1V0Z0G1"
+
+    # Conservative runtime analogs.  All-trial no-sv uses the existing nominal L+U/sv runtime before the nonlinear
+    # front-end slowdown.  Pulse-only power and norm use the matching mapping/variant/split, then the measured nominal
+    # input slowdown.  UGM is used only as a runtime analog for normalized input; target fits do not pass --ugm.
+    joint_parent = fit_hours("fits_joint_nominal_integrators")
+    joint_parent = joint_parent[joint_parent.variant == with_sv].set_index(["mouse", "split"]).hours
+    pulse_power = fit_hours("fits_pulse_power_integrators").set_index(["mouse", "variant", "split"]).hours
+    pulse_norm = fit_hours("fits_pulse_norm_ugm").set_index(["mouse", "variant", "split"]).hours
+    nominal_factor = SLOWDOWN["nominal"]["integrator"]
+
+    batches = [
+        ("NNLU_all_power_no_sv", 0, "power", no_sv, all_splits,
+         "ddm/fits_joint_nominal_power_leak_urgency_no_sv", "joint"),
+        ("NNLU_all_norm_no_sv", 1, "norm", no_sv, all_splits,
+         "ddm/fits_joint_nominal_norm_leak_urgency_no_sv", "joint"),
+        ("NNLU_pulse_power_sv", 2, "power", with_sv, pulse_splits,
+         "ddm/fits_pulse_nominal_power_leak_urgency", "pulse_power"),
+        ("NNLU_pulse_power_no_sv", 3, "power", no_sv, pulse_splits,
+         "ddm/fits_pulse_nominal_power_leak_urgency_no_sv", "pulse_power"),
+        ("NNLU_pulse_norm_sv", 4, "norm", with_sv, pulse_splits,
+         "ddm/fits_pulse_nominal_norm_leak_urgency", "pulse_norm"),
+        ("NNLU_pulse_norm_no_sv", 5, "norm", no_sv, pulse_splits,
+         "ddm/fits_pulse_nominal_norm_leak_urgency_no_sv", "pulse_norm"),
+    ]
+    rows = []
+    for name, priority, front_end, variant, splits, out_dir, analog in batches:
+        args = (f"{PJ} --nominal_input --nominal_matched --variants {variant} --splits {' '.join(splits)} "
+                f"--front_end {front_end} --out_dir {out_dir}")
+        for index, job in enumerate(build_grid(inputs, [variant], splits)):
+            if analog == "joint":
+                factor = SLOWDOWN[front_end]
+                base = joint_parent[(job["mouse"], job["split"])] * factor
+            elif analog == "pulse_power":
+                base = pulse_power[(job["mouse"], variant, job["split"])] * nominal_factor
+            else:
+                base = pulse_norm[(job["mouse"], variant, job["split"])] * nominal_factor
+            rows.append({"batch": name, "priority": priority, "index": index, **job,
+                         "out": f"{out_dir}/{job['mouse']}_{variant}_{job['split']}.pkl",
+                         "est_hours": round(base, 2), "time_hours": limit(base), "args": args})
+
+    df = pd.DataFrame(rows)
+    out = Path(__file__).with_name(f"tasks_{NOMINAL_NONLINEAR_DOMAIN_DATE}_nominal_nonlinear_domains.csv")
+    assert not out.exists(), f"{out} exists; not overwriting"
+    assert len(df) == 360 and df.groupby("batch").size().eq(60).all()
+    assert not df.duplicated(["batch", "index"]).any() and df.out.is_unique
+    assert not df.args.str.contains("--ugm|--pulse_weight|--rt_nllh_weight", regex=True).any()
+    df.to_csv(out, index=False)
+    print(df.groupby(["batch", "time_hours"]).size().to_string())
+    print(f"\n{len(df)} tasks -> {out}")
+
+
 def main():
     import sys
+    if "--nominal_nonlinear_domains" in sys.argv:
+        return nominal_nonlinear_domains_main()
     if "--nominal_nonlinear_lu" in sys.argv:
         return nominal_nonlinear_lu_main()
     if "--informed" in sys.argv:

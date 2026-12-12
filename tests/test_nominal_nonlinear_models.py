@@ -5,6 +5,7 @@ from src.ddm.simulator import front_end_numpy
 
 
 VARIANT = "L1U1V1Z0G1"
+NO_SV_VARIANT = "L1U1V0Z0G1"
 
 
 def test_nominal_power_leak_urgency_is_supported_and_nests_linear_parent():
@@ -33,3 +34,17 @@ def test_nominal_normalization_leak_urgency_is_supported_and_nests_linear_parent
     assert "urgency_ref" not in fixed  # ordinary urgency, not UGM
     x = np.array([[-1.0, -0.36, 0.0, 0.36, 1.0]], dtype=np.float32)
     assert np.allclose(front_end_numpy(x, {"fe_beta": 0.0, "fe_tau": 0.1}), x)
+
+
+def test_nominal_nonlinear_leak_urgency_without_drift_variability_is_supported():
+    for front_end, expected in (("power", {"fe_gamma"}), ("norm", {"fe_beta", "fe_tau"})):
+        free, fixed = make_params(
+            NO_SV_VARIANT,
+            guess_model="fast_only",
+            front_end=front_end,
+            nominal_input=True,
+            nominal_matched=True,
+        )
+        assert {"leak_rate", "time_constant", "drift_offset"} | expected <= set(free)
+        assert "sv" not in free and fixed["sv"].value == 0.0
+        assert "urgency_ref" not in fixed
