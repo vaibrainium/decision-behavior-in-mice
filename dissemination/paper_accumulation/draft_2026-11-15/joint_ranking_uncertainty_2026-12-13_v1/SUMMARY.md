@@ -12,7 +12,7 @@ The point ranking is therefore weak rather than decisive: its direction is usual
 
 ## Suggested Results text
 
-The power-law leaky accumulator with urgency had the highest point estimate of held-out predictive performance, but its advantage over the restricted power-law urgency-gating competitor was small and uncertain (mean paired difference, 0.0007 bits/trial; 95% BCa CI across 10 mice, -0.0058 to 0.0049; 7 of 10 mice favored the leading model). Re-evaluating the fixed cross-validation fits with five independent simulation seeds preserved the same ranking in four of five seeds; after averaging scores across seeds within mouse, the difference remained small (0.0012 bits/trial; 95% BCa CI, -0.0028 to 0.0041). Thus, Figure 5 identifies a leading fitted candidate by point score, but does not establish a reliable predictive separation between these two closely related models.
+The power-law leaky accumulator with urgency had the highest point estimate of held-out predictive performance, but its advantage over the restricted power-law short-memory leak-plus-urgency (UGM) variant was small and uncertain (mean paired difference, 0.0007 bits/trial; 95% BCa CI across 10 mice, -0.0058 to 0.0049; 7 of 10 mice favored the leading model). Re-evaluating the fixed cross-validation fits with five independent simulation seeds preserved the same ranking in four of five seeds; after averaging scores across seeds within mouse, the difference remained small (0.0012 bits/trial; 95% BCa CI, -0.0028 to 0.0041). Thus, Figure 5 identifies a leading fitted candidate by point score, but does not establish a reliable predictive separation between these two closely related models.
 
 ## Reproduce
 
