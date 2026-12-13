@@ -1,7 +1,9 @@
 # Status
-Last updated: 2026-12-12 by Codex
+Last updated: 2026-12-13 by Codex
 
 ## Current focus
+Joint Figure 5 ranking uncertainty is complete. The stored equal-mouse advantage of `power_leak_urgency` over `power_ugm` is +0.000725 bits/trial, but the paired mouse-level 95% BCa CI includes zero; fixed-fit rescoring retains the leader in 4/5 seeds. Present it as the point-score leader, not a reliably separated mechanism. Report: `reports/2026-12-13-joint-ranking-uncertainty.md`.
+
 The all-trial nominal-coherence pulse-weight extension is ready for author-run Hyak fits. Shared and early/middle/late weights on normalized nominal coherence + leak/urgency without `s_v` are exactly nested at unit weights; seven focused tests and a real-data likelihood smoke check pass. The versioned table has 120 unique tasks and no jobs were submitted. Report: `reports/2026-12-12-all-trial-nominal-pulse-weight-setup.md`.
 
 The nonlinear nominal-coherence fit extension is complete. All 480 fits passed audit. No new all-trial candidate displaced `power_leak_urgency`; `pulse_nominal_norm_leak_urgency_no_sv` is effectively tied with but does not beat `pulse_norm_ugm_no_sv` under equal-mouse Figure 5 bits/trial, and still captures only about 20% of the observed pulse-timing slope. Keep current main winners and move the extension to supplementary comparison. Report: `reports/2026-12-12-nominal-nonlinear-domain-results.md`.
@@ -183,6 +185,7 @@ Primary paper question: integration versus extrema detection; primacy secondary,
   (3.3 confirmed the strict model); next: guess-bias fits, fit quality, gate 1 first pass, recovery (jobs running)
 
 ## Recent reports (newest first, keep about 10)
+- reports/2026-12-13-joint-ranking-uncertainty.md : top joint model has a small, uncertain equal-mouse advantage; paired CI includes zero and fixed-fit rescoring wins 4/5 seeds
 - reports/2026-12-12-all-trial-nominal-pulse-weight-setup.md : shared and onset-specific nominal pulse weights exactly nest the selected all-trial model; 120 author-run Hyak tasks prepared
 - reports/2026-12-12-nominal-nonlinear-domain-results.md : Eight nominal nonlinear leak/urgency families audited and scored; current Figure 5 winners retained, temporal mismatch persists.
 - reports/2026-12-12-nominal-nonlinear-domain-fit-setup.md : six-batch, 360-task extension adds all-trial no-sv and pulse-only power/norm candidates with/without sv under a separate autosubmit state
@@ -277,6 +280,7 @@ Primary paper question: integration versus extrema detection; primacy secondary,
 - reports/2026-11-13-pulse-weight-signatures.md : free pulse weights (shared / per time) raise PSUIM6/7 early effect only to 6.5-7.5 pp (data 15.5 / 13.5); best early chi2 74.6, worse than normalized UGM no sv; BIC +274 to +907
 
 ## Known issues
+- The top two all-trial Figure 5 models are weakly separated: `power_leak_urgency - power_ugm` = +0.000725 bits/trial with paired 95% BCa CI [-0.005755, +0.004937], and one of five fixed-parameter simulation seeds reverses the ranking. Do not describe the leader as uniquely supported. See reports/2026-12-13-joint-ranking-uncertainty.md.
 - Figure 3 remains an assembly notebook: its four individual panel cells copy native vector SVG and 240–300 dpi PNG artifacts without resampling. Prefer SVG for publication or rebuild panels directly during Figure 3 review. See reports/2026-11-28-individual-panel-exports.md.
 - The remaining early low-coherence pulse mismatch is not rescued by pulse weighting, primacy/leak variants, informed guesses, choice-likelihood reweighting, or the transient high-pass channel. Treat it as a model limitation/constraint rather than evidence for an identified missing mechanism. See reports/2026-11-28-transient-channel-results.md.
 - Choice–RT Pareto sweep is complete. Weighted objectives/BIC remain incomparable; common weight-1 rescoring shows no moderate-weight rescue. Choice-only conditional-RT terms can be zero in sparse cells, but fixed simulations independently show catastrophic RT/nonresponse failure. See reports/2026-11-27-choice-rt-pareto-results.md.
@@ -315,6 +319,7 @@ Primary paper question: integration versus extrema detection; primacy secondary,
 - Screen geometry not corrected in ME (ME methods §3.7).
 
 ## Decisions
+- 2026-12-13: Keep `power_leak_urgency` as the all-trial point-score leader, but explicitly state that it is not reliably separated from `power_ugm`; the paired mouse-level CI includes zero and multiseed scoring retains the ranking in 4/5 seeds. See reports/2026-12-13-joint-ranking-uncertainty.md.
 - 2026-12-12: Restrict the nominal pulse-weight test to all-trial normalized nominal coherence + ordinary leak/urgency without `s_v`; fit one shared and one onset-specific extension, with no pulse-only or broader factorial expansion. See reports/2026-12-12-all-trial-nominal-pulse-weight-setup.md.
 - 2026-12-12: Retain the existing all-trial `power_leak_urgency` and pulse-only `pulse_norm_ugm_no_sv` Figure 5 winners. Treat the new normalized-nominal no-`s_v` pulse model as a near-tied supplementary candidate; do not launch shared pulse weighting because it cannot provide the missing temporal dependence. See reports/2026-12-12-nominal-nonlinear-domain-results.md.
 - 2026-12-11: Do not present urgency and UGM as fundamentally different decision mechanisms. Use accumulator-with-urgency, leaky-accumulator-with-urgency, and short-memory leaky accumulator with urgency (UGM variant); distinguish fitted candidates by their constraints and normalization. See reports/2026-12-11-urgency-ugm-naming.md.
