@@ -1,0 +1,22 @@
+{
+  "families": [
+    "power_leak_urgency",
+    "power_ugm"
+  ],
+  "seeds": [
+    12345,
+    23456,
+    34567,
+    45678,
+    56789
+  ],
+  "n_reps": 15,
+  "n_boot": 100000,
+  "bootstrap_seed": 20261213,
+  "estimand": "equal-mouse mean within-mouse held-out bits/trial difference; leader minus competitor",
+  "sampling_interval": "95% BCa bootstrap over the 10 paired mouse differences; seeds averaged within mouse",
+  "monte_carlo": "fixed CV parameters rescored independently at five seeds; folds and seeds are not biological replicates",
+  "max_abs_stored_reproduction_error_nll_per_fold": 0.5274820496457551,
+  "base_commit": "7500f1f82229341e787881f6254e47eb123e2023",
+  "script_sha256": "a18ba63236876b8583080a9f4a166c7085bf65b072c58892122c7a69940e8261"
+}
