@@ -1,0 +1,23 @@
+{
+  "source": "dissemination/figures/qc/fit_browser_2026-11-12_v7.json",
+  "source_sha256": "2573e51db626e7240b5b336f52d1fd6c60b717bed4e5d723a789180beebd4498",
+  "model": "power_leak_urgency",
+  "browser_made": "2026-11-12",
+  "n_mice": 10,
+  "n_observed_pulse_cells": 148,
+  "n_predicted_pulse_cells": 148,
+  "n_observed_control_cells": 84,
+  "n_predicted_control_cells": 84,
+  "timing_collapse": "observed schedule-count weighting within mouse, direction, and coherence",
+  "primary_choice_estimand": "equal mean across matched coherences of observed minus predicted [P(right|right pulse)-P(right|left pulse)]",
+  "primary_rt_estimand": "equal mean across displayed pulse direction x coherence cells of observed minus predicted mean RT",
+  "sampling_unit": "mouse; timing/coherence cells, trials, and simulations are repeated measures",
+  "interval": "95% BCa bootstrap across 10 mouse-level discrepancies",
+  "n_boot": 100000,
+  "bootstrap_seed": 20261213,
+  "new_model_fits": false,
+  "new_simulations": false,
+  "saved_prediction_precision": "four decimal places",
+  "base_commit": "d839b852dcd61e2b5c3942fab5f06ef5a8e1c0f4",
+  "script_sha256": "819a6d42ad87fcabae42e48bb73cde62329fcca42dff53692eb8f6dae96d9d3a"
+}
