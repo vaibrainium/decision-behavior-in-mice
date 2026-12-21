@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "scope": "pipeline-only local CPU smoke test; not used for scientific scores or parameter estimates",
+  "mouse": "PSUIM10",
+  "fold": 0,
+  "n_test_each_model": 55,
+  "heldout_trial_ids_sha256": "ce6ed6a92d892b45a155d6527961f972cf9ce67071c18d7487cfa94985a38086",
+  "settings_departure_from_production": {
+    "n_reps": 1,
+    "max_iterations": 1
+  },
+  "verified": [
+    "both model variants constructed, optimized, scored, and saved successfully",
+    "both models used the same reconstructed Figure 3 ccv0 held-out trial population",
+    "zero leak was fixed at 0 and free leak used the standard 0-5 s^-1 bound"
+  ]
+}

@@ -1,0 +1,3 @@
+model,variant,mouse,fold,n_train,n_test,train_nll,test_nll,success,n_reps,max_iterations,leak_rate,path,sha256
+zero_leak,L0U0V1Z0G1,PSUIM10,0,204,55,509.27366299732614,30.2254755596583,True,1,1,0.0,/mnt/data/processed/ddm/fits_no_pulse_leak_smoke_2026-12-21_v1/PSUIM10_L0U0V1Z0G1_ccv0.pkl,adcfc88d2daaaa6be91a9c5f8b50b6cbe48a828efaf42ec91d09bb6e03c025d0
+free_leak,L1U0V1Z0G1,PSUIM10,0,204,55,506.1849199810624,32.94584525424606,True,1,1,0.25638610640064163,/mnt/data/processed/ddm/fits_no_pulse_leak_smoke_2026-12-21_v1/PSUIM10_L1U0V1Z0G1_ccv0.pkl,dc43da7f739e1cf157fcec608a9cb821d8a46ae14a84a3621f7bd2d35ab7ec9f

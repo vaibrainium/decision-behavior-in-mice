@@ -1,0 +1,3 @@
+family,rmse_normalized_timecourse,mean_error_normalized_timecourse,bins,model_description,interpretation
+power_leak_urgency,1.5741683872871497,-0.9458633569426521,6,winning Figure 5 joint leaky model,descriptive fixed-fit readout; not an independent validation set
+primary,1.0872033089583768,-0.5844557092889645,6,joint ACC-ME with lambda fixed at zero,descriptive fixed-fit readout; not an independent validation set

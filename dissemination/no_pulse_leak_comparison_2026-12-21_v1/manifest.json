@@ -1,0 +1,111 @@
+{
+  "status": "prepared; fit results not yet summarized",
+  "base_commit": "076f6b33e3cc89656195034330cd2fa95e554067",
+  "input": {
+    "path": "/mnt/data/processed/ddm/ddm_inputs_global.npz",
+    "sha256": "1a6c88ecf5da258e18435ceab600c799b3e413f0a0adc464d70b6115e1d69980"
+  },
+  "later_control_equivalence_input": {
+    "path": "/mnt/data/processed/ddm/ddm_inputs_global_ucla_nofreeze.npz",
+    "sha256": "dd1563d743656317ac611a7b041b199e05c1852adb544e2f916c757b1c496cd5"
+  },
+  "valid_data": {
+    "path": "/mnt/data/processed/valid_data.csv",
+    "sha256": "be508cc2e7918ae66bf7e82728d2617d07265b9f0f18442d6d531f345921e020",
+    "n_trials": 14014,
+    "n_mice": 10,
+    "sorted_trial_ids_sha256": "cc84bde3d1c556aeb9189a675a0fd2e3f880e68966ea952c4fe80565e01d3030",
+    "valid_data_rows_match": true,
+    "choice_and_rt_match": true,
+    "raw_is_pulse_trial_false": 13222,
+    "raw_is_pulse_trial_true_but_no_change_pulse_type_zero": 792,
+    "model_control_definition": "sched_pulse_type == 0; includes physically unchanged pulse_type=0 schedules"
+  },
+  "later_input_audit": {
+    "control_fields_identical": {
+      "subject_id": true,
+      "condition": true,
+      "signed_coherence": true,
+      "sched_pulse_type": true,
+      "rt": true,
+      "choice": true,
+      "signal": true,
+      "noise": true
+    },
+    "all_control_fields_identical": true
+  },
+  "figure3_fold_inventory": {
+    "path": "/src/dissemination/reviewer_2026-11-13/control_fold_inventory.csv",
+    "sha256": "e4ff163e933e7413d45f035db9aaf1a632175af7db31cb8821f9a2dced6cee73"
+  },
+  "trial_population": "choice >= 0 and sched_pulse_type == 0 after loading the original Figure 3 DDM archive",
+  "n_trials": 14014,
+  "n_mice": 10,
+  "fold_rule": "cv_folds(condition, 5, seed=0), separately within each mouse's responded control trials",
+  "models": {
+    "zero_leak": {
+      "variant": "L0U0V1Z0G1",
+      "leak_rate": "fixed 0 s^-1"
+    },
+    "free_leak": {
+      "variant": "L1U0V1Z0G1",
+      "leak_rate_bounds_per_s": [
+        0.0,
+        5.0
+      ]
+    }
+  },
+  "common_fit_settings": {
+    "input": "/mnt/data/processed/ddm/ddm_inputs_global.npz",
+    "responded_only": true,
+    "guess_model": "fast_only",
+    "urgency": "fixed off (time_constant=0)",
+    "drift_variability": "free (sv 0-3)",
+    "likelihood": {
+      "method": "qmle_censored",
+      "nbins": 9,
+      "rt_nllh_weight": 1.0,
+      "include_censored": false
+    },
+    "cv_splits": [
+      "ccv0",
+      "ccv1",
+      "ccv2",
+      "ccv3",
+      "ccv4"
+    ],
+    "full_data_split": "control",
+    "cv_n_reps": 15,
+    "full_data_n_reps": 50,
+    "optimizer_seed": 0,
+    "heldout_score_seed": 12345,
+    "optimizer_stop": {
+      "tol": 0.0,
+      "atol": 1.0,
+      "max_iterations": 1000
+    }
+  },
+  "matched_seed_scope": "Both variants use optimizer seed 0 and held-out seed 12345. Precomputed simulator draws are matched within a fit/evaluation; parameter dimensions differ across variants.",
+  "figure5_time_constant_summary": {
+    "n_mice": 10,
+    "lambda_min_per_s": 0.1296854914243495,
+    "lambda_median_per_s": 1.1677460283301566,
+    "lambda_max_per_s": 1.4840114557477895,
+    "tau_min_s": 0.6738492456556561,
+    "tau_q1_s": 0.7606044093443116,
+    "tau_median_s": 0.8638825973776241,
+    "tau_q3_s": 1.3581825225374307,
+    "tau_max_s": 7.71096279943804,
+    "n_infinite_tau": 0,
+    "n_near_lower_bound": 0,
+    "n_near_upper_bound": 0,
+    "figure4e_tau_s": 1.11,
+    "figure4e_bootstrap95_low_s": 0.45,
+    "figure4e_bootstrap95_high_s": 3.73
+  },
+  "figure4_readouts": {
+    "path": "/src/dissemination/pulse_dynamics_2026-11-13/all_readouts.csv",
+    "sha256": "d6709809e38db2ee1a634453e89c48ffc79a7d91cfb99a505739d83ae4ba526b"
+  },
+  "script_sha256": "e780541cca728cf287379a4f1451c6f757c5b391297880e5d04b20d329d7fafe"
+}
