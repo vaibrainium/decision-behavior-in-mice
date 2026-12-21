@@ -1,7 +1,9 @@
 # Status
-Last updated: 2026-12-13 by Codex
+Last updated: 2026-12-21 by Codex
 
 ## Current focus
+Matched no-pulse zero-versus-free leak comparison is prepared but awaiting author-run Hyak production fits. Exact Figure 3 trial/fold provenance (14,014 trials, 10 mice), a 120-job table, summarizer, and reduced CPU smoke test are complete. Figure 5 winner taus have median 0.864 s (range 0.674-7.711); neither archived no-leak nor winning leaky readout reproduces Figure 4E's observed time course. Plan: `plans/2026-12-21-no-pulse-leak-comparison.md`; report: `reports/2026-12-21-no-pulse-leak-setup.md`.
+
 Figure 6 model-data discrepancy uncertainty is complete. The selected all-trial model underpredicts the directional pulse-choice effect by 6.30 percentage points (mouse-level 95% BCa CI 2.06 to 10.47), whereas pulse RT (+3.88 ms, CI -45.17 to 45.33) and control RT (+26.80 ms, CI -7.82 to 59.40) do not show a consistent signed error. Report: `reports/2026-12-13-figure6-model-data-uncertainty.md`.
 
 Joint Figure 5 ranking uncertainty is complete. The stored equal-mouse advantage of `power_leak_urgency` over `power_ugm` is +0.000725 bits/trial, but the paired mouse-level 95% BCa CI includes zero; fixed-fit rescoring retains the leader in 4/5 seeds. Present it as the point-score leader, not a reliably separated mechanism. Report: `reports/2026-12-13-joint-ranking-uncertainty.md`.
@@ -172,6 +174,7 @@ Older draft dissemination/paper/manuscript_2026-10-22.md includes first-pass gat
 Primary paper question: integration versus extrema detection; primacy secondary, conditional on adequacy/sensitivity.
 
 ## Active plans
+- plans/2026-12-21-no-pulse-leak-comparison.md : exact provenance/setup and smoke test complete; next step is author-run Hyak launch of 120 prepared production fits
 - plans/2026-11-28-figure-by-figure-review.md : continue the notebook-native figure review; current user changes are in progress and were left untouched
 - plans/2026-11-28-figure-by-figure-review.md : sequential review on clean branch; next step Figure 1 panel-by-panel alignment
 - plans/2026-11-19-choice-misfit-followup.md : choice misfit follow-up; PW and pulse-weight fits scored 2026-11-20 (neither fixes the PSUIM6/7 residual); next: author OK on rig check, then 4i
@@ -187,6 +190,7 @@ Primary paper question: integration versus extrema detection; primacy secondary,
   (3.3 confirmed the strict model); next: guess-bias fits, fit quality, gate 1 first pass, recovery (jobs running)
 
 ## Recent reports (newest first, keep about 10)
+- reports/2026-12-21-no-pulse-leak-setup.md : exact Figure 3 population and matched fit workflow verified; Figure 5 taus extracted; production fits await author-run Hyak launch
 - reports/2026-12-13-figure6-model-data-uncertainty.md : selected all-trial model underpredicts pulse-choice separation by 6.30 points; mouse-level RT discrepancy intervals include zero
 - reports/2026-12-13-joint-ranking-uncertainty.md : top joint model has a small, uncertain equal-mouse advantage; paired CI includes zero and fixed-fit rescoring wins 4/5 seeds
 - reports/2026-12-12-all-trial-nominal-pulse-weight-setup.md : shared and onset-specific nominal pulse weights exactly nest the selected all-trial model; 120 author-run Hyak tasks prepared
