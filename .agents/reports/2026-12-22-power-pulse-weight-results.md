@@ -1,5 +1,5 @@
 # Report: pulse-evidence weights in the Figure 5 winner
-Date: 2026-12-22   Agent: Codex   Commit: pending
+Date: 2026-12-22   Agent: Codex   Commit: 271303b
 Plan: plans/2026-12-22-power-lu-pulse-weight.md
 
 ## Question
