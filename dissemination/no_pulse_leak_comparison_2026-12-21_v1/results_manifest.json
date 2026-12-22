@@ -1,0 +1,33 @@
+{
+  "status": "complete",
+  "fits": "/mnt/data/processed/ddm/fits_no_pulse_leak_2026-12-21_v1",
+  "n_fit_files": 120,
+  "all_optimizer_success": true,
+  "estimand": "equal-mouse mean of paired free-leak minus zero-leak held-out bits/trial",
+  "interval": "95% BCa bootstrap over 10 paired mouse differences",
+  "n_free_full_fits_near_zero": 4,
+  "n_free_full_fits_near_upper_bound": 0,
+  "n_full_fit_train_improvements_within_de_atol_1_nll": 4,
+  "objective_information_note": "Near-zero estimates and training improvements no larger than the optimizer's 1-NLL stopping tolerance indicate weak local information; this is not a nuisance-reoptimized likelihood profile.",
+  "paired_summary": {
+    "definition": "free leak minus zero leak; positive bits/trial favors free leak",
+    "n_mice": 10,
+    "mean_delta_bits_per_trial": 0.005198449188035503,
+    "sd_delta_bits_per_trial": 0.008367257363224322,
+    "median_delta_bits_per_trial": 0.003570163766859258,
+    "mice_favoring_free_leak": 7,
+    "mice_tied": 0,
+    "bca95_low": 0.001283012211394774,
+    "bca95_high": 0.011546563643330681,
+    "percentile95_low": 0.0007134114596333089,
+    "percentile95_high": 0.0104805389678434,
+    "paired_t95_low": -0.0007871261509288033,
+    "paired_t95_high": 0.011184024526999809,
+    "cohen_dz": 0.6212847247753691,
+    "shapiro_w": 0.9157010806240949,
+    "shapiro_p": 0.32248977674869606,
+    "n_boot": 100000,
+    "bootstrap_seed": 20261221
+  },
+  "script_sha256": "5c644c8c8bb067d913ee515e9afb37478526a61e596fe46fefa845187a433e8f"
+}
