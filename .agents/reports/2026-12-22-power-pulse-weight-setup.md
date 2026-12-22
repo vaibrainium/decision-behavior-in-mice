@@ -1,5 +1,5 @@
 # Report: matched pulse-weight extension setup for the Figure 5 winner
-Date: 2026-12-22   Agent: Codex   Commit: uncommitted (pending author approval)
+Date: 2026-12-22   Agent: Codex   Commit: 662f426
 Plan: plans/2026-12-22-power-lu-pulse-weight.md
 
 ## Question
