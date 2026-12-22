@@ -2,6 +2,7 @@
 Last updated: 2026-12-22 by Codex
 
 ## Current focus
+Figure 5 six-family model recovery is being implemented with once-generated, checksummed paired synthetic datasets before a 720-fit Hyak run.
 The Figure 5 winner pulse-weight extension is complete. Neither a shared pulse weight (−0.000032 bits/trial, BCa −0.001068–0.001029) nor timing-specific weights (−0.000767, −0.001566–0.000360) improve held-out prediction. Out-of-fold pulse-bias gaps shrink only ~0.6–0.7 pp and remain ~5.9 pp; full-data weights cluster near one and are fold-unstable. Final machine-readable outputs and figure: `dissemination/power_lu_pulse_weight_2026-12-22/v005/`. Report: `reports/2026-12-22-power-pulse-weight-results.md`.
 
 Reviewer-comment-2 fast-error analysis is active. The exact 14,014 Figure 3 controls have been analyzed; the simulator now retains explicit evidence/guess branch labels without changing outcomes; and matched Z0/Z1 fitting plus 200-repetition simulations are ready for Hyak. Local PSUIM10 fit/simulation smoke tests and a ten-mouse end-to-end aggregation/figure smoke test pass. Production checkpoint and commands: `dissemination/fast_error_2026-12-22/v001/RUN_ON_HYAK.md`. Plan: `plans/2026-12-22-fast-error-reviewer2.md`.
@@ -180,6 +181,7 @@ Older draft dissemination/paper/manuscript_2026-10-22.md includes first-pass gat
 Primary paper question: integration versus extrema detection; primacy secondary, conditional on adequacy/sensitivity.
 
 ## Active plans
+- plans/2026-12-22-figure5-six-model-recovery.md : setup and 120 fixed pairs complete; next step is commit/push, Hyak sync, and the 12-fit smoke
 - plans/2026-12-22-fast-error-reviewer2.md : observed analysis and local smoke tests done; next submit archived-winner simulations and 120 matched Z0/Z1 fits on Hyak, sync, summarize, and report
 - plans/2026-11-28-figure-by-figure-review.md : continue the notebook-native figure review; current user changes are in progress and were left untouched
 - plans/2026-11-28-figure-by-figure-review.md : sequential review on clean branch; next step Figure 1 panel-by-panel alignment
@@ -196,6 +198,7 @@ Primary paper question: integration versus extrema detection; primacy secondary,
   (3.3 confirmed the strict model); next: guess-bias fits, fit quality, gate 1 first pass, recovery (jobs running)
 
 ## Recent reports (newest first, keep about 10)
+- reports/2026-12-22-figure5-six-model-recovery-setup.md : audited 60 source fits/25,493 trials and generated 120 fixed checksummed pairs; 720-fit Hyak workflow awaits authorization
 - reports/2026-12-22-power-pulse-weight-results.md : neither pulse-weight extension improves held-out prediction; small OOF bias-gap reduction leaves ~5.9 pp mismatch
 - reports/2026-12-22-power-pulse-weight-setup.md : 180-fit power-winner pulse-weight workflow audited and ready; no scientific results until Hyak completes
 - reports/2026-12-22-fast-error-observed-setup.md : observed fast-error means are negative at all four coherences but primary 9/18/36 contrasts do not survive Holm; production Figure 5 simulations and matched Z refits await Hyak
