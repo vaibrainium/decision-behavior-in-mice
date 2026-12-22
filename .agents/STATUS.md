@@ -2,7 +2,7 @@
 Last updated: 2026-12-22 by Codex
 
 ## Current focus
-The winning Figure 5 power + leak + urgency pulse-weight extension is implemented and ready for author-run Hyak smoke/production fits: 180 isolated fits followed automatically by 30 matched scoring/simulation bundles. Exact population/folds and unit nesting are audited; an old roundoff-level control-channel residual was fixed so weights now leave controls exactly unchanged. Runbook: `dissemination/power_lu_pulse_weight_2026-12-22/v001/RUN_ON_HYAK.md`. Plan: `plans/2026-12-22-power-lu-pulse-weight.md`.
+All 180 winning Figure 5 power + leak + urgency pulse-weight fits completed on Hyak. The initial simulation array exposed an unmounted local Figure 6C trial-table dependency; exact support is now frozen as a tracked 23,229-ID manifest. A full 200-repetition CPU bundle benchmark took 27.1 s for PSUIM10, so the 30 bundles will run locally after syncing the fits. Plan: `plans/2026-12-22-power-lu-pulse-weight.md`.
 
 Reviewer-comment-2 fast-error analysis is active. The exact 14,014 Figure 3 controls have been analyzed; the simulator now retains explicit evidence/guess branch labels without changing outcomes; and matched Z0/Z1 fitting plus 200-repetition simulations are ready for Hyak. Local PSUIM10 fit/simulation smoke tests and a ten-mouse end-to-end aggregation/figure smoke test pass. Production checkpoint and commands: `dissemination/fast_error_2026-12-22/v001/RUN_ON_HYAK.md`. Plan: `plans/2026-12-22-fast-error-reviewer2.md`.
 

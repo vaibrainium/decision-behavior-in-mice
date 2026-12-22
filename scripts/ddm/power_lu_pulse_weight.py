@@ -29,7 +29,6 @@ import pandas as pd
 from scipy import stats
 
 from config import dir_config
-from scripts.ddm import pulse_leak_urgency_signatures as plu
 from scripts.paper.figure6_model_data_uncertainty import SOURCE as ARCHIVED_BROWSER
 from scripts.ddm.fit_mouse_ddm import (
     EVAL_SEED,
@@ -51,6 +50,7 @@ PROCESSED = Path(dir_config.data.processed)
 DDM = PROCESSED / "ddm"
 INPUT = DDM / "ddm_inputs_global_ucla_nofreeze.npz"
 ARCHIVED_FITS = DDM / "fits_joint_power_integrators"
+FIGURE6_TRIAL_IDS = ROOT / "dissemination/power_lu_pulse_weight_2026-12-22/v001/figure6c_trial_ids.csv"
 VARIANT = "L1U1V1Z0G1"
 FOLDS = tuple(f"cv{k}" for k in range(N_FOLDS))
 SPLITS = (*FOLDS, "all")
@@ -383,13 +383,19 @@ def exact_score(inputs: dict, family: str, mouse: str, split: str, fit: dict, te
 
 
 def figure6_support(inputs: dict, mouse: str) -> set[int]:
-    old = plu.MAX_ABS_COH
-    try:
-        plu.MAX_ABS_COH = 100
-        observed = plu.observed(inputs, [mouse])
-    finally:
-        plu.MAX_ABS_COH = old
-    return set(observed.row.astype(int))
+    """Rows in the exact Figure 6C symmetric-trial support.
+
+    The source trial table is a local processed artifact that is not mounted
+    on Hyak.  The tracked manifest freezes its selected trial IDs so fixed-fit
+    simulations use identical support on local and cluster machines.
+    """
+    manifest = pd.read_csv(FIGURE6_TRIAL_IDS, dtype={"trial_id": str, "mouse": str})
+    expected = set(manifest.loc[manifest.mouse == mouse, "trial_id"])
+    rows = np.flatnonzero(inputs["subject_id"] == mouse)
+    selected = {int(row) for row in rows if str(inputs["agg_code"][row]) in expected}
+    assert len(selected) == len(expected), (mouse, len(selected), len(expected))
+    assert {str(inputs["agg_code"][row]) for row in selected} == expected
+    return selected
 
 
 def summarize_simulation(

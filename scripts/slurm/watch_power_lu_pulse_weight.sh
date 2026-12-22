@@ -32,14 +32,10 @@ while [[ "$(count_fits)" -lt 180 ]]; do
   echo "$(date --iso-8601=seconds): $(count_fits)/180 fits complete"
   sleep 300
 done
-echo "$(date --iso-8601=seconds): 180/180 fits complete; running smoke audit"
-
-module load singularity
-singularity exec --nv \
-  --bind "${CLUSTER_DATA_PATH}":/mnt/data \
-  --bind "${PROJECT_ROOT}":/src \
-  "${SIF_PATH}" \
-  bash -c "cd /src && export PYTHONPATH=/src && python3 -m scripts.ddm.power_lu_pulse_weight smoke --mouse PSUIM10 --output slurm-logs/power_lu_pulse_weight_smoke_followup.csv"
+echo "$(date --iso-8601=seconds): 180/180 fits complete; submitting validated scoring/simulation jobs"
+# Do not invoke Singularity on a login node: Hyak's site mount hook expects
+# compute-node /var/run/slurm paths. Each simulation task audits its six fit
+# files and exactly re-scores all five held-out folds before writing a bundle.
 
 if [[ -d "${SIM_HOST}" ]] && find "${SIM_HOST}" -maxdepth 1 -type f | grep -q .; then
   echo "refusing to submit: nonempty simulation directory ${SIM_HOST}" >&2

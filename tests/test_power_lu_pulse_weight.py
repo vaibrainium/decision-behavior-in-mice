@@ -1,7 +1,8 @@
 import numpy as np
+import pandas as pd
 
 from scripts.ddm.fit_mouse_ddm import make_params, n_pulse_times, select
-from scripts.ddm.power_lu_pulse_weight import recombine
+from scripts.ddm.power_lu_pulse_weight import FIGURE6_TRIAL_IDS, recombine
 
 
 VARIANT = "L1U1V1Z0G1"
@@ -73,4 +74,15 @@ def test_timing_channels_share_direction_and_only_cover_available_groups():
         # Both signs at stages 1 and 2 occupy the same channel.
         if stage < 3:
             assert set(np.sign(inputs["sched_pulse_type"][matching])) == {-1, 1}
+
+
+def test_tracked_figure6c_support_is_complete_and_unique():
+    manifest = pd.read_csv(FIGURE6_TRIAL_IDS, dtype=str)
+    assert len(manifest) == 23_229
+    assert manifest.trial_id.nunique() == len(manifest)
+    assert manifest.groupby("mouse").size().to_dict() == {
+        "DBM12": 1320, "DBM13": 560, "DBM14": 639, "DBM15": 851,
+        "DBM5": 2063, "DBM6": 2509, "PSUIM10": 425,
+        "PSUIM5": 2184, "PSUIM6": 5843, "PSUIM7": 6835,
+    }
 

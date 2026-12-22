@@ -19,6 +19,8 @@ The isolated 180-fit and 30-simulation workflow is implemented and locally audit
 ## What didn't work
 - `pytest` is not installed in the pinned local `.venv`; no package was installed. The three focused test functions were imported and executed directly, and all passed.
 - Requiring bitwise equality of decomposed versus direct input arrays was too strict because channels are cast separately. The scientifically relevant matched-draw outcomes and likelihood were exactly equal in the real-fit smoke; trace reconstruction is bounded by one float32 epsilon.
+- The first Hyak simulation array (`44551501`) failed uniformly before simulation because `pulse_leak_urgency_signatures.observed()` read a local processed trial table that was not part of the cluster mount. The exact 23,229 Figure 6C trial IDs are now frozen in `dissemination/power_lu_pulse_weight_2026-12-22/v001/figure6c_trial_ids.csv` (SHA-256 `cd94d9e469df5920925dc992c0b388e760deb31bf299a9d42aae37248b261937`), and simulation reads that tracked manifest instead.
+- The detached watcher attempted a Singularity smoke on the login node, where Hyak's mount hook requires compute-node `/var/run/slurm` paths. That step was removed; bundle jobs perform the fit and score audits themselves.
 
 ## How to reproduce
 ```bash
