@@ -555,8 +555,11 @@ def smoke_command(mouse: str, output: Path) -> None:
 
 
 def bca(values: np.ndarray) -> tuple[float, float]:
+    values = np.asarray(values, dtype=float)
+    if np.ptp(values) == 0:
+        return float(values[0]), float(values[0])
     result = stats.bootstrap(
-        (np.asarray(values, dtype=float),), np.mean,
+        (values,), np.mean,
         confidence_level=0.95, n_resamples=BOOTSTRAP_REPS,
         method="BCa", rng=np.random.default_rng(BOOTSTRAP_SEED),
     )
@@ -731,6 +734,8 @@ def analyze_command(sim_dir: Path, output: Path) -> None:
         value_vars=["noise_weight", "noise_weight_2", "noise_weight_3"],
         var_name="parameter", value_name="weight",
     ).dropna()
+    fold_weights["near_lower_bound"] = fold_weights.weight <= NEAR_BOUND
+    fold_weights["near_upper_bound"] = fold_weights.weight >= 20 - NEAR_BOUND
     fold_stability = fold_weights.groupby(["family", "mouse", "parameter"], observed=True).weight.agg(
         cv_mean="mean", cv_sd="std", cv_min="min", cv_max="max",
     ).reset_index()
@@ -771,6 +776,26 @@ def analyze_command(sim_dir: Path, output: Path) -> None:
         gap_long.dropna(subset=["gap_probability"]), "gap_probability",
         ["family", "prediction", "timing", "estimand"],
     )
+    gap_wide = gap_long.pivot(
+        index=["mouse", "prediction", "timing", "estimand"],
+        columns="family", values="gap_probability",
+    ).rename(columns={
+        "reference": "gap_reference", "shared": "gap_shared", "timing": "gap_timing",
+    }).reset_index()
+    gap_reductions = []
+    for family in ("shared", "timing"):
+        family_column = f"gap_{family}"
+        table = gap_wide[["mouse", "prediction", "timing", "estimand", "gap_reference", family_column]].copy()
+        table["family"] = family
+        table["gap_reduction_probability"] = table.gap_reference - table[family_column]
+        gap_reductions.append(table[[
+            "mouse", "family", "prediction", "timing", "estimand", "gap_reduction_probability",
+        ]])
+    gap_reductions = pd.concat(gap_reductions, ignore_index=True)
+    gap_reduction_summary = interval_summary(
+        gap_reductions.dropna(subset=["gap_reduction_probability"]),
+        "gap_reduction_probability", ["family", "prediction", "timing", "estimand"],
+    )
 
     browser = json.loads(ARCHIVED_BROWSER.read_text())
     archived_rows = []
@@ -793,6 +818,22 @@ def analyze_command(sim_dir: Path, output: Path) -> None:
     ).predicted_contrast.mean().rename("new_contrast").reset_index()
     archive_check = archived.merge(new_reference, on=["mouse", "coh"], validate="one_to_one")
     archive_check["new_minus_archived"] = archive_check.new_contrast - archive_check.archived_contrast
+    archive_mouse = archive_check.groupby("mouse", observed=True).agg(
+        new_minus_archived_equal_coherence=("new_minus_archived", "mean"),
+    ).reset_index()
+    archive_zero = archive_check[archive_check.coh == 0][["mouse", "new_minus_archived"]].rename(
+        columns={"new_minus_archived": "new_minus_archived_zero_coherence"},
+    )
+    archive_mouse = archive_mouse.merge(archive_zero, on="mouse", validate="one_to_one")
+    archive_summary = pd.DataFrame([
+        {
+            "estimand": column,
+            "equal_mouse_mean_new_minus_archived_pp": 100 * archive_mouse[column].mean(),
+            "mouse_rmse_pp": 100 * np.sqrt(np.mean(archive_mouse[column] ** 2)),
+            "max_abs_mouse_difference_pp": 100 * archive_mouse[column].abs().max(),
+        }
+        for column in ("new_minus_archived_equal_coherence", "new_minus_archived_zero_coherence")
+    ])
 
     control = predictions[predictions.stage == 0].copy()
     control_cells = control.groupby(
@@ -850,18 +891,26 @@ def analyze_command(sim_dir: Path, output: Path) -> None:
     write_csv(component_table, output / "heldout_score_components_per_mouse.csv")
     write_csv(component_summary, output / "heldout_score_components_summary.csv")
     write_csv(weight_long, output / "full_fit_weights.csv")
+    write_csv(fold_weights, output / "fold_fit_weights.csv")
     write_csv(fold_stability, output / "weight_fold_stability.csv")
     write_csv(predictions, output / "prediction_cells_by_mc_block.csv")
     write_csv(gaps, output / "pulse_choice_gap_by_mouse_coherence_block.csv")
     write_csv(mouse_gaps, output / "pulse_choice_gap_per_mouse.csv")
     write_csv(gap_summary, output / "pulse_choice_gap_summary.csv")
+    write_csv(gap_reductions, output / "pulse_choice_gap_reduction_per_mouse.csv")
+    write_csv(gap_reduction_summary, output / "pulse_choice_gap_reduction_summary.csv")
     write_csv(archive_check, output / "reference_archive_reproduction.csv")
+    write_csv(archive_mouse, output / "reference_archive_reproduction_per_mouse.csv")
+    write_csv(archive_summary, output / "reference_archive_reproduction_summary.csv")
     write_csv(control_changes, output / "control_prediction_changes_by_coherence_block.csv")
     write_csv(control_mouse, output / "control_prediction_changes_per_mouse.csv")
     write_csv(control_summary, output / "control_prediction_changes_summary.csv")
 
     colors = {"reference": "#4C78A8", "shared": "#E45756", "timing": "#59A14F"}
-    fig, axes = plt.subplots(1, 3, figsize=(10.5, 3.4))
+    fig, axes = plt.subplots(
+        1, 3, figsize=(12.5, 3.7),
+        gridspec_kw={"width_ratios": [1.35, 1.0, 1.35]},
+    )
     ax = axes[0]
     for index, contrast in enumerate(("shared_minus_reference", "timing_minus_reference")):
         values = wide.sort_values("mouse")
@@ -875,17 +924,23 @@ def analyze_command(sim_dir: Path, output: Path) -> None:
     ax.legend(frameon=False, fontsize=8)
     ax = axes[1]
     display_weights = weight_long[weight_long.family != "reference"].copy()
-    display_weights["timing_label"] = display_weights.parameter.map({
-        "noise_weight": "shared / early", "noise_weight_2": "middle", "noise_weight_3": "late",
-    })
-    for i, (family, group) in enumerate(display_weights.groupby("family", observed=True)):
-        for j, (name, values) in enumerate(group.groupby("timing_label", observed=True)):
-            x = i * 4 + j
-            ax.scatter(np.full(len(values), x), values.weight, color=colors[family], alpha=0.8)
+    weight_positions = {
+        ("shared", "noise_weight"): (0, "Shared\n(n=10)"),
+        ("timing", "noise_weight"): (1, "Early\n(n=10)"),
+        ("timing", "noise_weight_2"): (2, "Middle\n(n=10)"),
+        ("timing", "noise_weight_3"): (3, "Late\n(n=6)"),
+    }
+    for key, (x, _) in weight_positions.items():
+        values = display_weights[(display_weights.family == key[0]) & (display_weights.parameter == key[1])]
+        ax.scatter(np.full(len(values), x), values.weight, color=colors[key[0]], alpha=0.8)
     ax.axhline(1, color="0.25", lw=0.8, ls="--")
     ax.set_ylabel("Fitted pulse weight")
     ax.set_title("Full-data weights")
-    ax.set_xticks([])
+    ax.set_xticks(
+        [value[0] for value in weight_positions.values()],
+        [value[1] for value in weight_positions.values()],
+    )
+    ax.tick_params(axis="x", labelsize=8)
     ax = axes[2]
     overall = gap_summary[(gap_summary.timing == "all") & (gap_summary.estimand == "gap_equal_coherence")]
     labels, xpos = [], []
@@ -921,7 +976,20 @@ def analyze_command(sim_dir: Path, output: Path) -> None:
     lines += ["", "## Pulse-choice bias gap", ""]
     for row in overall.itertuples():
         lines.append(f"- {row.family}, {row.prediction}: {100*row.mean:.2f} pp (95% BCa {100*row.bca95_low:.2f} to {100*row.bca95_high:.2f}).")
-    lines += ["", "A weight above 1 indicates fitted amplification under this input decomposition; it does not identify the source of amplification.", ""]
+    lines += ["", "## Gap reduction versus reference", ""]
+    for row in gap_reduction_summary[(gap_reduction_summary.timing == "all") & (gap_reduction_summary.estimand == "gap_equal_coherence")].itertuples():
+        lines.append(f"- {row.family}, {row.prediction}: {100*row.mean:.2f} pp reduction (95% BCa {100*row.bca95_low:.2f} to {100*row.bca95_high:.2f}).")
+    lines += ["", "## Full-data pulse weights", ""]
+    for (family, parameter), values in weight_long[weight_long.family != "reference"].groupby(["family", "parameter"], observed=True):
+        lines.append(f"- {family} {parameter}: median {values.weight.median():.3f}, range {values.weight.min():.3f}–{values.weight.max():.3f}, N={len(values)}; bound contacts {int((values.near_lower_bound | values.near_upper_bound).sum())}.")
+    lines += [
+        "", "## Reference archive reproduction", "",
+        *[
+            f"- {row.estimand}: new minus archived {row.equal_mouse_mean_new_minus_archived_pp:.3f} pp."
+            for row in archive_summary.itertuples()
+        ],
+        "", "A weight above 1 indicates fitted amplification under this input decomposition; it does not identify the source of amplification.", "",
+    ]
     summary_path = output / "RESULTS_READY.md"
     if summary_path.exists():
         raise FileExistsError(summary_path)
