@@ -1,0 +1,40 @@
+{
+  "bootstrap_seed": 202612221,
+  "families": {
+    "reference": {
+      "folder": "fits_power_lu_pulse_weight_ref_2026-12-22_v1",
+      "label": "Reference",
+      "pulse_times": false,
+      "pulse_weight": false
+    },
+    "shared": {
+      "folder": "fits_power_lu_pulse_weight_shared_2026-12-22_v1",
+      "label": "Shared pulse weight",
+      "pulse_times": false,
+      "pulse_weight": true
+    },
+    "timing": {
+      "folder": "fits_power_lu_pulse_weight_timing_2026-12-22_v1",
+      "label": "Timing-specific weights",
+      "pulse_times": true,
+      "pulse_weight": false
+    }
+  },
+  "folds": [
+    "cv0",
+    "cv1",
+    "cv2",
+    "cv3",
+    "cv4"
+  ],
+  "git_commit_at_analysis": "4c52e1f8c461cd35fc565bc394d1f4da44a4ba58",
+  "heldout_score": "-sum(test_nll)/(sum(n_test)*ln(2)); mouse-equal paired contrasts",
+  "input": "/mnt/data/processed/ddm/ddm_inputs_global_ucla_nofreeze.npz",
+  "input_sha256": "dd1563d743656317ac611a7b041b199e05c1852adb544e2f916c757b1c496cd5",
+  "near_bound_rule": "weight <= 0.2 or >= 19.8",
+  "pulse_bias": "P(right|right pulse)-P(right|left pulse), equal matched signed coherences within mouse; timing collapsed by observed trial schedule",
+  "score_components": "additive QMLE outcome-choice, conditional-RT and empty-cell penalty terms plus an explicit saved-minus-recomputed backend residual; pulse/control classified by condition cell",
+  "sim_dir": "/mnt/data/processed/ddm/power_lu_pulse_weight_sim_2026-12-22_v1",
+  "uncertainty": "mouse-level BCa 95%, 20000 resamples; paired-t interval sensitivity",
+  "variant": "L1U1V1Z0G1"
+}
