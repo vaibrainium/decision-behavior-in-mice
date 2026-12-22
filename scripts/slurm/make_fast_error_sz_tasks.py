@@ -52,6 +52,30 @@ def reference_times():
     return times
 
 
+def validate_rows(rows):
+    """Validate a generated or tracked task table without importing fit pickles."""
+    assert len(rows) == 120
+    assert len(set(row["out"] for row in rows)) == 120
+    assert len(set((row["batch"], str(row["index"])) for row in rows)) == 120
+    assert set(Counter((row["variant"], row["split"]) for row in rows).values()) == {10}
+    assert set(row["batch"] for row in rows) == {"fast_error_sz"}
+    assert set(row["variant"] for row in rows) == set(VARIANTS)
+    assert set(row["split"] for row in rows) == set(SPLITS)
+    assert sorted(int(row["index"]) for row in rows) == list(range(120))
+    assert all("--responded_only" in row["args"] for row in rows)
+    assert all("--front_end power" in row["args"] for row in rows)
+    assert all("--n_reps 15" in row["args"] for row in rows)
+    assert all(FIT_FOLDER in row["out"] and FIT_FOLDER in row["args"] for row in rows)
+    return rows
+
+
+def read_tracked(path):
+    if not path.exists():
+        raise IOError("tracked task table is missing: {}".format(path))
+    with path.open("r", newline="") as stream:
+        return validate_rows(list(csv.DictReader(stream)))
+
+
 def build():
     times = reference_times()
     mice = sorted(set(key[0] for key in times))
@@ -89,11 +113,14 @@ def build():
             "time_hours": limit(estimate),
             "args": args,
         })
-    assert len(rows) == 120
-    assert len(set(row["out"] for row in rows)) == 120
-    assert len(set((row["batch"], row["index"]) for row in rows)) == 120
-    assert set(Counter((row["variant"], row["split"]) for row in rows).values()) == {10}
-    return rows
+    return validate_rows(rows)
+
+
+def print_summary(rows):
+    for key, count in sorted(Counter(
+        (row["split"], row["variant"], float(row["time_hours"])) for row in rows
+    ).items()):
+        print("{} {} {:g}h: {}".format(key[0], key[1], key[2], count))
 
 
 def main():
@@ -101,17 +128,20 @@ def main():
     parser.add_argument("--output", type=Path, default=OUTPUT)
     parser.add_argument("--check", action="store_true", help="validate and summarize without writing")
     args = parser.parse_args()
+    if args.check:
+        rows = read_tracked(args.output)
+        print_summary(rows)
+        print("validated tracked task table without unpickling fit files: {}".format(args.output))
+        return
     rows = build()
-    for key, count in sorted(Counter((row["split"], row["variant"], row["time_hours"]) for row in rows).items()):
-        print("{} {} {:g}h: {}".format(key[0], key[1], key[2], count))
-    if not args.check:
-        if args.output.exists():
-            raise IOError("refusing to overwrite {}".format(args.output))
-        with args.output.open("w", newline="") as stream:
-            writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
-            writer.writeheader()
-            writer.writerows(rows)
-        print(args.output)
+    print_summary(rows)
+    if args.output.exists():
+        raise IOError("refusing to overwrite {}".format(args.output))
+    with args.output.open("w", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    print(args.output)
 
 
 if __name__ == "__main__":
