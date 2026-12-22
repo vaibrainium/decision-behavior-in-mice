@@ -2,7 +2,9 @@
 Last updated: 2026-12-21 by Codex
 
 ## Current focus
-Matched no-pulse zero-versus-free leak comparison is prepared but awaiting author-run Hyak production fits. Exact Figure 3 trial/fold provenance (14,014 trials, 10 mice), a 120-job table, summarizer, and reduced CPU smoke test are complete. Figure 5 winner taus have median 0.864 s (range 0.674-7.711); neither archived no-leak nor winning leaky readout reproduces Figure 4E's observed time course. Plan: `plans/2026-12-21-no-pulse-leak-comparison.md`; report: `reports/2026-12-21-no-pulse-leak-setup.md`.
+Figure 1C–D now use the exact 14,014 original DDM control IDs, with archived choices/RTs asserted before plotting. Corrected non-overwriting export: `notebook_exports/figure01/full_figure/run_v003/`; the complete publication-facing editable SVG collection is `notebook_exports/selected_figures_pdf_layout/editable_panel_svg_sets/set_v009/` (21 SVGs, Figure 1 updated and Figures 2–6 preserved from `set_v008`). Report: `reports/2026-12-21-figure1-control-population.md`.
+
+Matched no-pulse zero-versus-free leak comparison is complete. Free leak improves equal-mouse held-out score by 0.00520 bits/trial (paired BCa 95% CI 0.00128–0.01155), with 7/10 mice favoring it; however, a paired-*t* sensitivity interval crosses zero and four full-data leak estimates are effectively zero. Interpret as a modest cohort-average predictive advantage with weak per-mouse identification near λ=0, not clean mechanistic separation. Figure 5 winner taus have median 0.864 s (range 0.674–7.711); neither archived model reproduces Figure 4E's time course. Report: `reports/2026-12-22-no-pulse-leak-results.md`.
 
 Figure 6 model-data discrepancy uncertainty is complete. The selected all-trial model underpredicts the directional pulse-choice effect by 6.30 percentage points (mouse-level 95% BCa CI 2.06 to 10.47), whereas pulse RT (+3.88 ms, CI -45.17 to 45.33) and control RT (+26.80 ms, CI -7.82 to 59.40) do not show a consistent signed error. Report: `reports/2026-12-13-figure6-model-data-uncertainty.md`.
 
@@ -174,7 +176,6 @@ Older draft dissemination/paper/manuscript_2026-10-22.md includes first-pass gat
 Primary paper question: integration versus extrema detection; primacy secondary, conditional on adequacy/sensitivity.
 
 ## Active plans
-- plans/2026-12-21-no-pulse-leak-comparison.md : exact provenance/setup and smoke test complete; next step is author-run Hyak launch of 120 prepared production fits
 - plans/2026-11-28-figure-by-figure-review.md : continue the notebook-native figure review; current user changes are in progress and were left untouched
 - plans/2026-11-28-figure-by-figure-review.md : sequential review on clean branch; next step Figure 1 panel-by-panel alignment
 - plans/2026-11-19-choice-misfit-followup.md : choice misfit follow-up; PW and pulse-weight fits scored 2026-11-20 (neither fixes the PSUIM6/7 residual); next: author OK on rig check, then 4i
@@ -190,6 +191,8 @@ Primary paper question: integration versus extrema detection; primacy secondary,
   (3.3 confirmed the strict model); next: guess-bias fits, fit quality, gate 1 first pass, recovery (jobs running)
 
 ## Recent reports (newest first, keep about 10)
+- reports/2026-12-22-no-pulse-leak-results.md : free leak gains 0.00520 bits/trial, BCa CI excludes zero, but effects are heterogeneous and four full-data lambdas are effectively zero
+- reports/2026-12-21-figure1-control-population.md : Figure 1C–D regenerated from exact 14,014 archived DDM control IDs; one missing-duration descriptive control excluded and prior correct/incorrect revisions traced
 - reports/2026-12-21-no-pulse-leak-setup.md : exact Figure 3 population and matched fit workflow verified; Figure 5 taus extracted; production fits await author-run Hyak launch
 - reports/2026-12-13-figure6-model-data-uncertainty.md : selected all-trial model underpredicts pulse-choice separation by 6.30 points; mouse-level RT discrepancy intervals include zero
 - reports/2026-12-13-joint-ranking-uncertainty.md : top joint model has a small, uncertain equal-mouse advantage; paired CI includes zero and fixed-fit rescoring wins 4/5 seeds
@@ -287,6 +290,7 @@ Primary paper question: integration versus extrema detection; primacy secondary,
 - reports/2026-11-13-pulse-weight-signatures.md : free pulse weights (shared / per time) raise PSUIM6/7 early effect only to 6.5-7.5 pp (data 15.5 / 13.5); best early chi2 74.6, worse than normalized UGM no sv; BIC +274 to +907
 
 ## Known issues
+- The matched no-pulse leak result is interval-method sensitive at N=10: the prespecified mouse-level BCa CI excludes zero, but the conventional paired-*t* CI includes zero. Four full fits and 11/50 CV fits place λ near zero. Report the small effect and weak per-mouse identification rather than claiming decisive leak detection. See reports/2026-12-22-no-pulse-leak-results.md.
 - Figure 6's selected all-trial model underpredicts the directional pulse-choice contrast even though its aggregate RT discrepancies are centered near zero. Treat this as a substantive model constraint, not overall model-data agreement. The intervals condition on fixed seed-0 full-fit predictions and omit parameter/Monte Carlo uncertainty. See reports/2026-12-13-figure6-model-data-uncertainty.md.
 - The top two all-trial Figure 5 models are weakly separated: `power_leak_urgency - power_ugm` = +0.000725 bits/trial with paired 95% BCa CI [-0.005755, +0.004937], and one of five fixed-parameter simulation seeds reverses the ranking. Do not describe the leader as uniquely supported. See reports/2026-12-13-joint-ranking-uncertainty.md.
 - Figure 3 remains an assembly notebook: its four individual panel cells copy native vector SVG and 240–300 dpi PNG artifacts without resampling. Prefer SVG for publication or rebuild panels directly during Figure 3 review. See reports/2026-11-28-individual-panel-exports.md.
@@ -327,6 +331,8 @@ Primary paper question: integration versus extrema detection; primacy secondary,
 - Screen geometry not corrected in ME (ME methods §3.7).
 
 ## Decisions
+- 2026-12-22: Describe the no-pulse comparison as a modest equal-mouse predictive advantage for free leak, qualified by interval-method sensitivity and weak/near-zero per-mouse leak identification; do not claim that control trials cleanly distinguish a finite leak mechanism. See reports/2026-12-22-no-pulse-leak-results.md.
+- 2026-12-21: Use the exact 14,014 original DDM control IDs for Figure 1C–D and report the broader 14,015-table count only as provenance for the one missing-duration exclusion. See reports/2026-12-21-figure1-control-population.md.
 - 2026-12-13: Describe Figure 6 as capturing broad RT structure while underpredicting the directional pulse-choice effect; report the mouse-level discrepancy interval and retain Figure 6 as a descriptive full-fit check. See reports/2026-12-13-figure6-model-data-uncertainty.md.
 - 2026-12-13: Keep `power_leak_urgency` as the all-trial point-score leader, but explicitly state that it is not reliably separated from `power_ugm`; the paired mouse-level CI includes zero and multiseed scoring retains the ranking in 4/5 seeds. See reports/2026-12-13-joint-ranking-uncertainty.md.
 - 2026-12-12: Restrict the nominal pulse-weight test to all-trial normalized nominal coherence + ordinary leak/urgency without `s_v`; fit one shared and one onset-specific extension, with no pulse-only or broader factorial expansion. See reports/2026-12-12-all-trial-nominal-pulse-weight-setup.md.
