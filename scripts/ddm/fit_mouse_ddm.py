@@ -297,8 +297,17 @@ def select(inputs: dict, rows: np.ndarray, nominal: bool = False, pulse_weight: 
         return data, stimulus
     if pulse_weight or pulse_times:  # (no-pulse input, pulse component) for PULSE_WEIGHT; as primacy.gain_stimuli
         rig = np.unique(inputs["data_source"][rows]).item()
+        direct = inputs["signal"][rows] + inputs["noise"][rows]
         without = inputs["signed_coherence"][rows, None] * inputs[f"onset_response_{rig}"][None, : inputs["signal"].shape[1]] + inputs["noise"][rows]
-        pulse = (inputs["signal"][rows] + inputs["noise"][rows]) - without
+        pulse = direct - without
+        # A pulse weight must not alter no-pulse trials.  Their stored expected
+        # signal is not guaranteed to be bitwise identical to coherence times
+        # the generic onset kernel, so explicitly preserve the original trace
+        # as channel 0 and set every pulse channel to zero.  This path is
+        # opt-in and does not change any model without pulse weights.
+        control = inputs["sched_pulse_type"][rows] == 0
+        without[control] = direct[control]
+        pulse[control] = 0.0
         if pulse_times:  # one pulse channel per pulse time 1..pulse_times (PULSE_TIME_WEIGHTS), zero on other trials
             when = np.abs(inputs["sched_pulse_type"][rows])
             channels = [np.where((when == k)[:, None], pulse, 0.0) for k in range(1, pulse_times + 1)]

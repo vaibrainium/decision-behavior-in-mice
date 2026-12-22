@@ -1,0 +1,63 @@
+{
+  "analysis": "matched pulse weights in Figure-5 power+leak+urgency winner",
+  "bootstrap_seed": 202612221,
+  "changed_weights_control_input_bitwise_equal": true,
+  "families": {
+    "reference": {
+      "folder": "fits_power_lu_pulse_weight_ref_2026-12-22_v1",
+      "label": "Reference",
+      "pulse_times": false,
+      "pulse_weight": false
+    },
+    "shared": {
+      "folder": "fits_power_lu_pulse_weight_shared_2026-12-22_v1",
+      "label": "Shared pulse weight",
+      "pulse_times": false,
+      "pulse_weight": true
+    },
+    "timing": {
+      "folder": "fits_power_lu_pulse_weight_timing_2026-12-22_v1",
+      "label": "Timing-specific weights",
+      "pulse_times": true,
+      "pulse_weight": false
+    }
+  },
+  "fold_rule": "cv_folds(condition, 5, seed=0)",
+  "front_end": "power",
+  "git_commit_at_audit": "3ba41cf1c9812898c0acd58475ae1b2a0ccdd339",
+  "guess_model": "fast_only",
+  "heldout_seed": 12345,
+  "input": "/mnt/data/processed/ddm/ddm_inputs_global_ucla_nofreeze.npz",
+  "input_sha256": "dd1563d743656317ac611a7b041b199e05c1852adb544e2f916c757b1c496cd5",
+  "interval": "BCa 95% bootstrap over mice, 20000 resamples",
+  "likelihood": {
+    "include_censored": false,
+    "method": "qmle_censored",
+    "nbins": 9,
+    "rt_nllh_weight": 1.0
+  },
+  "n_control": 14014,
+  "n_mice": 10,
+  "n_pulse": 11479,
+  "n_reps_fit_and_score": 15,
+  "n_trials": 25493,
+  "primary_estimand": "paired equal-mouse extension-minus-reference held-out bits/trial",
+  "pulse_decomposition": "expected-pulse-removed motion energy plus weight times expected filtered pulse contribution, recombined before power law",
+  "pulse_weight_bounds": [
+    0.0,
+    20.0
+  ],
+  "splits": [
+    "cv0",
+    "cv1",
+    "cv2",
+    "cv3",
+    "cv4"
+  ],
+  "trial_ids_sha256": "18aca8d041b9ecc52a8c751ba33e08387d1c0cb5accb2339cd33369c3870ea79",
+  "unit_weight_input_tolerance": "absolute float32 epsilon (maximum observed 1.1920929e-07); separate channel casts prevent bitwise trace equality",
+  "unit_weight_likelihood_exactly_equal_smoke": true,
+  "unit_weight_simulated_responses_bitwise_equal_smoke": true,
+  "unit_weight_smoke_mouse": "PSUIM10",
+  "variant": "L1U1V1Z0G1"
+}
