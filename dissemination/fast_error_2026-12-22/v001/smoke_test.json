@@ -1,0 +1,32 @@
+{
+  "fit_smoke": {
+    "fold": "cv0",
+    "mouse": "PSUIM10",
+    "n_test_each": 98,
+    "n_train_each": 327,
+    "settings_departure_from_production": {
+      "max_iterations": 1,
+      "n_reps": 1
+    },
+    "verified": "both Z0 and Z1 optimized, scored the same held-out trials, and saved"
+  },
+  "git_commit_at_audit": "b25eab72ed2edefda0f415077721db67eb2b0d22",
+  "scope": "pipeline-only local CPU smoke tests; not used for scientific estimates",
+  "simulation_smoke": {
+    "mouse": "PSUIM10",
+    "n_input_control_trials": 259,
+    "n_reps_per_scenario": 2,
+    "output_rows": 1036,
+    "settings_departure_from_production": {
+      "n_reps": 2
+    },
+    "source_metadata": "/tmp/fast_error_sim_smoke2_2026-12-22/PSUIM10_L1U1V1Z0G1_all.json",
+    "source_path": "/tmp/fast_error_sim_smoke2_2026-12-22/PSUIM10_L1U1V1Z0G1_all.pkl.gz",
+    "verified": [
+      "control IDs and observed fields equal the exact Figure 3 subset",
+      "branch labels survive response-window mapping",
+      "fitted and guess-off evidence trajectories are exactly paired"
+    ]
+  },
+  "status": "passed"
+}

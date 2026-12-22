@@ -89,7 +89,12 @@ def validate_params(p: dict) -> None:
         raise ValueError(f"Invalid p_lapse: {p.get('p_lapse')} (with p_guess {p.get('p_guess', 0.0)})")
 
 
-def apply_guesses(sim: pd.DataFrame, params: dict, draws: np.ndarray) -> pd.DataFrame:
+def apply_guesses(
+    sim: pd.DataFrame,
+    params: dict,
+    draws: np.ndarray,
+    annotate_component: bool = False,
+) -> pd.DataFrame:
     """Contaminant components that replace a trial's DDM outcome:
       fast guess  with probability p_guess: choice 1 with probability guess_bias, at RT = guess_t0 + an exponential
                   delay with mean guess_tau (s);
@@ -102,7 +107,7 @@ def apply_guesses(sim: pd.DataFrame, params: dict, draws: np.ndarray) -> pd.Data
     """
     p_guess, p_lapse = float(params.get("p_guess", 0.0)), float(params.get("p_lapse", 0.0))
     if p_guess <= 0 and p_lapse <= 0:
-        return sim
+        return sim.assign(response_component="evidence") if annotate_component else sim
     bias = float(params.get("guess_bias", 0.5))
     choice = (draws[:, 1] < bias).astype(float)
     is_guess = draws[:, 0] < p_guess
@@ -120,7 +125,12 @@ def apply_guesses(sim: pd.DataFrame, params: dict, draws: np.ndarray) -> pd.Data
         t0, t1 = float(params.get("lapse_t0", 0.0)), float(params["lapse_t1"])
         rt[is_lapse] = t0 + (t1 - t0) * draws[is_lapse, 2]
     replaced = is_guess | is_lapse
-    return sim.assign(choice=np.where(replaced, choice, sim["choice"]), rt=rt)
+    result = sim.assign(choice=np.where(replaced, choice, sim["choice"]), rt=rt)
+    if annotate_component:
+        result = result.assign(response_component=np.select(
+            [is_guess, is_lapse], ["guess", "lapse"], default="evidence"
+        ))
+    return result
 
 
 def informed_read_steps(params: dict, draws: np.ndarray) -> np.ndarray | None:
@@ -547,10 +557,14 @@ class DecisionModel:
         n_reps: int = 1,
         seed: int | None = None,
         labels: np.ndarray | None = None,
+        annotate_component: bool = False,
     ) -> pd.DataFrame:
         """Forward pass with fresh noise: one row per simulated trial with rt, choice, signed_coherence (the
         trial's label) and trial (index of the input trial). Fast guesses (p_guess) are included; `censor_at` and
-        `min_rt` are not applied here."""
+        `min_rt` are not applied here. With ``annotate_component=True``, the
+        output also identifies whether each response was produced by the
+        evidence, fast-guess, or lapse branch. This annotation is diagnostic
+        only and does not alter any random draw or simulated outcome."""
         if params is None:
             raise ValueError("Must provide params for simulation.")
         validate_params(params)
@@ -568,7 +582,7 @@ class DecisionModel:
             else:  # original order: identical random stream to the code before informed guesses
                 sim = self.simulator.simulate_trials(stimulus, params, labels=labels)
                 draws = np.random.uniform(size=(n_trials, 3))
-            sim = apply_guesses(sim, params, draws)
+            sim = apply_guesses(sim, params, draws, annotate_component=annotate_component)
             simulations.append(sim.assign(trial=np.arange(n_trials), rep=rep))
         return pd.concat(simulations, ignore_index=True)
 

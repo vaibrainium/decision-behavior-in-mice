@@ -107,12 +107,22 @@ def main():
     steps = informed_read_steps({**g, "guess_w": w}, draws)
     informed = guess & (draws[:, 1] < w)
     assert np.array_equal(steps >= 0, informed)
+    annotated = apply_guesses(sim, g, draws, annotate_component=True)
+    assert set(annotated.response_component) == {"evidence", "guess"}
+    assert np.array_equal(annotated.response_component.to_numpy() == "guess", guess)
+    plain_annotated = apply_guesses(sim, {**g, "p_guess": 0.0}, draws, annotate_component=True)
+    assert (plain_annotated.response_component == "evidence").all()
+    assert plain_annotated[["rt", "choice"]].equals(sim[["rt", "choice"]])
     # 5. MouseDDM.simulate: guess_w = 0 identical to the standard model
     from scripts.ddm.primacy import make_model
     model = make_model("L0U0V0Z0G1", "ucla", fixed_guess_bias=False, responded=True)
     p = dict(dt=0.001, variance=1.0, guess_t0=0.3, leak_rate=0.0, time_constant=0.0, sv=0.0, sz=0.0, ndt=0.2, a=2.0, z=0.5,
              drift_gain=1.0, drift_offset=0.0, p_guess=0.2, guess_bias=0.5, guess_tau=0.2)
     s0 = model.simulate(stim[:200], p, n_reps=2, seed=7, labels=np.zeros(200))
+    s0a = model.simulate(stim[:200], p, n_reps=2, seed=7, labels=np.zeros(200), annotate_component=True)
+    assert s0[["rt", "choice"]].equals(s0a[["rt", "choice"]])
+    assert set(s0a.response_component).issubset({"evidence", "guess"})
+    assert (s0a.response_component == "guess").any()
     s1 = model.simulate(stim[:200], {**p, "guess_w": 0.0, "read_lag": 0.1}, n_reps=2, seed=7, labels=np.zeros(200))
     assert s0[["rt", "choice"]].equals(s1[["rt", "choice"]])
     s2 = model.simulate(stim[:200], {**p, "guess_w": 1.0, "read_lag": 0.1}, n_reps=2, seed=7, labels=np.zeros(200))

@@ -1,0 +1,3 @@
+mouse,variant,split,n_train,n_test,train_nll,test_nll,success,n_reps,max_iterations,front_end,guess_model,path,sha256
+PSUIM10,L1U1V1Z0G1,cv0,327,98,616.2190069828835,133.7729702036409,True,1,1,power,fast_only,/tmp/fast_error_fit_smoke_2026-12-22/PSUIM10_L1U1V1Z0G1_cv0.pkl,ed01f0af663b7e3870fc51f90c5f9d5e578cc9927f6c6e7aa4e1d73d59798243
+PSUIM10,L1U1V1Z1G1,cv0,327,98,604.9500350189002,122.14107478319866,True,1,1,power,fast_only,/tmp/fast_error_fit_smoke_2026-12-22/PSUIM10_L1U1V1Z1G1_cv0.pkl,69569ffa4ac918a96d07171070a4084a05568a751094f918125b4679eb153d23
