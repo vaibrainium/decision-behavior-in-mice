@@ -547,7 +547,9 @@ def main():
     parser.add_argument("--generate-job", type=int)
     parser.add_argument("--generate-all", action="store_true", help="serial CPU generation for all 120 pairs")
     parser.add_argument("--finalize-datasets", action="store_true")
-    parser.add_argument("--job-id", type=int)
+    # fit_mouse_ddm.slurm uses the repository's historical underscore spelling;
+    # retain the hyphenated CLI spelling as an equivalent human-facing alias.
+    parser.add_argument("--job-id", "--job_id", dest="job_id", type=int)
     parser.add_argument("--validate-jobs", type=int, nargs="+", help="validate selected fit job IDs")
     parser.add_argument("--validate-fits", action="store_true", help="require and validate all 720 fit outputs")
     parser.add_argument("--force", action="store_true")

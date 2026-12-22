@@ -141,7 +141,7 @@ def main():
     parser.add_argument("--primary-fits", default=OUTPUT)
     parser.add_argument("--out-dir", default=PROFILE_OUTPUT)
     parser.add_argument("--list", action="store_true")
-    parser.add_argument("--job-id", type=int)
+    parser.add_argument("--job-id", "--job_id", dest="job_id", type=int)
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args()
     selection, jobs = read_selection(args.selection)

@@ -3,10 +3,11 @@
 # Set RECOVERY_ARGS, e.g. '--validate-jobs 0 1 2 3 4 5'.
 
 #SBATCH --job-name=f5rec_check
-#SBATCH -p compute
+#SBATCH -p ckpt-all
 #SBATCH -A walkerlab
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=2
+#SBATCH --gpus=1
 #SBATCH --mem=12G
 #SBATCH --time=00:30:00
 #SBATCH -o slurm-logs/%x_%j.out

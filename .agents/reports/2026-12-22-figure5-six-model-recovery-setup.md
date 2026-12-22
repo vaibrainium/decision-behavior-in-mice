@@ -18,6 +18,7 @@ The complete staged workflow is implemented but the GPU refits have not yet been
 ## What didn't work
 - The system Python lacks `omegaconf` and has a NumPy/pandas ABI mismatch; the project `.venv` works and was used instead.
 - The project `.venv` does not include pytest, so pytest was not installed. Direct contract checks, deterministic regeneration, compilation, shell syntax checks, and end-to-end mock aggregation were used.
+- Initial Hyak smoke array 44555768 failed before fitting (all 12 tasks, exit 2): `fit_mouse_ddm.slurm` supplied historical `--job_id`, but the new drivers initially accepted only `--job-id`. The corrective commit adds both aliases. The first check job also exposed that `compute/walkerlab` is invalid; recovery utility jobs now use the known `ckpt-all/walkerlab` allocation.
 
 ## How to reproduce
 Follow `dissemination/figure5_model_recovery_2026-12-22/setup_v001/RUN_ON_HYAK.md`. The source datasets are generated with `.venv/bin/python -m scripts.ddm.figure5_model_recovery --generate-all`; task-table validation is `python3 scripts/slurm/make_figure5_recovery_tasks.py --check`.

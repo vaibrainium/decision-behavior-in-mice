@@ -4,10 +4,11 @@
 # Never add --nv: cross-GPU synthesis was the source of an earlier pairing bug.
 
 #SBATCH --job-name=f5rec_gen
-#SBATCH -p compute
+#SBATCH -p ckpt-all
 #SBATCH -A walkerlab
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=2
+#SBATCH --gpus=1
 #SBATCH --mem=16G
 #SBATCH --time=02:00:00
 #SBATCH --requeue
