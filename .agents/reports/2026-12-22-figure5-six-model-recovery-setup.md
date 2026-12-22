@@ -1,5 +1,5 @@
 # Report: Figure 5 six-model recovery setup
-Date: 2026-12-22   Agent: Codex   Commit: uncommitted
+Date: 2026-12-22   Agent: Codex   Commit: ac440b8
 Plan: plans/2026-12-22-figure5-six-model-recovery.md
 
 ## Question
@@ -26,7 +26,7 @@ Follow `dissemination/figure5_model_recovery_2026-12-22/setup_v001/RUN_ON_HYAK.m
 No recovery rate, confusion matrix, or parameter-recovery conclusion exists yet. Those numbers must not be inferred from smoke or mock outputs. The planned inference is conditional on the observed ten-mouse stimulus schedules, saved full-data parameter values, two pair replicates, and registered simulation settings.
 
 ## Open questions and next steps
-- [ ] Commit/push the setup and push the 120-pair input directory to Hyak after user approval.
+- [ ] Push the committed setup and the 120-pair input directory to Hyak.
 - [ ] Run and validate the 12-fit smoke (all six candidates on one ordinary L+U and one UGM pair).
 - [ ] Launch, monitor, and validate all 720 primary fits.
 - [ ] Aggregate primary results, freeze the representative profile selection, run 98 profile fits, and write the final scientific report.
