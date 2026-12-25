@@ -1,0 +1,16 @@
+{
+  "base_commit": "58d55f2acfef3200a27108cf88c8d5972506a15e",
+  "n_original": 25493,
+  "n_retained": 19426,
+  "original_fold_rule": "fit_mouse_ddm.cv_folds on each mouse's original responded inputs; exclude after splitting",
+  "scoring_seed": 12345,
+  "folds": 5,
+  "families": 42,
+  "jobs": 2100,
+  "input_hashes": {
+    "/mnt/data/processed/ddm/ddm_inputs_global_ucla_nofreeze.npz": "dd1563d743656317ac611a7b041b199e05c1852adb544e2f916c757b1c496cd5",
+    "/mnt/data/processed/ddm/pulse_timing_global.npz": "01d4d378e9cdf731cbcf5a427e8a4ad869416838473ab4d4af83a7d3eaae55f4",
+    "/mnt/data/processed/valid_data.csv": "be508cc2e7918ae66bf7e82728d2617d07265b9f0f18442d6d531f345921e020"
+  },
+  "fit_driver": "fit_mouse_ddm.run_job with archived optimizer initialization; fit seed 42"
+}

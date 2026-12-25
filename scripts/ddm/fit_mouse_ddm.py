@@ -384,7 +384,8 @@ def checkpoint_path(out_dir: Path, job: dict) -> Path:
 
 def run_job(inputs: dict, job: dict, out_dir: Path, n_reps: int, max_iterations: int, guess_model: str = "single", warm_dirs: list[Path] | None = None, time_varying_gain: bool = False, signed_leak: bool = False, fixed_guess_bias: bool = False, leak_bounds: tuple[float, float] | None = None, drift_gain_max: float | None = None,
             front_end: str | None = None, likelihood_params: dict = LIKELIHOOD_PARAMS, extrema_samples: bool = False, nominal_input: bool = False, pulse_weight: bool = False,
-            nominal_matched: bool = False, pulse_time_weights: bool = False, ugm: bool = False) -> dict:
+            nominal_matched: bool = False, pulse_time_weights: bool = False, ugm: bool = False,
+            keep_rows: np.ndarray | None = None, archived_initialization=None) -> dict:
     mouse_rows = np.flatnonzero(inputs["subject_id"] == job["mouse"])
     is_control = inputs["sched_pulse_type"][mouse_rows] == 0
     split = job["split"]
@@ -409,6 +410,13 @@ def run_job(inputs: dict, job: dict, out_dir: Path, n_reps: int, max_iterations:
         raise ValueError(f"unknown split {split}")
     if nominal_input and split == "control":
         test = None  # pulse trials need the pulse in nominal units (amendment 13, item 4), not built here
+    if keep_rows is not None:
+        # Apply eligibility after assigning the original folds.
+        if keep_rows.dtype != bool or keep_rows.shape != inputs["choice"].shape:
+            raise ValueError("keep_rows must be a boolean mask on the original input rows")
+        train = train[keep_rows[train]]
+        if test is not None:
+            test = test[keep_rows[test]]
 
     n_times = n_pulse_times(inputs, mouse_rows) if pulse_time_weights else 0
     free, fixed = make_params(job["variant"], guess_model, time_varying_gain, signed_leak, fixed_guess_bias, leak_bounds, drift_gain_max, front_end, extrema_samples, nominal_input, pulse_weight, nominal_matched, n_times, ugm)
@@ -418,7 +426,8 @@ def run_job(inputs: dict, job: dict, out_dir: Path, n_reps: int, max_iterations:
     model = MouseDDM(free_params=free, fixed_params=fixed, device=DEVICE, likelihood_params=likelihood_params, censor_at=CENSOR_AT, min_rt=min_rt)
     data, stimulus = select(inputs, train, nominal_input, pulse_weight, n_times)
     t0 = time.time()
-    seeds, seeds_used = warm_start_seeds(job, list(free), warm_dirs or [])
+    seeds, seeds_used = (warm_start_seeds(job, list(free), warm_dirs or [])
+                         if archived_initialization is None else archived_initialization)
     if seeds_used:
         logger.info("warm start from %d fits: %s", len(seeds_used), seeds_used)
     ckpt = checkpoint_path(out_dir, job)  # resumes a preempted / requeued / timed-out attempt of this fit

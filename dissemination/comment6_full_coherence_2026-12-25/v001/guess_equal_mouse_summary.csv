@@ -1,0 +1,6 @@
+,equal_mouse_mean
+observed_error_rate,0.16272040346576905
+simulated_error_rate,0.17924091968791306
+guess_fraction_of_simulated_errors,0.5935953244629306
+fraction_of_all_guesses_on_full_coherence_errors,0.16579527551274897
+fraction_of_responded_guesses_on_full_coherence_errors,0.16579527551274897
