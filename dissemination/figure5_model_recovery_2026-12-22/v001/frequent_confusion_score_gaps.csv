@@ -1,0 +1,27 @@
+generator,confused_with,n_confused_pairs,equal_mouse_generator_minus_confused_bits_per_trial,mean_gap_on_confused_pairs_bits_per_trial,bca95_low,bca95_high,definition
+power_urgency,power_leak_urgency,7,5.2509433395320217e-05,-0.006985623083103132,-0.005389617766588528,0.008853408764005399,positive favors generating family; two replicates averaged within mouse
+power_leak,power_leak_urgency,6,0.0017199819597321087,-0.0063887000519389225,-0.002938354221531775,0.007088831825510389,positive favors generating family; two replicates averaged within mouse
+power_leak,norm_leak,5,0.006241933554068347,-0.0073110344184644125,0.0003016906021561461,0.0161254866801225,positive favors generating family; two replicates averaged within mouse
+power_leak_urgency,leak_urgency,5,0.0010323904213360492,-0.00662876428123429,-0.0028903136217012016,0.005805670892219461,positive favors generating family; two replicates averaged within mouse
+norm_leak,power_leak_urgency,5,-0.0030926607182453435,-0.010789482165240828,-0.009651201563780475,0.0019004251963877152,positive favors generating family; two replicates averaged within mouse
+power_ugm,leak_urgency,4,0.002545473154589639,-0.01436606955607922,-0.004789413679365832,0.006117020222657969,positive favors generating family; two replicates averaged within mouse
+norm_leak,power_ugm,4,0.00160042221658514,-0.01719874334652738,-0.007369677782736983,0.008166504768673843,positive favors generating family; two replicates averaged within mouse
+norm_leak,power_leak,4,-0.0014283935030914297,-0.01719068457720163,-0.008379824574041015,0.0039045119141654138,positive favors generating family; two replicates averaged within mouse
+leak_urgency,power_leak_urgency,4,0.006609103705516484,-0.004057005641648792,0.0018621156851921707,0.014982755923444079,positive favors generating family; two replicates averaged within mouse
+power_urgency,power_leak,3,-0.0007314618547522133,-0.011724877270736123,-0.004931522490350471,0.0026774845572319233,positive favors generating family; two replicates averaged within mouse
+power_urgency,norm_leak,3,0.003041046407536241,-0.01269756101789469,-0.003012236866814914,0.012404258112212322,positive favors generating family; two replicates averaged within mouse
+power_leak_urgency,norm_leak,3,0.0018091453808052106,-0.014060607929347787,-0.006020103299049291,0.005895722077716892,positive favors generating family; two replicates averaged within mouse
+leak_urgency,power_leak,3,0.008034271770918954,-0.00816657302823239,0.003055074154192994,0.011666848403479646,positive favors generating family; two replicates averaged within mouse
+power_ugm,power_leak_urgency,3,0.0011393090183370314,-0.0031761529017636883,-0.00473167879812137,0.0037626491243455628,positive favors generating family; two replicates averaged within mouse
+power_ugm,norm_leak,2,0.005646432862451612,-0.01209231013615053,0.0018378183093770587,0.012534373094842576,positive favors generating family; two replicates averaged within mouse
+power_ugm,power_urgency,2,0.011992576220385298,-0.01820643672465372,0.0036938720510175218,0.016780813449489444,positive favors generating family; two replicates averaged within mouse
+leak_urgency,norm_leak,2,0.005785793703180287,-0.007260203568222101,0.0008949691194716763,0.010626813370106158,positive favors generating family; two replicates averaged within mouse
+power_leak_urgency,power_leak,2,0.007671959179155996,-0.006512923650549229,0.0021837319443581693,0.017809041949656004,positive favors generating family; two replicates averaged within mouse
+power_leak_urgency,power_urgency,2,0.008240455466236196,-0.014951770494529226,0.00462395753847975,0.013581295291672313,positive favors generating family; two replicates averaged within mouse
+power_leak_urgency,power_ugm,2,0.00717305088043052,-0.0030017615915705065,0.0025519478880398514,0.015461751064535623,positive favors generating family; two replicates averaged within mouse
+power_leak,leak_urgency,2,0.007969395833915783,-0.009948766069072912,2.3565503262985378e-05,0.014254165662425544,positive favors generating family; two replicates averaged within mouse
+power_urgency,power_ugm,2,0.010978162184443674,-0.01913977544884604,0.0013961938677009788,0.02450591104596931,positive favors generating family; two replicates averaged within mouse
+power_ugm,power_leak,1,0.010831359304805877,-0.001047105745688004,0.004090018698166063,0.017694937073903908,positive favors generating family; two replicates averaged within mouse
+power_urgency,leak_urgency,1,0.0034503392027356306,-0.012804299982622336,-0.0017530328648033822,0.012264171599913281,positive favors generating family; two replicates averaged within mouse
+power_leak,power_urgency,1,0.006552646217657632,-0.007780279787783506,0.0037334459061123316,0.010112331827707311,positive favors generating family; two replicates averaged within mouse
+norm_leak,power_urgency,1,0.0037808545023872544,-0.012895386074140536,-0.0019329204138559986,0.01040797512523043,positive favors generating family; two replicates averaged within mouse

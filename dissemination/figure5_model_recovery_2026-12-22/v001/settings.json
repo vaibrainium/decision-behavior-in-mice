@@ -1,0 +1,28 @@
+{
+  "status": "primary recovery complete; lambda-by-urgency profiles pending",
+  "families": [
+    "power_leak_urgency",
+    "power_urgency",
+    "power_leak",
+    "leak_urgency",
+    "power_ugm",
+    "norm_leak"
+  ],
+  "n_trials_original": 25493,
+  "n_mice": 10,
+  "n_replicates": 2,
+  "n_pairs": 120,
+  "n_fits": 720,
+  "fit_n_reps": 15,
+  "fit_seed": 42,
+  "score_seed": 12345,
+  "bootstrap_seed": 20261222,
+  "bootstrap_reps": 100000,
+  "interval_unit": "mouse; two replicates averaged within mouse",
+  "rank_score": "joint conditional choice-plus-RT test NLL; displayed as -NLL/(n_test ln 2), higher is better",
+  "dataset_manifest": "/mnt/data/processed/ddm/recovery_datasets_figure5_six_2026-12-22_v1/manifest.json",
+  "dataset_manifest_sha256": "f67dd66141d3c6b824f0f9853796827671848a10c9be8dd8b80ade429fe68aa2",
+  "profile_jobs_staged": 98,
+  "git_commit_at_aggregation": "87a738024101764861f74149bb43e2bc834299c3",
+  "script_sha256": "67cb1bb41e999499ed00847ff66fb416efc39e434a4d9ba9e25f7c48ed52b649"
+}

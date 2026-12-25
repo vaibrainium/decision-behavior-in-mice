@@ -1,0 +1,7 @@
+generator,power_leak_urgency,power_urgency,power_leak,leak_urgency,power_ugm,norm_leak
+power_leak_urgency,6,2,2,5,2,3
+power_urgency,7,4,3,1,2,3
+power_leak,6,1,6,2,0,5
+leak_urgency,4,0,3,11,0,2
+power_ugm,3,2,1,4,8,2
+norm_leak,5,1,4,0,4,6

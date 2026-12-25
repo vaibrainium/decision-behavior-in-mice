@@ -1,0 +1,66 @@
+{
+  "profile_points_per_axis": 7,
+  "n_jobs": 98,
+  "selections": [
+    {
+      "family": "power_leak_urgency",
+      "generator": "power_leak_urgency",
+      "mouse": "PSUIM10",
+      "replicate": 1,
+      "selection_rule": "largest normalized Euclidean lambda-u recovery error among 20 self-refits",
+      "normalized_error": 0.3167916275908595,
+      "generating_leak_rate": 0.7929416151173867,
+      "recovered_leak_rate": 2.372652574969581,
+      "generating_time_constant": 0.566929244622113,
+      "recovered_time_constant": 0.5170850918600093,
+      "leak_grid": [
+        0.0,
+        0.5621087624949301,
+        1.1242175249898603,
+        1.6863262874847904,
+        2.2484350499797205,
+        2.8105438124746507,
+        3.372652574969581
+      ],
+      "urgency_grid": [
+        0.08708509186000929,
+        0.23872578398702657,
+        0.39036647611404385,
+        0.5420071682410612,
+        0.6936478603680785,
+        0.8452885524950957,
+        0.996929244622113
+      ]
+    },
+    {
+      "family": "power_ugm",
+      "generator": "power_ugm",
+      "mouse": "PSUIM10",
+      "replicate": 0,
+      "selection_rule": "largest normalized Euclidean lambda-u recovery error among 20 self-refits",
+      "normalized_error": 0.563420243612957,
+      "generating_leak_rate": 2.032286075330019,
+      "recovered_leak_rate": 2.594997873573204,
+      "generating_time_constant": 7.088801769508638,
+      "recovered_time_constant": 35.216415997517075,
+      "leak_grid": [
+        2.0,
+        2.6991663122622005,
+        3.398332624524401,
+        4.097498936786602,
+        4.796665249048802,
+        5.495831561311003,
+        6.194997873573204
+      ],
+      "urgency_grid": [
+        0.0,
+        7.536069332919513,
+        15.072138665839026,
+        22.608207998758537,
+        30.14427733167805,
+        37.680346664597565,
+        45.216415997517075
+      ]
+    }
+  ]
+}
