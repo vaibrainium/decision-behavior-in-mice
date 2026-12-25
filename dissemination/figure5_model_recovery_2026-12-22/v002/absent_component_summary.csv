@@ -1,0 +1,5 @@
+analysis,generator,parameter_or_simpler_model,n_pairs,selection_count,equal_mouse_mean_absent_value,bca95_low,bca95_high
+absent_component_full_fit,power_urgency,leak_rate,20,7,0.8700943140819332,0.5569551341323422,1.2252012800680325
+absent_component_full_fit,power_leak,time_constant,20,6,0.0851552852891016,0.05125776105696974,0.12987728953321442
+simpler_wins_both_component_generator,power_leak_urgency,power_urgency,20,2,,,
+simpler_wins_both_component_generator,power_leak_urgency,power_leak,20,2,,,

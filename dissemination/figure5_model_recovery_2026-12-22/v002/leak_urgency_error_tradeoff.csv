@@ -1,0 +1,3 @@
+family,n_pairs,n_mice,pair_error_pearson_r,pair_error_pearson_p_descriptive,pair_error_spearman_rho,pair_error_spearman_p_descriptive,mouse_mean_error_pearson_r,mouse_mean_error_pearson_p_descriptive
+power_leak_urgency,20,10,-0.033336059498177265,0.8890375880766538,0.07218045112781954,0.7623392575365604,-0.7503115150452713,0.012420902249063441
+power_ugm,20,10,0.35865321120620536,0.12045743421792597,0.16992481203007515,0.47384906489411216,0.4013902834136105,0.2502730230183913

@@ -1,5 +1,5 @@
 # Plan: Figure 5 six-model recovery
-Status: active
+Status: done
 Created: 2026-12-22 by Codex
 Related reports: reports/2026-10-28-recovery-synthetic-data-mismatch.md; reports/2026-10-29-control-descriptives.md
 
@@ -23,13 +23,14 @@ The earlier Figure 3 recovery established that synthetic data must be generated 
 - [x] 4. Add a conditional two-dimensional leak-by-urgency profile workflow that fixes each grid pair and reoptimizes all remaining parameters for representative power-leak-urgency and power-UGM datasets.
 - [x] 5. Verify locally: compile, unit/contract tests, 60-fit audit, exact 25,493 trial audit, deterministic dataset checksum regeneration, and a deliberately small CPU smoke test where feasible.
 - [x] 6. Provide explicit Hyak commands and wait for user approval before the expensive cluster launch; validate the six-candidate smoke outputs before launching all 720 refits.
-- [ ] 7. Follow full fits through completion, select/profile representative datasets only if the prespecified tradeoff diagnostic warrants it, sync results, aggregate, and create plots/settings/audit/manuscript summary in a new versioned dissemination directory.
-- [ ] 8. Write a traceable report, update `.agents/STATUS.md`, and verify no frozen Figure 5 output changed.
+- [x] 7. Follow full fits through completion, select/profile representative datasets only if the prespecified tradeoff diagnostic warrants it, sync results, aggregate, and create plots/settings/audit/manuscript summary in a new versioned dissemination directory.
+- [x] 8. Write a traceable report, update `.agents/STATUS.md`, and verify no frozen Figure 5 output changed.
 
 ## Out of scope
 Changing the Figure 5 candidate set, reinterpreting recovery outside the observed stimulus inputs and fitted parameter values, or adding more synthetic replicates without a separately documented extension.
 
 ## Log
+- 2026-12-25: Validated all 98 received profile fits against the saved grid, fixed parameters, dataset checksums, and trial counts. Aggregated both 7×7 grids in `dissemination/figure5_model_recovery_2026-12-22/v002/`. The completed profile readout and caveats are recorded in `reports/2026-12-25-figure5-six-model-recovery-results.md`.
 - 2026-12-25: Validated all 720 primary fits across 120 paired datasets and archived the primary plots, tables, and summary in `dissemination/figure5_model_recovery_2026-12-22/v001/`. The next unresolved step is the exploratory leak–urgency grid. See `reports/2026-12-25-figure5-six-model-recovery-results.md`.
 - 2026-12-24: Author pulled the primary fit folder from Hyak. The local task-table audit found 659 of 720 expected outputs, no empty fit files, and 61 missing outputs. The recovery validator passed for all 659 available fits across 120 pair IDs. Check the Hyak watcher and active queue before retrying any remaining tasks. Full aggregation awaits all 720 fits.
 - 2026-12-22: Verified 10 saved `all` fits per family. Exact mappings: power L1U1/L0U1/L1U0 in `fits_joint_power_integrators`; linear L1U1 in `fits_joint_unfreeze_integrators`; restricted power UGM L1U1 in `fits_joint_power_ugm`; normalized L1U0 in `fits_joint_norm_integrators`.

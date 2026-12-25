@@ -2,7 +2,7 @@
 Last updated: 2026-12-22 by Codex
 
 ## Current focus
-Figure 5 six-family model recovery has all 720 primary fits validated. The generating family won 41/120 held-out comparisons, including 6/20 for the Figure 5 winner. Results are in `dissemination/figure5_model_recovery_2026-12-22/v001/`. The exploratory leak–urgency profiles are pending.
+Figure 5 six-family model recovery is complete. All 720 primary fits and 98 profile fits passed validation. The generating family won 41/120 held-out comparisons, including 6/20 for the Figure 5 winner. The two PSUIM10 profiles show held-out ambiguity in leak for Power L+U and urgency for Power UGM. Final outputs are in `dissemination/figure5_model_recovery_2026-12-22/v002/`.
 The Figure 5 winner pulse-weight extension is complete. Neither a shared pulse weight (−0.000032 bits/trial, BCa −0.001068–0.001029) nor timing-specific weights (−0.000767, −0.001566–0.000360) improve held-out prediction. Out-of-fold pulse-bias gaps shrink only ~0.6–0.7 pp and remain ~5.9 pp; full-data weights cluster near one and are fold-unstable. Final machine-readable outputs and figure: `dissemination/power_lu_pulse_weight_2026-12-22/v005/`. Report: `reports/2026-12-22-power-pulse-weight-results.md`.
 
 Reviewer-comment-2 fast-error analysis is active. The exact 14,014 Figure 3 controls have been analyzed; the simulator now retains explicit evidence/guess branch labels without changing outcomes; and matched Z0/Z1 fitting plus 200-repetition simulations are ready for Hyak. Local PSUIM10 fit/simulation smoke tests and a ten-mouse end-to-end aggregation/figure smoke test pass. Production checkpoint and commands: `dissemination/fast_error_2026-12-22/v001/RUN_ON_HYAK.md`. Plan: `plans/2026-12-22-fast-error-reviewer2.md`.

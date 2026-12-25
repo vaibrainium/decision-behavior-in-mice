@@ -22,5 +22,14 @@ MPLBACKEND=Agg .venv/bin/python -m scripts.ddm.figure5_model_recovery_results \
 
 The aggregation requires a new output path if v001 already exists.
 
+## Completed profiles
+All 98 profile fits were successful and finite. Each 49-point grid had matching trial counts and dataset checksums to its unrestricted PSUIM10 self-refit. The fitted fixed parameters matched the saved grid values. Sources are `leak_urgency_profile_grid.csv`, `leak_urgency_profile_summary.csv` and the interpretation in `RESULTS_READY_SUMMARY.md` under `dissemination/figure5_model_recovery_2026-12-22/v002/`.
+
+```bash
+MPLBACKEND=Agg .venv/bin/python -m scripts.ddm.figure5_model_recovery_results \
+  --profile-fits ddm/recovery_figure5_six_profiles_2026-12-22_v1 \
+  --output dissemination/figure5_model_recovery_2026-12-22/v002
+```
+
 ## Caveats and next step
-The estimates apply to the tested stimuli and generating parameters, with two simulated pairs per mouse and family. Bootstrap intervals use mouse-level averages. The error correlations do not characterize a within-dataset likelihood surface. The profile selection identifies stress cases by largest normalized parameter error. Review the planned two-dimensional profiles before drawing conclusions about which leak–urgency combinations fit nearly equally well.
+The estimates apply to the tested stimuli and generating parameters, with two simulated pairs per mouse and family. Bootstrap intervals use mouse-level averages. These profiles are stress cases selected for large recovery errors. The fixed grid achieved lower training NLL than the unrestricted fit on both datasets, so optimizer or simulation variability may contribute to the measured profile shape. A stronger identifiability claim would require profiling more mice and checking the best grid solutions with unrestricted restarts under matched simulation settings.
