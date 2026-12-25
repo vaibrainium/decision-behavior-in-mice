@@ -1,0 +1,93 @@
+{
+  "git_commit": "58d55f2acfef3200a27108cf88c8d5972506a15e",
+  "families": [
+    "power_leak_urgency",
+    "power_urgency"
+  ],
+  "seeds": [
+    0,
+    1
+  ],
+  "reps_per_seed": 30,
+  "joint_trials": 25493,
+  "joint_trial_ids_sha256": "535dc6fddbd2336b7a1003afbe08eb3e5163f5eb82638af95a97d923005cc054",
+  "shared_parameter_bounds": {
+    "ndt": [
+      0.0,
+      0.8
+    ],
+    "a": [
+      0.3,
+      9.5
+    ],
+    "z": [
+      0.2,
+      0.8
+    ],
+    "drift_gain": [
+      0.5,
+      20.0
+    ],
+    "drift_offset": [
+      -2.0,
+      2.0
+    ],
+    "fe_gamma": [
+      0.3,
+      3.0
+    ],
+    "time_constant": [
+      -0.15,
+      2.0
+    ],
+    "sv": [
+      0.0,
+      3.0
+    ],
+    "p_guess": [
+      0.0,
+      0.6
+    ],
+    "guess_bias": [
+      0.0,
+      1.0
+    ],
+    "guess_tau": [
+      0.01,
+      0.3
+    ]
+  },
+  "simulation_backend": "CPU (Numba)",
+  "package_versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "statsmodels": "0.14.4",
+    "matplotlib": "3.10.3",
+    "torch": "2.7.0",
+    "numba": "0.61.2"
+  },
+  "cache_policy": "Fresh simulations for both families on the same backend. Historical metadata and estimators reused.",
+  "sha256": {
+    "/mnt/data/processed/ddm/ddm_inputs_global_ucla_nofreeze.npz": "dd1563d743656317ac611a7b041b199e05c1852adb544e2f916c757b1c496cd5",
+    "/mnt/data/processed/ddm/pulse_timing_global.npz": "01d4d378e9cdf731cbcf5a427e8a4ad869416838473ab4d4af83a7d3eaae55f4",
+    "/mnt/data/processed/pulse_followup/20261023T191030Z_fa8de8b/data/trial_table.csv": "44d7cdf94faa2f63618acc5668251cb09779b026ece1b61264fd57199e81f335",
+    "/src/scripts/paper/comment5_predictive_check.py": "8976f53010d32abcec50b7cf09f3b6b6014fc96b0ee6703146aa41c29d2de0b4",
+    "/src/scripts/paper/pulse_model_primacy.py": "8562077befd32390f9b80b452478629ba28f9191a488c411e7482e5e5d99446c",
+    "/src/scripts/ddm/pulse_dynamics_bridge.py": "4b8cb4251a2219d8bb8328787d3e005fe05cf0bff89c0c5ddc73b8ef648f9faa",
+    "/src/scripts/ddm/figure5_model_recovery.py": "c599c78c4fb013f7cf51ae55cc2b544c6489ff2fd4ff7a5c8ee765efcbfb91ac",
+    "scripts/paper/preview_pulse_exponential.py": "3749c9fd909ac4e5c38bd5930d4597989a40caa2c065f6115cd5881c0a4755f9",
+    "scripts/ddm/primacy.py": "a85add0b8fdb298726984f7bf67ddb1ef4fd55730ab53e4865d3abb75e64106c",
+    "scripts/ddm/fit_mouse_ddm.py": "5f69469c5de727f22e245d0d5aab473c7648a22ba2db7d6b66f0c35d18dba0ec",
+    "src/ddm/simulator.py": "e73b0396d1106f254ce9e30b6b7502fe4fa4edfe6459beb1acc57aab79046a0b",
+    "src/ddm/ddm.py": "bf574eb2c99f433d5b2db1217fe064e1d3eba2dee235fc7f010a3fadd46f8d5b"
+  },
+  "primary_persistence_rmse": "Unweighted RMSE of gammaT/K over six 0.30\u20135.00 s bins, K estimated separately for each curve.",
+  "exponential": "Archived fit_exp on unnormalized gammaT and actual mean delay per bin. Model-specific delays for each seed.",
+  "reproduction_command": "CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMBA_NUM_THREADS=2 .venv/bin/python -m scripts.paper.comment5_predictive_check --output NEW_VERSIONED_DIRECTORY --run",
+  "observed_interval_sources": {
+    "onset": "dissemination/paper_accumulation/draft_2026-11-15/pulse_time_ordinal_2026-11-18/influence_curves.csv",
+    "persistence": "/src/dissemination/pulse_dynamics_2026-11-13/data_bootstrap_readouts.csv"
+  },
+  "difference_from_archive": "Both fits simulated anew. The winner onset archive also used CPU. The persistence archive used CUDA."
+}

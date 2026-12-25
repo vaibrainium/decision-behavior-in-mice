@@ -3,6 +3,7 @@ Last updated: 2026-12-22 by Codex
 
 ## Current focus
 Comment 6 fast-guess attribution and matched fixed-fit rescoring are complete. The 2,100 reduced-training refits await authenticated Hyak submission. Results and launch instructions are in `dissemination/comment6_full_coherence_2026-12-25/v001/`.
+Comment 5 matched predictive checks are complete. Both Figure 5 models miss observed pulse onset and persistence effects. The refitted zero-leak model has lower six-bin normalized persistence RMSE and a weaker late reversal. Results are in `dissemination/comment5_predictive_check_2026-12-25/v001/`.
 Figure 5 six-family model recovery is complete. All 720 primary fits and 98 profile fits passed validation. The generating family won 41/120 held-out comparisons, including 6/20 for the Figure 5 winner. The two PSUIM10 profiles show held-out ambiguity in leak for Power L+U and urgency for Power UGM. Final outputs are in `dissemination/figure5_model_recovery_2026-12-22/v002/`.
 The Figure 5 winner pulse-weight extension is complete. Neither a shared pulse weight (−0.000032 bits/trial, BCa −0.001068–0.001029) nor timing-specific weights (−0.000767, −0.001566–0.000360) improve held-out prediction. Out-of-fold pulse-bias gaps shrink only ~0.6–0.7 pp and remain ~5.9 pp; full-data weights cluster near one and are fold-unstable. Final machine-readable outputs and figure: `dissemination/power_lu_pulse_weight_2026-12-22/v005/`. Report: `reports/2026-12-22-power-pulse-weight-results.md`.
 
@@ -199,8 +200,9 @@ Primary paper question: integration versus extrema detection; primacy secondary,
   (3.3 confirmed the strict model); next: guess-bias fits, fit quality, gate 1 first pass, recovery (jobs running)
 
 ## Recent reports (newest first, keep about 10)
-- reports/2026-12-25-figure5-six-model-recovery-results.md — primary results, confusion gaps, and parameter recovery
 - reports/2026-12-25-comment6-full-coherence.md — fast-guess attribution, reduced fixed-fit scoring and pending Hyak refits
+- reports/2026-12-25-comment5-predictive-check.md — matched leaky and zero-leak predictions for Figure 4D and 4E
+- reports/2026-12-25-figure5-six-model-recovery-results.md — primary results, confusion gaps, and parameter recovery
 - reports/2026-12-22-figure5-six-model-recovery-setup.md : audited 60 source fits/25,493 trials and generated 120 fixed checksummed pairs; 720-fit Hyak workflow awaits authorization
 - reports/2026-12-22-power-pulse-weight-results.md : neither pulse-weight extension improves held-out prediction; small OOF bias-gap reduction leaves ~5.9 pp mismatch
 - reports/2026-12-22-power-pulse-weight-setup.md : 180-fit power-winner pulse-weight workflow audited and ready; no scientific results until Hyak completes

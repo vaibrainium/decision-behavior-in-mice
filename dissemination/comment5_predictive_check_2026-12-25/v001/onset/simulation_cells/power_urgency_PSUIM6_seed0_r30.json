@@ -1,0 +1,14 @@
+{
+  "family": "power_urgency",
+  "mouse": "PSUIM6",
+  "seed": 0,
+  "mouse_seed": 1743811213,
+  "reps": 30,
+  "fit_path": "/mnt/data/processed/ddm/fits_joint_power_integrators/PSUIM6_L0U1V1Z0G1_all.pkl",
+  "fit_sha256": "165f189fcc1b41ed6413be447d6e88807d4106949aa7de09cf1d60fc776c133b",
+  "n_input": 5511,
+  "n_raw_outcomes": 165330,
+  "n_eligible_simulated": 129168,
+  "nonresponse_fraction": 0.21152845823504507,
+  "seconds": 20.88110805116594
+}

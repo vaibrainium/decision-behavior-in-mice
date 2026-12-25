@@ -1,0 +1,11 @@
+family,seed,mouse,simulated_nonresponse_fraction,simulated_trials,readout_trials
+power_leak_urgency,1,DBM12,0.10968253968253969,25200,21932
+power_leak_urgency,1,DBM13,0.06022408963585434,10710,9869
+power_leak_urgency,1,DBM14,0.28596491228070176,12540,8781
+power_leak_urgency,1,DBM15,0.1107750472589792,15870,13909
+power_leak_urgency,1,DBM5,0.2119350811485643,40050,31001
+power_leak_urgency,1,DBM6,0.263073727933541,48150,35040
+power_leak_urgency,1,PSUIM10,0.07998345740281224,12090,11031
+power_leak_urgency,1,PSUIM5,0.12770226537216828,61800,53404
+power_leak_urgency,1,PSUIM6,0.16983608540494768,165330,136345
+power_leak_urgency,1,PSUIM7,0.05081020293411031,195630,181829

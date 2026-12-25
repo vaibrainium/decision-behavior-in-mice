@@ -1,0 +1,3 @@
+family,mean_joint_test_bits_per_trial,n_mice,n_test_total,total_heldout_nll,bic,n,group,label,rank,display_label
+power_leak_urgency,-2.2297314873128213,10,25493.0,52352.38,140587.0,25493,"All trials, power law",Leak + urgency,1,Power · Leak + urgency · sᵥ
+power_urgency,-2.2320729233511365,10,25493.0,52455.54,140720.02,25493,"All trials, power law",Urgency,5,Power · Urgency · sᵥ

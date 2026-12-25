@@ -1,0 +1,14 @@
+{
+  "family": "power_urgency",
+  "mouse": "DBM15",
+  "seed": 0,
+  "mouse_seed": 818295872,
+  "reps": 30,
+  "fit_path": "/mnt/data/processed/ddm/fits_joint_power_integrators/DBM15_L0U1V1Z0G1_all.pkl",
+  "fit_sha256": "b965bd2d5e4b20b3a36e989aeafb28328e0d6933c82aaf764150f43353b48de3",
+  "n_input": 851,
+  "n_raw_outcomes": 25530,
+  "n_eligible_simulated": 17881,
+  "nonresponse_fraction": 0.2605170387779083,
+  "seconds": 3.2331190779805183
+}
