@@ -1,0 +1,1249 @@
+source,seed,grouping,mouse,site,pulse_status,metric,count,denominator,eligible_responses,all_draws,repetitions,expected_count_per_run,expected_responses_per_run,fraction
+observed,-1,overall,all,all,all,below_floor,0,25493,25493,25493,1,0.0,25493.0,0.0
+observed,-1,overall,all,all,all,exact_floor,0,25493,25493,25493,1,0.0,25493.0,0.0
+observed,-1,overall,all,all,all,above_floor_to_310,301,25493,25493,25493,1,301.0,25493.0,0.011807162750558977
+observed,-1,overall,all,all,all,310_to_325,213,25493,25493,25493,1,213.0,25493.0,0.008355234770329109
+observed,-1,overall,all,all,all,325_to_350,348,25493,25493,25493,1,348.0,25493.0,0.013650806103636292
+observed,-1,overall,all,all,all,350_to_400,782,25493,25493,25493,1,782.0,25493.0,0.030675087278860865
+observed,-1,overall,all,all,all,within_10ms,301,25493,25493,25493,1,301.0,25493.0,0.011807162750558977
+observed,-1,overall,all,all,all,within_25ms,514,25493,25493,25493,1,514.0,25493.0,0.020162397520888088
+observed,-1,overall,all,all,all,within_50ms,862,25493,25493,25493,1,862.0,25493.0,0.03381320362452438
+observed,-1,overall,all,all,all,nonresponse,0,25493,25493,25493,1,0.0,25493.0,0.0
+observed,-1,mouse,DBM12,all,all,below_floor,0,1700,1700,1700,1,0.0,1700.0,0.0
+observed,-1,mouse,DBM12,all,all,exact_floor,0,1700,1700,1700,1,0.0,1700.0,0.0
+observed,-1,mouse,DBM12,all,all,above_floor_to_310,15,1700,1700,1700,1,15.0,1700.0,0.008823529411764706
+observed,-1,mouse,DBM12,all,all,310_to_325,36,1700,1700,1700,1,36.0,1700.0,0.021176470588235293
+observed,-1,mouse,DBM12,all,all,325_to_350,50,1700,1700,1700,1,50.0,1700.0,0.029411764705882353
+observed,-1,mouse,DBM12,all,all,350_to_400,110,1700,1700,1700,1,110.0,1700.0,0.06470588235294118
+observed,-1,mouse,DBM12,all,all,within_10ms,15,1700,1700,1700,1,15.0,1700.0,0.008823529411764706
+observed,-1,mouse,DBM12,all,all,within_25ms,51,1700,1700,1700,1,51.0,1700.0,0.03
+observed,-1,mouse,DBM12,all,all,within_50ms,101,1700,1700,1700,1,101.0,1700.0,0.05941176470588235
+observed,-1,mouse,DBM12,all,all,nonresponse,0,1700,1700,1700,1,0.0,1700.0,0.0
+observed,-1,mouse,DBM13,all,all,below_floor,0,719,719,719,1,0.0,719.0,0.0
+observed,-1,mouse,DBM13,all,all,exact_floor,0,719,719,719,1,0.0,719.0,0.0
+observed,-1,mouse,DBM13,all,all,above_floor_to_310,2,719,719,719,1,2.0,719.0,0.0027816411682892906
+observed,-1,mouse,DBM13,all,all,310_to_325,5,719,719,719,1,5.0,719.0,0.006954102920723227
+observed,-1,mouse,DBM13,all,all,325_to_350,17,719,719,719,1,17.0,719.0,0.02364394993045897
+observed,-1,mouse,DBM13,all,all,350_to_400,27,719,719,719,1,27.0,719.0,0.037552155771905425
+observed,-1,mouse,DBM13,all,all,within_10ms,2,719,719,719,1,2.0,719.0,0.0027816411682892906
+observed,-1,mouse,DBM13,all,all,within_25ms,7,719,719,719,1,7.0,719.0,0.009735744089012517
+observed,-1,mouse,DBM13,all,all,within_50ms,24,719,719,719,1,24.0,719.0,0.03337969401947149
+observed,-1,mouse,DBM13,all,all,nonresponse,0,719,719,719,1,0.0,719.0,0.0
+observed,-1,mouse,DBM14,all,all,below_floor,0,829,829,829,1,0.0,829.0,0.0
+observed,-1,mouse,DBM14,all,all,exact_floor,0,829,829,829,1,0.0,829.0,0.0
+observed,-1,mouse,DBM14,all,all,above_floor_to_310,5,829,829,829,1,5.0,829.0,0.006031363088057901
+observed,-1,mouse,DBM14,all,all,310_to_325,15,829,829,829,1,15.0,829.0,0.018094089264173704
+observed,-1,mouse,DBM14,all,all,325_to_350,15,829,829,829,1,15.0,829.0,0.018094089264173704
+observed,-1,mouse,DBM14,all,all,350_to_400,42,829,829,829,1,42.0,829.0,0.05066344993968637
+observed,-1,mouse,DBM14,all,all,within_10ms,5,829,829,829,1,5.0,829.0,0.006031363088057901
+observed,-1,mouse,DBM14,all,all,within_25ms,20,829,829,829,1,20.0,829.0,0.024125452352231604
+observed,-1,mouse,DBM14,all,all,within_50ms,35,829,829,829,1,35.0,829.0,0.04221954161640531
+observed,-1,mouse,DBM14,all,all,nonresponse,0,829,829,829,1,0.0,829.0,0.0
+observed,-1,mouse,DBM15,all,all,below_floor,0,1095,1095,1095,1,0.0,1095.0,0.0
+observed,-1,mouse,DBM15,all,all,exact_floor,0,1095,1095,1095,1,0.0,1095.0,0.0
+observed,-1,mouse,DBM15,all,all,above_floor_to_310,3,1095,1095,1095,1,3.0,1095.0,0.0027397260273972603
+observed,-1,mouse,DBM15,all,all,310_to_325,10,1095,1095,1095,1,10.0,1095.0,0.0091324200913242
+observed,-1,mouse,DBM15,all,all,325_to_350,11,1095,1095,1095,1,11.0,1095.0,0.01004566210045662
+observed,-1,mouse,DBM15,all,all,350_to_400,25,1095,1095,1095,1,25.0,1095.0,0.0228310502283105
+observed,-1,mouse,DBM15,all,all,within_10ms,3,1095,1095,1095,1,3.0,1095.0,0.0027397260273972603
+observed,-1,mouse,DBM15,all,all,within_25ms,13,1095,1095,1095,1,13.0,1095.0,0.011872146118721462
+observed,-1,mouse,DBM15,all,all,within_50ms,24,1095,1095,1095,1,24.0,1095.0,0.021917808219178082
+observed,-1,mouse,DBM15,all,all,nonresponse,0,1095,1095,1095,1,0.0,1095.0,0.0
+observed,-1,mouse,DBM5,all,all,below_floor,0,2646,2646,2646,1,0.0,2646.0,0.0
+observed,-1,mouse,DBM5,all,all,exact_floor,0,2646,2646,2646,1,0.0,2646.0,0.0
+observed,-1,mouse,DBM5,all,all,above_floor_to_310,20,2646,2646,2646,1,20.0,2646.0,0.007558578987150416
+observed,-1,mouse,DBM5,all,all,310_to_325,31,2646,2646,2646,1,31.0,2646.0,0.011715797430083144
+observed,-1,mouse,DBM5,all,all,325_to_350,50,2646,2646,2646,1,50.0,2646.0,0.01889644746787604
+observed,-1,mouse,DBM5,all,all,350_to_400,119,2646,2646,2646,1,119.0,2646.0,0.04497354497354497
+observed,-1,mouse,DBM5,all,all,within_10ms,20,2646,2646,2646,1,20.0,2646.0,0.007558578987150416
+observed,-1,mouse,DBM5,all,all,within_25ms,51,2646,2646,2646,1,51.0,2646.0,0.01927437641723356
+observed,-1,mouse,DBM5,all,all,within_50ms,101,2646,2646,2646,1,101.0,2646.0,0.038170823885109596
+observed,-1,mouse,DBM5,all,all,nonresponse,0,2646,2646,2646,1,0.0,2646.0,0.0
+observed,-1,mouse,DBM6,all,all,below_floor,0,3217,3217,3217,1,0.0,3217.0,0.0
+observed,-1,mouse,DBM6,all,all,exact_floor,0,3217,3217,3217,1,0.0,3217.0,0.0
+observed,-1,mouse,DBM6,all,all,above_floor_to_310,19,3217,3217,3217,1,19.0,3217.0,0.005906123717749456
+observed,-1,mouse,DBM6,all,all,310_to_325,23,3217,3217,3217,1,23.0,3217.0,0.007149518184644078
+observed,-1,mouse,DBM6,all,all,325_to_350,51,3217,3217,3217,1,51.0,3217.0,0.015853279452906436
+observed,-1,mouse,DBM6,all,all,350_to_400,107,3217,3217,3217,1,107.0,3217.0,0.03326080198943115
+observed,-1,mouse,DBM6,all,all,within_10ms,19,3217,3217,3217,1,19.0,3217.0,0.005906123717749456
+observed,-1,mouse,DBM6,all,all,within_25ms,42,3217,3217,3217,1,42.0,3217.0,0.013055641902393535
+observed,-1,mouse,DBM6,all,all,within_50ms,93,3217,3217,3217,1,93.0,3217.0,0.02890892135529997
+observed,-1,mouse,DBM6,all,all,nonresponse,0,3217,3217,3217,1,0.0,3217.0,0.0
+observed,-1,mouse,PSUIM10,all,all,below_floor,0,425,425,425,1,0.0,425.0,0.0
+observed,-1,mouse,PSUIM10,all,all,exact_floor,0,425,425,425,1,0.0,425.0,0.0
+observed,-1,mouse,PSUIM10,all,all,above_floor_to_310,2,425,425,425,1,2.0,425.0,0.004705882352941176
+observed,-1,mouse,PSUIM10,all,all,310_to_325,2,425,425,425,1,2.0,425.0,0.004705882352941176
+observed,-1,mouse,PSUIM10,all,all,325_to_350,1,425,425,425,1,1.0,425.0,0.002352941176470588
+observed,-1,mouse,PSUIM10,all,all,350_to_400,5,425,425,425,1,5.0,425.0,0.011764705882352941
+observed,-1,mouse,PSUIM10,all,all,within_10ms,2,425,425,425,1,2.0,425.0,0.004705882352941176
+observed,-1,mouse,PSUIM10,all,all,within_25ms,4,425,425,425,1,4.0,425.0,0.009411764705882352
+observed,-1,mouse,PSUIM10,all,all,within_50ms,5,425,425,425,1,5.0,425.0,0.011764705882352941
+observed,-1,mouse,PSUIM10,all,all,nonresponse,0,425,425,425,1,0.0,425.0,0.0
+observed,-1,mouse,PSUIM5,all,all,below_floor,0,2184,2184,2184,1,0.0,2184.0,0.0
+observed,-1,mouse,PSUIM5,all,all,exact_floor,0,2184,2184,2184,1,0.0,2184.0,0.0
+observed,-1,mouse,PSUIM5,all,all,above_floor_to_310,20,2184,2184,2184,1,20.0,2184.0,0.009157509157509158
+observed,-1,mouse,PSUIM5,all,all,310_to_325,8,2184,2184,2184,1,8.0,2184.0,0.003663003663003663
+observed,-1,mouse,PSUIM5,all,all,325_to_350,10,2184,2184,2184,1,10.0,2184.0,0.004578754578754579
+observed,-1,mouse,PSUIM5,all,all,350_to_400,36,2184,2184,2184,1,36.0,2184.0,0.016483516483516484
+observed,-1,mouse,PSUIM5,all,all,within_10ms,20,2184,2184,2184,1,20.0,2184.0,0.009157509157509158
+observed,-1,mouse,PSUIM5,all,all,within_25ms,28,2184,2184,2184,1,28.0,2184.0,0.01282051282051282
+observed,-1,mouse,PSUIM5,all,all,within_50ms,38,2184,2184,2184,1,38.0,2184.0,0.0173992673992674
+observed,-1,mouse,PSUIM5,all,all,nonresponse,0,2184,2184,2184,1,0.0,2184.0,0.0
+observed,-1,mouse,PSUIM6,all,all,below_floor,0,5843,5843,5843,1,0.0,5843.0,0.0
+observed,-1,mouse,PSUIM6,all,all,exact_floor,0,5843,5843,5843,1,0.0,5843.0,0.0
+observed,-1,mouse,PSUIM6,all,all,above_floor_to_310,57,5843,5843,5843,1,57.0,5843.0,0.009755262707513264
+observed,-1,mouse,PSUIM6,all,all,310_to_325,18,5843,5843,5843,1,18.0,5843.0,0.00308060927605682
+observed,-1,mouse,PSUIM6,all,all,325_to_350,35,5843,5843,5843,1,35.0,5843.0,0.005990073592332706
+observed,-1,mouse,PSUIM6,all,all,350_to_400,70,5843,5843,5843,1,70.0,5843.0,0.011980147184665411
+observed,-1,mouse,PSUIM6,all,all,within_10ms,57,5843,5843,5843,1,57.0,5843.0,0.009755262707513264
+observed,-1,mouse,PSUIM6,all,all,within_25ms,75,5843,5843,5843,1,75.0,5843.0,0.012835871983570083
+observed,-1,mouse,PSUIM6,all,all,within_50ms,110,5843,5843,5843,1,110.0,5843.0,0.01882594557590279
+observed,-1,mouse,PSUIM6,all,all,nonresponse,0,5843,5843,5843,1,0.0,5843.0,0.0
+observed,-1,mouse,PSUIM7,all,all,below_floor,0,6835,6835,6835,1,0.0,6835.0,0.0
+observed,-1,mouse,PSUIM7,all,all,exact_floor,0,6835,6835,6835,1,0.0,6835.0,0.0
+observed,-1,mouse,PSUIM7,all,all,above_floor_to_310,158,6835,6835,6835,1,158.0,6835.0,0.02311631309436723
+observed,-1,mouse,PSUIM7,all,all,310_to_325,65,6835,6835,6835,1,65.0,6835.0,0.009509875640087784
+observed,-1,mouse,PSUIM7,all,all,325_to_350,108,6835,6835,6835,1,108.0,6835.0,0.01580102414045355
+observed,-1,mouse,PSUIM7,all,all,350_to_400,241,6835,6835,6835,1,241.0,6835.0,0.035259692757863934
+observed,-1,mouse,PSUIM7,all,all,within_10ms,158,6835,6835,6835,1,158.0,6835.0,0.02311631309436723
+observed,-1,mouse,PSUIM7,all,all,within_25ms,223,6835,6835,6835,1,223.0,6835.0,0.03262618873445501
+observed,-1,mouse,PSUIM7,all,all,within_50ms,331,6835,6835,6835,1,331.0,6835.0,0.04842721287490856
+observed,-1,mouse,PSUIM7,all,all,nonresponse,0,6835,6835,6835,1,0.0,6835.0,0.0
+observed,-1,site,all,ucla,all,below_floor,0,15287,15287,15287,1,0.0,15287.0,0.0
+observed,-1,site,all,ucla,all,exact_floor,0,15287,15287,15287,1,0.0,15287.0,0.0
+observed,-1,site,all,ucla,all,above_floor_to_310,237,15287,15287,15287,1,237.0,15287.0,0.015503368875515143
+observed,-1,site,all,ucla,all,310_to_325,93,15287,15287,15287,1,93.0,15287.0,0.006083600444822398
+observed,-1,site,all,ucla,all,325_to_350,154,15287,15287,15287,1,154.0,15287.0,0.010073919016157519
+observed,-1,site,all,ucla,all,350_to_400,352,15287,15287,15287,1,352.0,15287.0,0.023026100608360044
+observed,-1,site,all,ucla,all,within_10ms,237,15287,15287,15287,1,237.0,15287.0,0.015503368875515143
+observed,-1,site,all,ucla,all,within_25ms,330,15287,15287,15287,1,330.0,15287.0,0.021586969320337542
+observed,-1,site,all,ucla,all,within_50ms,484,15287,15287,15287,1,484.0,15287.0,0.03166088833649506
+observed,-1,site,all,ucla,all,nonresponse,0,15287,15287,15287,1,0.0,15287.0,0.0
+observed,-1,site,all,uw,all,below_floor,0,10206,10206,10206,1,0.0,10206.0,0.0
+observed,-1,site,all,uw,all,exact_floor,0,10206,10206,10206,1,0.0,10206.0,0.0
+observed,-1,site,all,uw,all,above_floor_to_310,64,10206,10206,10206,1,64.0,10206.0,0.0062708210856359005
+observed,-1,site,all,uw,all,310_to_325,120,10206,10206,10206,1,120.0,10206.0,0.011757789535567314
+observed,-1,site,all,uw,all,325_to_350,194,10206,10206,10206,1,194.0,10206.0,0.019008426415833824
+observed,-1,site,all,uw,all,350_to_400,430,10206,10206,10206,1,430.0,10206.0,0.0421320791691162
+observed,-1,site,all,uw,all,within_10ms,64,10206,10206,10206,1,64.0,10206.0,0.0062708210856359005
+observed,-1,site,all,uw,all,within_25ms,184,10206,10206,10206,1,184.0,10206.0,0.018028610621203214
+observed,-1,site,all,uw,all,within_50ms,378,10206,10206,10206,1,378.0,10206.0,0.037037037037037035
+observed,-1,site,all,uw,all,nonresponse,0,10206,10206,10206,1,0.0,10206.0,0.0
+observed,-1,pulse_status,all,all,no pulse,below_floor,0,14014,14014,14014,1,0.0,14014.0,0.0
+observed,-1,pulse_status,all,all,no pulse,exact_floor,0,14014,14014,14014,1,0.0,14014.0,0.0
+observed,-1,pulse_status,all,all,no pulse,above_floor_to_310,168,14014,14014,14014,1,168.0,14014.0,0.011988011988011988
+observed,-1,pulse_status,all,all,no pulse,310_to_325,109,14014,14014,14014,1,109.0,14014.0,0.007777936349364921
+observed,-1,pulse_status,all,all,no pulse,325_to_350,182,14014,14014,14014,1,182.0,14014.0,0.012987012987012988
+observed,-1,pulse_status,all,all,no pulse,350_to_400,400,14014,14014,14014,1,400.0,14014.0,0.028542885685742828
+observed,-1,pulse_status,all,all,no pulse,within_10ms,168,14014,14014,14014,1,168.0,14014.0,0.011988011988011988
+observed,-1,pulse_status,all,all,no pulse,within_25ms,277,14014,14014,14014,1,277.0,14014.0,0.01976594833737691
+observed,-1,pulse_status,all,all,no pulse,within_50ms,459,14014,14014,14014,1,459.0,14014.0,0.032752961324389894
+observed,-1,pulse_status,all,all,no pulse,nonresponse,0,14014,14014,14014,1,0.0,14014.0,0.0
+observed,-1,pulse_status,all,all,pulse,below_floor,0,11479,11479,11479,1,0.0,11479.0,0.0
+observed,-1,pulse_status,all,all,pulse,exact_floor,0,11479,11479,11479,1,0.0,11479.0,0.0
+observed,-1,pulse_status,all,all,pulse,above_floor_to_310,133,11479,11479,11479,1,133.0,11479.0,0.011586375119783953
+observed,-1,pulse_status,all,all,pulse,310_to_325,104,11479,11479,11479,1,104.0,11479.0,0.009060022650056626
+observed,-1,pulse_status,all,all,pulse,325_to_350,166,11479,11479,11479,1,166.0,11479.0,0.014461189999128843
+observed,-1,pulse_status,all,all,pulse,350_to_400,382,11479,11479,11479,1,382.0,11479.0,0.03327816011847722
+observed,-1,pulse_status,all,all,pulse,within_10ms,133,11479,11479,11479,1,133.0,11479.0,0.011586375119783953
+observed,-1,pulse_status,all,all,pulse,within_25ms,237,11479,11479,11479,1,237.0,11479.0,0.020646397769840577
+observed,-1,pulse_status,all,all,pulse,within_50ms,403,11479,11479,11479,1,403.0,11479.0,0.035107587768969425
+observed,-1,pulse_status,all,all,pulse,nonresponse,0,11479,11479,11479,1,0.0,11479.0,0.0
+observed,-1,site+pulse_status,all,ucla,no pulse,below_floor,0,9257,9257,9257,1,0.0,9257.0,0.0
+observed,-1,site+pulse_status,all,ucla,no pulse,exact_floor,0,9257,9257,9257,1,0.0,9257.0,0.0
+observed,-1,site+pulse_status,all,ucla,no pulse,above_floor_to_310,143,9257,9257,9257,1,143.0,9257.0,0.01544776925569839
+observed,-1,site+pulse_status,all,ucla,no pulse,310_to_325,52,9257,9257,9257,1,52.0,9257.0,0.005617370638435778
+observed,-1,site+pulse_status,all,ucla,no pulse,325_to_350,99,9257,9257,9257,1,99.0,9257.0,0.01069460948471427
+observed,-1,site+pulse_status,all,ucla,no pulse,350_to_400,214,9257,9257,9257,1,214.0,9257.0,0.02311764070433186
+observed,-1,site+pulse_status,all,ucla,no pulse,within_10ms,143,9257,9257,9257,1,143.0,9257.0,0.01544776925569839
+observed,-1,site+pulse_status,all,ucla,no pulse,within_25ms,195,9257,9257,9257,1,195.0,9257.0,0.02106513989413417
+observed,-1,site+pulse_status,all,ucla,no pulse,within_50ms,294,9257,9257,9257,1,294.0,9257.0,0.031759749378848436
+observed,-1,site+pulse_status,all,ucla,no pulse,nonresponse,0,9257,9257,9257,1,0.0,9257.0,0.0
+observed,-1,site+pulse_status,all,ucla,pulse,below_floor,0,6030,6030,6030,1,0.0,6030.0,0.0
+observed,-1,site+pulse_status,all,ucla,pulse,exact_floor,0,6030,6030,6030,1,0.0,6030.0,0.0
+observed,-1,site+pulse_status,all,ucla,pulse,above_floor_to_310,94,6030,6030,6030,1,94.0,6030.0,0.015588723051409618
+observed,-1,site+pulse_status,all,ucla,pulse,310_to_325,41,6030,6030,6030,1,41.0,6030.0,0.0067993366500829185
+observed,-1,site+pulse_status,all,ucla,pulse,325_to_350,55,6030,6030,6030,1,55.0,6030.0,0.00912106135986733
+observed,-1,site+pulse_status,all,ucla,pulse,350_to_400,138,6030,6030,6030,1,138.0,6030.0,0.022885572139303482
+observed,-1,site+pulse_status,all,ucla,pulse,within_10ms,94,6030,6030,6030,1,94.0,6030.0,0.015588723051409618
+observed,-1,site+pulse_status,all,ucla,pulse,within_25ms,135,6030,6030,6030,1,135.0,6030.0,0.022388059701492536
+observed,-1,site+pulse_status,all,ucla,pulse,within_50ms,190,6030,6030,6030,1,190.0,6030.0,0.03150912106135987
+observed,-1,site+pulse_status,all,ucla,pulse,nonresponse,0,6030,6030,6030,1,0.0,6030.0,0.0
+observed,-1,site+pulse_status,all,uw,no pulse,below_floor,0,4757,4757,4757,1,0.0,4757.0,0.0
+observed,-1,site+pulse_status,all,uw,no pulse,exact_floor,0,4757,4757,4757,1,0.0,4757.0,0.0
+observed,-1,site+pulse_status,all,uw,no pulse,above_floor_to_310,25,4757,4757,4757,1,25.0,4757.0,0.0052554130754677315
+observed,-1,site+pulse_status,all,uw,no pulse,310_to_325,57,4757,4757,4757,1,57.0,4757.0,0.011982341812066429
+observed,-1,site+pulse_status,all,uw,no pulse,325_to_350,83,4757,4757,4757,1,83.0,4757.0,0.01744797141055287
+observed,-1,site+pulse_status,all,uw,no pulse,350_to_400,186,4757,4757,4757,1,186.0,4757.0,0.03910027328147993
+observed,-1,site+pulse_status,all,uw,no pulse,within_10ms,25,4757,4757,4757,1,25.0,4757.0,0.0052554130754677315
+observed,-1,site+pulse_status,all,uw,no pulse,within_25ms,82,4757,4757,4757,1,82.0,4757.0,0.01723775488753416
+observed,-1,site+pulse_status,all,uw,no pulse,within_50ms,165,4757,4757,4757,1,165.0,4757.0,0.03468572629808703
+observed,-1,site+pulse_status,all,uw,no pulse,nonresponse,0,4757,4757,4757,1,0.0,4757.0,0.0
+observed,-1,site+pulse_status,all,uw,pulse,below_floor,0,5449,5449,5449,1,0.0,5449.0,0.0
+observed,-1,site+pulse_status,all,uw,pulse,exact_floor,0,5449,5449,5449,1,0.0,5449.0,0.0
+observed,-1,site+pulse_status,all,uw,pulse,above_floor_to_310,39,5449,5449,5449,1,39.0,5449.0,0.007157276564507249
+observed,-1,site+pulse_status,all,uw,pulse,310_to_325,63,5449,5449,5449,1,63.0,5449.0,0.011561754450357864
+observed,-1,site+pulse_status,all,uw,pulse,325_to_350,111,5449,5449,5449,1,111.0,5449.0,0.020370710222059094
+observed,-1,site+pulse_status,all,uw,pulse,350_to_400,244,5449,5449,5449,1,244.0,5449.0,0.04477885850614792
+observed,-1,site+pulse_status,all,uw,pulse,within_10ms,39,5449,5449,5449,1,39.0,5449.0,0.007157276564507249
+observed,-1,site+pulse_status,all,uw,pulse,within_25ms,102,5449,5449,5449,1,102.0,5449.0,0.018719031014865113
+observed,-1,site+pulse_status,all,uw,pulse,within_50ms,213,5449,5449,5449,1,213.0,5449.0,0.03908974123692421
+observed,-1,site+pulse_status,all,uw,pulse,nonresponse,0,5449,5449,5449,1,0.0,5449.0,0.0
+observed,-1,mouse+pulse_status,DBM12,all,no pulse,below_floor,0,785,785,785,1,0.0,785.0,0.0
+observed,-1,mouse+pulse_status,DBM12,all,no pulse,exact_floor,0,785,785,785,1,0.0,785.0,0.0
+observed,-1,mouse+pulse_status,DBM12,all,no pulse,above_floor_to_310,5,785,785,785,1,5.0,785.0,0.006369426751592357
+observed,-1,mouse+pulse_status,DBM12,all,no pulse,310_to_325,13,785,785,785,1,13.0,785.0,0.016560509554140127
+observed,-1,mouse+pulse_status,DBM12,all,no pulse,325_to_350,18,785,785,785,1,18.0,785.0,0.022929936305732482
+observed,-1,mouse+pulse_status,DBM12,all,no pulse,350_to_400,47,785,785,785,1,47.0,785.0,0.05987261146496815
+observed,-1,mouse+pulse_status,DBM12,all,no pulse,within_10ms,5,785,785,785,1,5.0,785.0,0.006369426751592357
+observed,-1,mouse+pulse_status,DBM12,all,no pulse,within_25ms,18,785,785,785,1,18.0,785.0,0.022929936305732482
+observed,-1,mouse+pulse_status,DBM12,all,no pulse,within_50ms,36,785,785,785,1,36.0,785.0,0.045859872611464965
+observed,-1,mouse+pulse_status,DBM12,all,no pulse,nonresponse,0,785,785,785,1,0.0,785.0,0.0
+observed,-1,mouse+pulse_status,DBM12,all,pulse,below_floor,0,915,915,915,1,0.0,915.0,0.0
+observed,-1,mouse+pulse_status,DBM12,all,pulse,exact_floor,0,915,915,915,1,0.0,915.0,0.0
+observed,-1,mouse+pulse_status,DBM12,all,pulse,above_floor_to_310,10,915,915,915,1,10.0,915.0,0.01092896174863388
+observed,-1,mouse+pulse_status,DBM12,all,pulse,310_to_325,23,915,915,915,1,23.0,915.0,0.025136612021857924
+observed,-1,mouse+pulse_status,DBM12,all,pulse,325_to_350,32,915,915,915,1,32.0,915.0,0.034972677595628415
+observed,-1,mouse+pulse_status,DBM12,all,pulse,350_to_400,63,915,915,915,1,63.0,915.0,0.06885245901639345
+observed,-1,mouse+pulse_status,DBM12,all,pulse,within_10ms,10,915,915,915,1,10.0,915.0,0.01092896174863388
+observed,-1,mouse+pulse_status,DBM12,all,pulse,within_25ms,33,915,915,915,1,33.0,915.0,0.036065573770491806
+observed,-1,mouse+pulse_status,DBM12,all,pulse,within_50ms,65,915,915,915,1,65.0,915.0,0.07103825136612021
+observed,-1,mouse+pulse_status,DBM12,all,pulse,nonresponse,0,915,915,915,1,0.0,915.0,0.0
+observed,-1,mouse+pulse_status,DBM13,all,no pulse,below_floor,0,347,347,347,1,0.0,347.0,0.0
+observed,-1,mouse+pulse_status,DBM13,all,no pulse,exact_floor,0,347,347,347,1,0.0,347.0,0.0
+observed,-1,mouse+pulse_status,DBM13,all,no pulse,above_floor_to_310,0,347,347,347,1,0.0,347.0,0.0
+observed,-1,mouse+pulse_status,DBM13,all,no pulse,310_to_325,4,347,347,347,1,4.0,347.0,0.011527377521613832
+observed,-1,mouse+pulse_status,DBM13,all,no pulse,325_to_350,8,347,347,347,1,8.0,347.0,0.023054755043227664
+observed,-1,mouse+pulse_status,DBM13,all,no pulse,350_to_400,15,347,347,347,1,15.0,347.0,0.043227665706051875
+observed,-1,mouse+pulse_status,DBM13,all,no pulse,within_10ms,0,347,347,347,1,0.0,347.0,0.0
+observed,-1,mouse+pulse_status,DBM13,all,no pulse,within_25ms,4,347,347,347,1,4.0,347.0,0.011527377521613832
+observed,-1,mouse+pulse_status,DBM13,all,no pulse,within_50ms,12,347,347,347,1,12.0,347.0,0.0345821325648415
+observed,-1,mouse+pulse_status,DBM13,all,no pulse,nonresponse,0,347,347,347,1,0.0,347.0,0.0
+observed,-1,mouse+pulse_status,DBM13,all,pulse,below_floor,0,372,372,372,1,0.0,372.0,0.0
+observed,-1,mouse+pulse_status,DBM13,all,pulse,exact_floor,0,372,372,372,1,0.0,372.0,0.0
+observed,-1,mouse+pulse_status,DBM13,all,pulse,above_floor_to_310,2,372,372,372,1,2.0,372.0,0.005376344086021506
+observed,-1,mouse+pulse_status,DBM13,all,pulse,310_to_325,1,372,372,372,1,1.0,372.0,0.002688172043010753
+observed,-1,mouse+pulse_status,DBM13,all,pulse,325_to_350,9,372,372,372,1,9.0,372.0,0.024193548387096774
+observed,-1,mouse+pulse_status,DBM13,all,pulse,350_to_400,12,372,372,372,1,12.0,372.0,0.03225806451612903
+observed,-1,mouse+pulse_status,DBM13,all,pulse,within_10ms,2,372,372,372,1,2.0,372.0,0.005376344086021506
+observed,-1,mouse+pulse_status,DBM13,all,pulse,within_25ms,3,372,372,372,1,3.0,372.0,0.008064516129032258
+observed,-1,mouse+pulse_status,DBM13,all,pulse,within_50ms,12,372,372,372,1,12.0,372.0,0.03225806451612903
+observed,-1,mouse+pulse_status,DBM13,all,pulse,nonresponse,0,372,372,372,1,0.0,372.0,0.0
+observed,-1,mouse+pulse_status,DBM14,all,no pulse,below_floor,0,396,396,396,1,0.0,396.0,0.0
+observed,-1,mouse+pulse_status,DBM14,all,no pulse,exact_floor,0,396,396,396,1,0.0,396.0,0.0
+observed,-1,mouse+pulse_status,DBM14,all,no pulse,above_floor_to_310,2,396,396,396,1,2.0,396.0,0.005050505050505051
+observed,-1,mouse+pulse_status,DBM14,all,no pulse,310_to_325,9,396,396,396,1,9.0,396.0,0.022727272727272728
+observed,-1,mouse+pulse_status,DBM14,all,no pulse,325_to_350,8,396,396,396,1,8.0,396.0,0.020202020202020204
+observed,-1,mouse+pulse_status,DBM14,all,no pulse,350_to_400,18,396,396,396,1,18.0,396.0,0.045454545454545456
+observed,-1,mouse+pulse_status,DBM14,all,no pulse,within_10ms,2,396,396,396,1,2.0,396.0,0.005050505050505051
+observed,-1,mouse+pulse_status,DBM14,all,no pulse,within_25ms,11,396,396,396,1,11.0,396.0,0.027777777777777776
+observed,-1,mouse+pulse_status,DBM14,all,no pulse,within_50ms,19,396,396,396,1,19.0,396.0,0.047979797979797977
+observed,-1,mouse+pulse_status,DBM14,all,no pulse,nonresponse,0,396,396,396,1,0.0,396.0,0.0
+observed,-1,mouse+pulse_status,DBM14,all,pulse,below_floor,0,433,433,433,1,0.0,433.0,0.0
+observed,-1,mouse+pulse_status,DBM14,all,pulse,exact_floor,0,433,433,433,1,0.0,433.0,0.0
+observed,-1,mouse+pulse_status,DBM14,all,pulse,above_floor_to_310,3,433,433,433,1,3.0,433.0,0.006928406466512702
+observed,-1,mouse+pulse_status,DBM14,all,pulse,310_to_325,6,433,433,433,1,6.0,433.0,0.013856812933025405
+observed,-1,mouse+pulse_status,DBM14,all,pulse,325_to_350,7,433,433,433,1,7.0,433.0,0.016166281755196306
+observed,-1,mouse+pulse_status,DBM14,all,pulse,350_to_400,24,433,433,433,1,24.0,433.0,0.05542725173210162
+observed,-1,mouse+pulse_status,DBM14,all,pulse,within_10ms,3,433,433,433,1,3.0,433.0,0.006928406466512702
+observed,-1,mouse+pulse_status,DBM14,all,pulse,within_25ms,9,433,433,433,1,9.0,433.0,0.020785219399538105
+observed,-1,mouse+pulse_status,DBM14,all,pulse,within_50ms,16,433,433,433,1,16.0,433.0,0.03695150115473441
+observed,-1,mouse+pulse_status,DBM14,all,pulse,nonresponse,0,433,433,433,1,0.0,433.0,0.0
+observed,-1,mouse+pulse_status,DBM15,all,no pulse,below_floor,0,514,514,514,1,0.0,514.0,0.0
+observed,-1,mouse+pulse_status,DBM15,all,no pulse,exact_floor,0,514,514,514,1,0.0,514.0,0.0
+observed,-1,mouse+pulse_status,DBM15,all,no pulse,above_floor_to_310,2,514,514,514,1,2.0,514.0,0.0038910505836575876
+observed,-1,mouse+pulse_status,DBM15,all,no pulse,310_to_325,5,514,514,514,1,5.0,514.0,0.009727626459143969
+observed,-1,mouse+pulse_status,DBM15,all,no pulse,325_to_350,5,514,514,514,1,5.0,514.0,0.009727626459143969
+observed,-1,mouse+pulse_status,DBM15,all,no pulse,350_to_400,8,514,514,514,1,8.0,514.0,0.01556420233463035
+observed,-1,mouse+pulse_status,DBM15,all,no pulse,within_10ms,2,514,514,514,1,2.0,514.0,0.0038910505836575876
+observed,-1,mouse+pulse_status,DBM15,all,no pulse,within_25ms,7,514,514,514,1,7.0,514.0,0.013618677042801557
+observed,-1,mouse+pulse_status,DBM15,all,no pulse,within_50ms,12,514,514,514,1,12.0,514.0,0.023346303501945526
+observed,-1,mouse+pulse_status,DBM15,all,no pulse,nonresponse,0,514,514,514,1,0.0,514.0,0.0
+observed,-1,mouse+pulse_status,DBM15,all,pulse,below_floor,0,581,581,581,1,0.0,581.0,0.0
+observed,-1,mouse+pulse_status,DBM15,all,pulse,exact_floor,0,581,581,581,1,0.0,581.0,0.0
+observed,-1,mouse+pulse_status,DBM15,all,pulse,above_floor_to_310,1,581,581,581,1,1.0,581.0,0.0017211703958691911
+observed,-1,mouse+pulse_status,DBM15,all,pulse,310_to_325,5,581,581,581,1,5.0,581.0,0.008605851979345954
+observed,-1,mouse+pulse_status,DBM15,all,pulse,325_to_350,6,581,581,581,1,6.0,581.0,0.010327022375215147
+observed,-1,mouse+pulse_status,DBM15,all,pulse,350_to_400,17,581,581,581,1,17.0,581.0,0.029259896729776247
+observed,-1,mouse+pulse_status,DBM15,all,pulse,within_10ms,1,581,581,581,1,1.0,581.0,0.0017211703958691911
+observed,-1,mouse+pulse_status,DBM15,all,pulse,within_25ms,6,581,581,581,1,6.0,581.0,0.010327022375215147
+observed,-1,mouse+pulse_status,DBM15,all,pulse,within_50ms,12,581,581,581,1,12.0,581.0,0.020654044750430294
+observed,-1,mouse+pulse_status,DBM15,all,pulse,nonresponse,0,581,581,581,1,0.0,581.0,0.0
+observed,-1,mouse+pulse_status,DBM5,all,no pulse,below_floor,0,1213,1213,1213,1,0.0,1213.0,0.0
+observed,-1,mouse+pulse_status,DBM5,all,no pulse,exact_floor,0,1213,1213,1213,1,0.0,1213.0,0.0
+observed,-1,mouse+pulse_status,DBM5,all,no pulse,above_floor_to_310,6,1213,1213,1213,1,6.0,1213.0,0.00494641384995878
+observed,-1,mouse+pulse_status,DBM5,all,no pulse,310_to_325,13,1213,1213,1213,1,13.0,1213.0,0.010717230008244023
+observed,-1,mouse+pulse_status,DBM5,all,no pulse,325_to_350,23,1213,1213,1213,1,23.0,1213.0,0.018961253091508656
+observed,-1,mouse+pulse_status,DBM5,all,no pulse,350_to_400,47,1213,1213,1213,1,47.0,1213.0,0.038746908491343775
+observed,-1,mouse+pulse_status,DBM5,all,no pulse,within_10ms,6,1213,1213,1213,1,6.0,1213.0,0.00494641384995878
+observed,-1,mouse+pulse_status,DBM5,all,no pulse,within_25ms,19,1213,1213,1213,1,19.0,1213.0,0.015663643858202802
+observed,-1,mouse+pulse_status,DBM5,all,no pulse,within_50ms,42,1213,1213,1213,1,42.0,1213.0,0.03462489694971146
+observed,-1,mouse+pulse_status,DBM5,all,no pulse,nonresponse,0,1213,1213,1213,1,0.0,1213.0,0.0
+observed,-1,mouse+pulse_status,DBM5,all,pulse,below_floor,0,1433,1433,1433,1,0.0,1433.0,0.0
+observed,-1,mouse+pulse_status,DBM5,all,pulse,exact_floor,0,1433,1433,1433,1,0.0,1433.0,0.0
+observed,-1,mouse+pulse_status,DBM5,all,pulse,above_floor_to_310,14,1433,1433,1433,1,14.0,1433.0,0.009769713886950453
+observed,-1,mouse+pulse_status,DBM5,all,pulse,310_to_325,18,1433,1433,1433,1,18.0,1433.0,0.01256106071179344
+observed,-1,mouse+pulse_status,DBM5,all,pulse,325_to_350,27,1433,1433,1433,1,27.0,1433.0,0.01884159106769016
+observed,-1,mouse+pulse_status,DBM5,all,pulse,350_to_400,72,1433,1433,1433,1,72.0,1433.0,0.05024424284717376
+observed,-1,mouse+pulse_status,DBM5,all,pulse,within_10ms,14,1433,1433,1433,1,14.0,1433.0,0.009769713886950453
+observed,-1,mouse+pulse_status,DBM5,all,pulse,within_25ms,32,1433,1433,1433,1,32.0,1433.0,0.022330774598743892
+observed,-1,mouse+pulse_status,DBM5,all,pulse,within_50ms,59,1433,1433,1433,1,59.0,1433.0,0.041172365666434056
+observed,-1,mouse+pulse_status,DBM5,all,pulse,nonresponse,0,1433,1433,1433,1,0.0,1433.0,0.0
+observed,-1,mouse+pulse_status,DBM6,all,no pulse,below_floor,0,1502,1502,1502,1,0.0,1502.0,0.0
+observed,-1,mouse+pulse_status,DBM6,all,no pulse,exact_floor,0,1502,1502,1502,1,0.0,1502.0,0.0
+observed,-1,mouse+pulse_status,DBM6,all,no pulse,above_floor_to_310,10,1502,1502,1502,1,10.0,1502.0,0.006657789613848202
+observed,-1,mouse+pulse_status,DBM6,all,no pulse,310_to_325,13,1502,1502,1502,1,13.0,1502.0,0.008655126498002663
+observed,-1,mouse+pulse_status,DBM6,all,no pulse,325_to_350,21,1502,1502,1502,1,21.0,1502.0,0.013981358189081226
+observed,-1,mouse+pulse_status,DBM6,all,no pulse,350_to_400,51,1502,1502,1502,1,51.0,1502.0,0.03395472703062583
+observed,-1,mouse+pulse_status,DBM6,all,no pulse,within_10ms,10,1502,1502,1502,1,10.0,1502.0,0.006657789613848202
+observed,-1,mouse+pulse_status,DBM6,all,no pulse,within_25ms,23,1502,1502,1502,1,23.0,1502.0,0.015312916111850865
+observed,-1,mouse+pulse_status,DBM6,all,no pulse,within_50ms,44,1502,1502,1502,1,44.0,1502.0,0.02929427430093209
+observed,-1,mouse+pulse_status,DBM6,all,no pulse,nonresponse,0,1502,1502,1502,1,0.0,1502.0,0.0
+observed,-1,mouse+pulse_status,DBM6,all,pulse,below_floor,0,1715,1715,1715,1,0.0,1715.0,0.0
+observed,-1,mouse+pulse_status,DBM6,all,pulse,exact_floor,0,1715,1715,1715,1,0.0,1715.0,0.0
+observed,-1,mouse+pulse_status,DBM6,all,pulse,above_floor_to_310,9,1715,1715,1715,1,9.0,1715.0,0.0052478134110787176
+observed,-1,mouse+pulse_status,DBM6,all,pulse,310_to_325,10,1715,1715,1715,1,10.0,1715.0,0.0058309037900874635
+observed,-1,mouse+pulse_status,DBM6,all,pulse,325_to_350,30,1715,1715,1715,1,30.0,1715.0,0.01749271137026239
+observed,-1,mouse+pulse_status,DBM6,all,pulse,350_to_400,56,1715,1715,1715,1,56.0,1715.0,0.0326530612244898
+observed,-1,mouse+pulse_status,DBM6,all,pulse,within_10ms,9,1715,1715,1715,1,9.0,1715.0,0.0052478134110787176
+observed,-1,mouse+pulse_status,DBM6,all,pulse,within_25ms,19,1715,1715,1715,1,19.0,1715.0,0.011078717201166181
+observed,-1,mouse+pulse_status,DBM6,all,pulse,within_50ms,49,1715,1715,1715,1,49.0,1715.0,0.02857142857142857
+observed,-1,mouse+pulse_status,DBM6,all,pulse,nonresponse,0,1715,1715,1715,1,0.0,1715.0,0.0
+observed,-1,mouse+pulse_status,PSUIM10,all,no pulse,below_floor,0,259,259,259,1,0.0,259.0,0.0
+observed,-1,mouse+pulse_status,PSUIM10,all,no pulse,exact_floor,0,259,259,259,1,0.0,259.0,0.0
+observed,-1,mouse+pulse_status,PSUIM10,all,no pulse,above_floor_to_310,2,259,259,259,1,2.0,259.0,0.007722007722007722
+observed,-1,mouse+pulse_status,PSUIM10,all,no pulse,310_to_325,0,259,259,259,1,0.0,259.0,0.0
+observed,-1,mouse+pulse_status,PSUIM10,all,no pulse,325_to_350,0,259,259,259,1,0.0,259.0,0.0
+observed,-1,mouse+pulse_status,PSUIM10,all,no pulse,350_to_400,4,259,259,259,1,4.0,259.0,0.015444015444015444
+observed,-1,mouse+pulse_status,PSUIM10,all,no pulse,within_10ms,2,259,259,259,1,2.0,259.0,0.007722007722007722
+observed,-1,mouse+pulse_status,PSUIM10,all,no pulse,within_25ms,2,259,259,259,1,2.0,259.0,0.007722007722007722
+observed,-1,mouse+pulse_status,PSUIM10,all,no pulse,within_50ms,2,259,259,259,1,2.0,259.0,0.007722007722007722
+observed,-1,mouse+pulse_status,PSUIM10,all,no pulse,nonresponse,0,259,259,259,1,0.0,259.0,0.0
+observed,-1,mouse+pulse_status,PSUIM10,all,pulse,below_floor,0,166,166,166,1,0.0,166.0,0.0
+observed,-1,mouse+pulse_status,PSUIM10,all,pulse,exact_floor,0,166,166,166,1,0.0,166.0,0.0
+observed,-1,mouse+pulse_status,PSUIM10,all,pulse,above_floor_to_310,0,166,166,166,1,0.0,166.0,0.0
+observed,-1,mouse+pulse_status,PSUIM10,all,pulse,310_to_325,2,166,166,166,1,2.0,166.0,0.012048192771084338
+observed,-1,mouse+pulse_status,PSUIM10,all,pulse,325_to_350,1,166,166,166,1,1.0,166.0,0.006024096385542169
+observed,-1,mouse+pulse_status,PSUIM10,all,pulse,350_to_400,1,166,166,166,1,1.0,166.0,0.006024096385542169
+observed,-1,mouse+pulse_status,PSUIM10,all,pulse,within_10ms,0,166,166,166,1,0.0,166.0,0.0
+observed,-1,mouse+pulse_status,PSUIM10,all,pulse,within_25ms,2,166,166,166,1,2.0,166.0,0.012048192771084338
+observed,-1,mouse+pulse_status,PSUIM10,all,pulse,within_50ms,3,166,166,166,1,3.0,166.0,0.018072289156626505
+observed,-1,mouse+pulse_status,PSUIM10,all,pulse,nonresponse,0,166,166,166,1,0.0,166.0,0.0
+observed,-1,mouse+pulse_status,PSUIM5,all,no pulse,below_floor,0,1337,1337,1337,1,0.0,1337.0,0.0
+observed,-1,mouse+pulse_status,PSUIM5,all,no pulse,exact_floor,0,1337,1337,1337,1,0.0,1337.0,0.0
+observed,-1,mouse+pulse_status,PSUIM5,all,no pulse,above_floor_to_310,13,1337,1337,1337,1,13.0,1337.0,0.009723261032161555
+observed,-1,mouse+pulse_status,PSUIM5,all,no pulse,310_to_325,4,1337,1337,1337,1,4.0,1337.0,0.0029917726252804786
+observed,-1,mouse+pulse_status,PSUIM5,all,no pulse,325_to_350,8,1337,1337,1337,1,8.0,1337.0,0.005983545250560957
+observed,-1,mouse+pulse_status,PSUIM5,all,no pulse,350_to_400,20,1337,1337,1337,1,20.0,1337.0,0.014958863126402393
+observed,-1,mouse+pulse_status,PSUIM5,all,no pulse,within_10ms,13,1337,1337,1337,1,13.0,1337.0,0.009723261032161555
+observed,-1,mouse+pulse_status,PSUIM5,all,no pulse,within_25ms,17,1337,1337,1337,1,17.0,1337.0,0.012715033657442034
+observed,-1,mouse+pulse_status,PSUIM5,all,no pulse,within_50ms,25,1337,1337,1337,1,25.0,1337.0,0.018698578908002993
+observed,-1,mouse+pulse_status,PSUIM5,all,no pulse,nonresponse,0,1337,1337,1337,1,0.0,1337.0,0.0
+observed,-1,mouse+pulse_status,PSUIM5,all,pulse,below_floor,0,847,847,847,1,0.0,847.0,0.0
+observed,-1,mouse+pulse_status,PSUIM5,all,pulse,exact_floor,0,847,847,847,1,0.0,847.0,0.0
+observed,-1,mouse+pulse_status,PSUIM5,all,pulse,above_floor_to_310,7,847,847,847,1,7.0,847.0,0.008264462809917356
+observed,-1,mouse+pulse_status,PSUIM5,all,pulse,310_to_325,4,847,847,847,1,4.0,847.0,0.004722550177095631
+observed,-1,mouse+pulse_status,PSUIM5,all,pulse,325_to_350,2,847,847,847,1,2.0,847.0,0.0023612750885478157
+observed,-1,mouse+pulse_status,PSUIM5,all,pulse,350_to_400,16,847,847,847,1,16.0,847.0,0.018890200708382526
+observed,-1,mouse+pulse_status,PSUIM5,all,pulse,within_10ms,7,847,847,847,1,7.0,847.0,0.008264462809917356
+observed,-1,mouse+pulse_status,PSUIM5,all,pulse,within_25ms,11,847,847,847,1,11.0,847.0,0.012987012987012988
+observed,-1,mouse+pulse_status,PSUIM5,all,pulse,within_50ms,13,847,847,847,1,13.0,847.0,0.015348288075560802
+observed,-1,mouse+pulse_status,PSUIM5,all,pulse,nonresponse,0,847,847,847,1,0.0,847.0,0.0
+observed,-1,mouse+pulse_status,PSUIM6,all,no pulse,below_floor,0,3566,3566,3566,1,0.0,3566.0,0.0
+observed,-1,mouse+pulse_status,PSUIM6,all,no pulse,exact_floor,0,3566,3566,3566,1,0.0,3566.0,0.0
+observed,-1,mouse+pulse_status,PSUIM6,all,no pulse,above_floor_to_310,30,3566,3566,3566,1,30.0,3566.0,0.008412787436904094
+observed,-1,mouse+pulse_status,PSUIM6,all,no pulse,310_to_325,11,3566,3566,3566,1,11.0,3566.0,0.0030846887268648347
+observed,-1,mouse+pulse_status,PSUIM6,all,no pulse,325_to_350,24,3566,3566,3566,1,24.0,3566.0,0.006730229949523275
+observed,-1,mouse+pulse_status,PSUIM6,all,no pulse,350_to_400,44,3566,3566,3566,1,44.0,3566.0,0.012338754907459339
+observed,-1,mouse+pulse_status,PSUIM6,all,no pulse,within_10ms,30,3566,3566,3566,1,30.0,3566.0,0.008412787436904094
+observed,-1,mouse+pulse_status,PSUIM6,all,no pulse,within_25ms,41,3566,3566,3566,1,41.0,3566.0,0.011497476163768929
+observed,-1,mouse+pulse_status,PSUIM6,all,no pulse,within_50ms,65,3566,3566,3566,1,65.0,3566.0,0.018227706113292205
+observed,-1,mouse+pulse_status,PSUIM6,all,no pulse,nonresponse,0,3566,3566,3566,1,0.0,3566.0,0.0
+observed,-1,mouse+pulse_status,PSUIM6,all,pulse,below_floor,0,2277,2277,2277,1,0.0,2277.0,0.0
+observed,-1,mouse+pulse_status,PSUIM6,all,pulse,exact_floor,0,2277,2277,2277,1,0.0,2277.0,0.0
+observed,-1,mouse+pulse_status,PSUIM6,all,pulse,above_floor_to_310,27,2277,2277,2277,1,27.0,2277.0,0.011857707509881422
+observed,-1,mouse+pulse_status,PSUIM6,all,pulse,310_to_325,7,2277,2277,2277,1,7.0,2277.0,0.0030742204655248135
+observed,-1,mouse+pulse_status,PSUIM6,all,pulse,325_to_350,11,2277,2277,2277,1,11.0,2277.0,0.004830917874396135
+observed,-1,mouse+pulse_status,PSUIM6,all,pulse,350_to_400,26,2277,2277,2277,1,26.0,2277.0,0.011418533157663592
+observed,-1,mouse+pulse_status,PSUIM6,all,pulse,within_10ms,27,2277,2277,2277,1,27.0,2277.0,0.011857707509881422
+observed,-1,mouse+pulse_status,PSUIM6,all,pulse,within_25ms,34,2277,2277,2277,1,34.0,2277.0,0.014931927975406236
+observed,-1,mouse+pulse_status,PSUIM6,all,pulse,within_50ms,45,2277,2277,2277,1,45.0,2277.0,0.019762845849802372
+observed,-1,mouse+pulse_status,PSUIM6,all,pulse,nonresponse,0,2277,2277,2277,1,0.0,2277.0,0.0
+observed,-1,mouse+pulse_status,PSUIM7,all,no pulse,below_floor,0,4095,4095,4095,1,0.0,4095.0,0.0
+observed,-1,mouse+pulse_status,PSUIM7,all,no pulse,exact_floor,0,4095,4095,4095,1,0.0,4095.0,0.0
+observed,-1,mouse+pulse_status,PSUIM7,all,no pulse,above_floor_to_310,98,4095,4095,4095,1,98.0,4095.0,0.023931623931623933
+observed,-1,mouse+pulse_status,PSUIM7,all,no pulse,310_to_325,37,4095,4095,4095,1,37.0,4095.0,0.009035409035409036
+observed,-1,mouse+pulse_status,PSUIM7,all,no pulse,325_to_350,67,4095,4095,4095,1,67.0,4095.0,0.016361416361416362
+observed,-1,mouse+pulse_status,PSUIM7,all,no pulse,350_to_400,146,4095,4095,4095,1,146.0,4095.0,0.03565323565323565
+observed,-1,mouse+pulse_status,PSUIM7,all,no pulse,within_10ms,98,4095,4095,4095,1,98.0,4095.0,0.023931623931623933
+observed,-1,mouse+pulse_status,PSUIM7,all,no pulse,within_25ms,135,4095,4095,4095,1,135.0,4095.0,0.03296703296703297
+observed,-1,mouse+pulse_status,PSUIM7,all,no pulse,within_50ms,202,4095,4095,4095,1,202.0,4095.0,0.04932844932844933
+observed,-1,mouse+pulse_status,PSUIM7,all,no pulse,nonresponse,0,4095,4095,4095,1,0.0,4095.0,0.0
+observed,-1,mouse+pulse_status,PSUIM7,all,pulse,below_floor,0,2740,2740,2740,1,0.0,2740.0,0.0
+observed,-1,mouse+pulse_status,PSUIM7,all,pulse,exact_floor,0,2740,2740,2740,1,0.0,2740.0,0.0
+observed,-1,mouse+pulse_status,PSUIM7,all,pulse,above_floor_to_310,60,2740,2740,2740,1,60.0,2740.0,0.021897810218978103
+observed,-1,mouse+pulse_status,PSUIM7,all,pulse,310_to_325,28,2740,2740,2740,1,28.0,2740.0,0.010218978102189781
+observed,-1,mouse+pulse_status,PSUIM7,all,pulse,325_to_350,41,2740,2740,2740,1,41.0,2740.0,0.014963503649635036
+observed,-1,mouse+pulse_status,PSUIM7,all,pulse,350_to_400,95,2740,2740,2740,1,95.0,2740.0,0.03467153284671533
+observed,-1,mouse+pulse_status,PSUIM7,all,pulse,within_10ms,60,2740,2740,2740,1,60.0,2740.0,0.021897810218978103
+observed,-1,mouse+pulse_status,PSUIM7,all,pulse,within_25ms,88,2740,2740,2740,1,88.0,2740.0,0.032116788321167884
+observed,-1,mouse+pulse_status,PSUIM7,all,pulse,within_50ms,129,2740,2740,2740,1,129.0,2740.0,0.04708029197080292
+observed,-1,mouse+pulse_status,PSUIM7,all,pulse,nonresponse,0,2740,2740,2740,1,0.0,2740.0,0.0
+simulation,0,overall,all,all,all,below_floor,0,655100,655100,764790,30,0.0,21836.666666666668,0.0
+simulation,0,overall,all,all,all,exact_floor,27,655100,655100,764790,30,0.9,21836.666666666668,4.121508166692108e-05
+simulation,0,overall,all,all,all,above_floor_to_310,5598,655100,655100,764790,30,186.6,21836.666666666668,0.008545260265608303
+simulation,0,overall,all,all,all,310_to_325,8089,655100,655100,764790,30,269.6333333333333,21836.666666666668,0.012347733170508319
+simulation,0,overall,all,all,all,325_to_350,12409,655100,655100,764790,30,413.6333333333333,21836.666666666668,0.01894214623721569
+simulation,0,overall,all,all,all,350_to_400,22075,655100,655100,764790,30,735.8333333333334,21836.666666666668,0.03369714547397344
+simulation,0,overall,all,all,all,within_10ms,5625,655100,655100,764790,30,187.5,21836.666666666668,0.008586475347275226
+simulation,0,overall,all,all,all,within_25ms,13714,655100,655100,764790,30,457.1333333333333,21836.666666666668,0.020934208517783544
+simulation,0,overall,all,all,all,within_50ms,26123,655100,655100,764790,30,870.7666666666667,21836.666666666668,0.03987635475499924
+simulation,0,overall,all,all,all,moved_to_floor,27,655100,655100,764790,30,0.9,21836.666666666668,4.121508166692108e-05
+simulation,0,overall,all,all,all,nonresponse,109690,764790,655100,764790,30,3656.3333333333335,21836.666666666668,0.14342499248159626
+simulation,0,mouse,DBM12,all,all,below_floor,0,45438,45438,51000,30,0.0,1514.6,0.0
+simulation,0,mouse,DBM12,all,all,exact_floor,27,45438,45438,51000,30,0.9,1514.6,0.0005942162947312822
+simulation,0,mouse,DBM12,all,all,above_floor_to_310,599,45438,45438,51000,30,19.966666666666665,1514.6,0.013182798538668074
+simulation,0,mouse,DBM12,all,all,310_to_325,1062,45438,45438,51000,30,35.4,1514.6,0.023372507592763766
+simulation,0,mouse,DBM12,all,all,325_to_350,1536,45438,45438,51000,30,51.2,1514.6,0.03380430476693516
+simulation,0,mouse,DBM12,all,all,350_to_400,3178,45438,45438,51000,30,105.93333333333334,1514.6,0.0699414586909635
+simulation,0,mouse,DBM12,all,all,within_10ms,626,45438,45438,51000,30,20.866666666666667,1514.6,0.013777014833399357
+simulation,0,mouse,DBM12,all,all,within_25ms,1688,45438,45438,51000,30,56.266666666666666,1514.6,0.03714952242616312
+simulation,0,mouse,DBM12,all,all,within_50ms,3224,45438,45438,51000,30,107.46666666666667,1514.6,0.07095382719309828
+simulation,0,mouse,DBM12,all,all,moved_to_floor,27,45438,45438,51000,30,0.9,1514.6,0.0005942162947312822
+simulation,0,mouse,DBM12,all,all,nonresponse,5562,51000,45438,51000,30,185.4,1514.6,0.10905882352941176
+simulation,0,mouse,DBM13,all,all,below_floor,0,20302,20302,21570,30,0.0,676.7333333333333,0.0
+simulation,0,mouse,DBM13,all,all,exact_floor,0,20302,20302,21570,30,0.0,676.7333333333333,0.0
+simulation,0,mouse,DBM13,all,all,above_floor_to_310,270,20302,20302,21570,30,9.0,676.7333333333333,0.013299182346566841
+simulation,0,mouse,DBM13,all,all,310_to_325,395,20302,20302,21570,30,13.166666666666666,676.7333333333333,0.019456211210718156
+simulation,0,mouse,DBM13,all,all,325_to_350,547,20302,20302,21570,30,18.233333333333334,676.7333333333333,0.026943158309526156
+simulation,0,mouse,DBM13,all,all,350_to_400,947,20302,20302,21570,30,31.566666666666666,676.7333333333333,0.046645650674810364
+simulation,0,mouse,DBM13,all,all,within_10ms,270,20302,20302,21570,30,9.0,676.7333333333333,0.013299182346566841
+simulation,0,mouse,DBM13,all,all,within_25ms,665,20302,20302,21570,30,22.166666666666668,676.7333333333333,0.032755393557285
+simulation,0,mouse,DBM13,all,all,within_50ms,1212,20302,20302,21570,30,40.4,676.7333333333333,0.05969855186681115
+simulation,0,mouse,DBM13,all,all,moved_to_floor,0,20302,20302,21570,30,0.0,676.7333333333333,0.0
+simulation,0,mouse,DBM13,all,all,nonresponse,1268,21570,20302,21570,30,42.266666666666666,676.7333333333333,0.05878535002318034
+simulation,0,mouse,DBM14,all,all,below_floor,0,17645,17645,24870,30,0.0,588.1666666666666,0.0
+simulation,0,mouse,DBM14,all,all,exact_floor,0,17645,17645,24870,30,0.0,588.1666666666666,0.0
+simulation,0,mouse,DBM14,all,all,above_floor_to_310,263,17645,17645,24870,30,8.766666666666667,588.1666666666666,0.01490507225843015
+simulation,0,mouse,DBM14,all,all,310_to_325,362,17645,17645,24870,30,12.066666666666666,588.1666666666666,0.020515726834797392
+simulation,0,mouse,DBM14,all,all,325_to_350,519,17645,17645,24870,30,17.3,588.1666666666666,0.029413431567016153
+simulation,0,mouse,DBM14,all,all,350_to_400,883,17645,17645,24870,30,29.433333333333334,588.1666666666666,0.050042504958911875
+simulation,0,mouse,DBM14,all,all,within_10ms,263,17645,17645,24870,30,8.766666666666667,588.1666666666666,0.01490507225843015
+simulation,0,mouse,DBM14,all,all,within_25ms,625,17645,17645,24870,30,20.833333333333332,588.1666666666666,0.03542079909322755
+simulation,0,mouse,DBM14,all,all,within_50ms,1144,17645,17645,24870,30,38.13333333333333,588.1666666666666,0.0648342306602437
+simulation,0,mouse,DBM14,all,all,moved_to_floor,0,17645,17645,24870,30,0.0,588.1666666666666,0.0
+simulation,0,mouse,DBM14,all,all,nonresponse,7225,24870,17645,24870,30,240.83333333333334,588.1666666666666,0.2905106554081222
+simulation,0,mouse,DBM15,all,all,below_floor,0,29095,29095,32850,30,0.0,969.8333333333334,0.0
+simulation,0,mouse,DBM15,all,all,exact_floor,0,29095,29095,32850,30,0.0,969.8333333333334,0.0
+simulation,0,mouse,DBM15,all,all,above_floor_to_310,202,29095,29095,32850,30,6.733333333333333,969.8333333333334,0.006942773672452311
+simulation,0,mouse,DBM15,all,all,310_to_325,306,29095,29095,32850,30,10.2,969.8333333333334,0.010517271008764392
+simulation,0,mouse,DBM15,all,all,325_to_350,492,29095,29095,32850,30,16.4,969.8333333333334,0.01691012201409177
+simulation,0,mouse,DBM15,all,all,350_to_400,771,29095,29095,32850,30,25.7,969.8333333333334,0.026499398522082832
+simulation,0,mouse,DBM15,all,all,within_10ms,202,29095,29095,32850,30,6.733333333333333,969.8333333333334,0.006942773672452311
+simulation,0,mouse,DBM15,all,all,within_25ms,508,29095,29095,32850,30,16.933333333333334,969.8333333333334,0.017460044681216706
+simulation,0,mouse,DBM15,all,all,within_50ms,1000,29095,29095,32850,30,33.333333333333336,969.8333333333334,0.03437016669530847
+simulation,0,mouse,DBM15,all,all,moved_to_floor,0,29095,29095,32850,30,0.0,969.8333333333334,0.0
+simulation,0,mouse,DBM15,all,all,nonresponse,3755,32850,29095,32850,30,125.16666666666667,969.8333333333334,0.11430745814307458
+simulation,0,mouse,DBM5,all,all,below_floor,0,62215,62215,79380,30,0.0,2073.8333333333335,0.0
+simulation,0,mouse,DBM5,all,all,exact_floor,0,62215,62215,79380,30,0.0,2073.8333333333335,0.0
+simulation,0,mouse,DBM5,all,all,above_floor_to_310,761,62215,62215,79380,30,25.366666666666667,2073.8333333333335,0.012231776902676203
+simulation,0,mouse,DBM5,all,all,310_to_325,945,62215,62215,79380,30,31.5,2073.8333333333335,0.015189263039459937
+simulation,0,mouse,DBM5,all,all,325_to_350,1573,62215,62215,79380,30,52.43333333333333,2073.8333333333335,0.025283291810656593
+simulation,0,mouse,DBM5,all,all,350_to_400,2689,62215,62215,79380,30,89.63333333333334,2073.8333333333335,0.043221088162018806
+simulation,0,mouse,DBM5,all,all,within_10ms,761,62215,62215,79380,30,25.366666666666667,2073.8333333333335,0.012231776902676203
+simulation,0,mouse,DBM5,all,all,within_25ms,1706,62215,62215,79380,30,56.86666666666667,2073.8333333333335,0.02742103994213614
+simulation,0,mouse,DBM5,all,all,within_50ms,3279,62215,62215,79380,30,109.3,2073.8333333333335,0.05270433175279274
+simulation,0,mouse,DBM5,all,all,moved_to_floor,0,62215,62215,79380,30,0.0,2073.8333333333335,0.0
+simulation,0,mouse,DBM5,all,all,nonresponse,17165,79380,62215,79380,30,572.1666666666666,2073.8333333333335,0.21623834719072815
+simulation,0,mouse,DBM6,all,all,below_floor,0,69979,69979,96510,30,0.0,2332.633333333333,0.0
+simulation,0,mouse,DBM6,all,all,exact_floor,0,69979,69979,96510,30,0.0,2332.633333333333,0.0
+simulation,0,mouse,DBM6,all,all,above_floor_to_310,602,69979,69979,96510,30,20.066666666666666,2332.633333333333,0.008602580774232269
+simulation,0,mouse,DBM6,all,all,310_to_325,872,69979,69979,96510,30,29.066666666666666,2332.633333333333,0.0124608811214793
+simulation,0,mouse,DBM6,all,all,325_to_350,1253,69979,69979,96510,30,41.766666666666666,2332.633333333333,0.017905371611483444
+simulation,0,mouse,DBM6,all,all,350_to_400,2311,69979,69979,96510,30,77.03333333333333,2332.633333333333,0.03302419297217737
+simulation,0,mouse,DBM6,all,all,within_10ms,602,69979,69979,96510,30,20.066666666666666,2332.633333333333,0.008602580774232269
+simulation,0,mouse,DBM6,all,all,within_25ms,1474,69979,69979,96510,30,49.13333333333333,2332.633333333333,0.02106346189571157
+simulation,0,mouse,DBM6,all,all,within_50ms,2727,69979,69979,96510,30,90.9,2332.633333333333,0.038968833507195016
+simulation,0,mouse,DBM6,all,all,moved_to_floor,0,69979,69979,96510,30,0.0,2332.633333333333,0.0
+simulation,0,mouse,DBM6,all,all,nonresponse,26531,96510,69979,96510,30,884.3666666666667,2332.633333333333,0.27490415500984355
+simulation,0,mouse,PSUIM10,all,all,below_floor,0,11762,11762,12750,30,0.0,392.06666666666666,0.0
+simulation,0,mouse,PSUIM10,all,all,exact_floor,0,11762,11762,12750,30,0.0,392.06666666666666,0.0
+simulation,0,mouse,PSUIM10,all,all,above_floor_to_310,51,11762,11762,12750,30,1.7,392.06666666666666,0.004335997279374256
+simulation,0,mouse,PSUIM10,all,all,310_to_325,82,11762,11762,12750,30,2.7333333333333334,392.06666666666666,0.006971603468797823
+simulation,0,mouse,PSUIM10,all,all,325_to_350,119,11762,11762,12750,30,3.966666666666667,392.06666666666666,0.010117326985206598
+simulation,0,mouse,PSUIM10,all,all,350_to_400,176,11762,11762,12750,30,5.866666666666666,392.06666666666666,0.014963441591566061
+simulation,0,mouse,PSUIM10,all,all,within_10ms,51,11762,11762,12750,30,1.7,392.06666666666666,0.004335997279374256
+simulation,0,mouse,PSUIM10,all,all,within_25ms,133,11762,11762,12750,30,4.433333333333334,392.06666666666666,0.011307600748172079
+simulation,0,mouse,PSUIM10,all,all,within_50ms,252,11762,11762,12750,30,8.4,392.06666666666666,0.021424927733378677
+simulation,0,mouse,PSUIM10,all,all,moved_to_floor,0,11762,11762,12750,30,0.0,392.06666666666666,0.0
+simulation,0,mouse,PSUIM10,all,all,nonresponse,988,12750,11762,12750,30,32.93333333333333,392.06666666666666,0.07749019607843137
+simulation,0,mouse,PSUIM5,all,all,below_floor,0,57429,57429,65520,30,0.0,1914.3,0.0
+simulation,0,mouse,PSUIM5,all,all,exact_floor,0,57429,57429,65520,30,0.0,1914.3,0.0
+simulation,0,mouse,PSUIM5,all,all,above_floor_to_310,292,57429,57429,65520,30,9.733333333333333,1914.3,0.005084539170105696
+simulation,0,mouse,PSUIM5,all,all,310_to_325,380,57429,57429,65520,30,12.666666666666666,1914.3,0.006616866043288234
+simulation,0,mouse,PSUIM5,all,all,325_to_350,641,57429,57429,65520,30,21.366666666666667,1914.3,0.011161608246704627
+simulation,0,mouse,PSUIM5,all,all,350_to_400,978,57429,57429,65520,30,32.6,1914.3,0.017029723658778667
+simulation,0,mouse,PSUIM5,all,all,within_10ms,292,57429,57429,65520,30,9.733333333333333,1914.3,0.005084539170105696
+simulation,0,mouse,PSUIM5,all,all,within_25ms,672,57429,57429,65520,30,22.4,1914.3,0.011701405213393929
+simulation,0,mouse,PSUIM5,all,all,within_50ms,1313,57429,57429,65520,30,43.766666666666666,1914.3,0.022863013460098558
+simulation,0,mouse,PSUIM5,all,all,moved_to_floor,0,57429,57429,65520,30,0.0,1914.3,0.0
+simulation,0,mouse,PSUIM5,all,all,nonresponse,8091,65520,57429,65520,30,269.7,1914.3,0.123489010989011
+simulation,0,mouse,PSUIM6,all,all,below_floor,0,146304,146304,175290,30,0.0,4876.8,0.0
+simulation,0,mouse,PSUIM6,all,all,exact_floor,0,146304,146304,175290,30,0.0,4876.8,0.0
+simulation,0,mouse,PSUIM6,all,all,above_floor_to_310,521,146304,146304,175290,30,17.366666666666667,4876.8,0.003561078302712161
+simulation,0,mouse,PSUIM6,all,all,310_to_325,731,146304,146304,175290,30,24.366666666666667,4876.8,0.004996445756780403
+simulation,0,mouse,PSUIM6,all,all,325_to_350,1131,146304,146304,175290,30,37.7,4876.8,0.0077304790026246715
+simulation,0,mouse,PSUIM6,all,all,350_to_400,2224,146304,146304,175290,30,74.13333333333334,4876.8,0.015201224846894137
+simulation,0,mouse,PSUIM6,all,all,within_10ms,521,146304,146304,175290,30,17.366666666666667,4876.8,0.003561078302712161
+simulation,0,mouse,PSUIM6,all,all,within_25ms,1252,146304,146304,175290,30,41.733333333333334,4876.8,0.008557524059492564
+simulation,0,mouse,PSUIM6,all,all,within_50ms,2383,146304,146304,175290,30,79.43333333333334,4876.8,0.016288003062117234
+simulation,0,mouse,PSUIM6,all,all,moved_to_floor,0,146304,146304,175290,30,0.0,4876.8,0.0
+simulation,0,mouse,PSUIM6,all,all,nonresponse,28986,175290,146304,175290,30,966.2,4876.8,0.16536026014033886
+simulation,0,mouse,PSUIM7,all,all,below_floor,0,194931,194931,205050,30,0.0,6497.7,0.0
+simulation,0,mouse,PSUIM7,all,all,exact_floor,0,194931,194931,205050,30,0.0,6497.7,0.0
+simulation,0,mouse,PSUIM7,all,all,above_floor_to_310,2037,194931,194931,205050,30,67.9,6497.7,0.010449851485910398
+simulation,0,mouse,PSUIM7,all,all,310_to_325,2954,194931,194931,205050,30,98.46666666666667,6497.7,0.015154080161698242
+simulation,0,mouse,PSUIM7,all,all,325_to_350,4598,194931,194931,205050,30,153.26666666666668,6497.7,0.023587833643699565
+simulation,0,mouse,PSUIM7,all,all,350_to_400,7918,194931,194931,205050,30,263.93333333333334,6497.7,0.04061950125942
+simulation,0,mouse,PSUIM7,all,all,within_10ms,2037,194931,194931,205050,30,67.9,6497.7,0.010449851485910398
+simulation,0,mouse,PSUIM7,all,all,within_25ms,4991,194931,194931,205050,30,166.36666666666667,6497.7,0.02560393164760864
+simulation,0,mouse,PSUIM7,all,all,within_50ms,9589,194931,194931,205050,30,319.6333333333333,6497.7,0.049191765291308205
+simulation,0,mouse,PSUIM7,all,all,moved_to_floor,0,194931,194931,205050,30,0.0,6497.7,0.0
+simulation,0,mouse,PSUIM7,all,all,nonresponse,10119,205050,194931,205050,30,337.3,6497.7,0.04934893928310168
+simulation,0,site,all,ucla,all,below_floor,0,410426,410426,458610,30,0.0,13680.866666666667,0.0
+simulation,0,site,all,ucla,all,exact_floor,0,410426,410426,458610,30,0.0,13680.866666666667,0.0
+simulation,0,site,all,ucla,all,above_floor_to_310,2901,410426,410426,458610,30,96.7,13680.866666666667,0.007068265655684581
+simulation,0,site,all,ucla,all,310_to_325,4147,410426,410426,458610,30,138.23333333333332,13680.866666666667,0.010104135702903812
+simulation,0,site,all,ucla,all,325_to_350,6489,410426,410426,458610,30,216.3,13680.866666666667,0.01581040187512487
+simulation,0,site,all,ucla,all,350_to_400,11296,410426,410426,458610,30,376.53333333333336,13680.866666666667,0.027522622835785257
+simulation,0,site,all,ucla,all,within_10ms,2901,410426,410426,458610,30,96.7,13680.866666666667,0.007068265655684581
+simulation,0,site,all,ucla,all,within_25ms,7048,410426,410426,458610,30,234.93333333333334,13680.866666666667,0.017172401358588392
+simulation,0,site,all,ucla,all,within_50ms,13537,410426,410426,458610,30,451.23333333333335,13680.866666666667,0.03298280323371326
+simulation,0,site,all,ucla,all,moved_to_floor,0,410426,410426,458610,30,0.0,13680.866666666667,0.0
+simulation,0,site,all,ucla,all,nonresponse,48184,458610,410426,458610,30,1606.1333333333334,13680.866666666667,0.1050653060334489
+simulation,0,site,all,uw,all,below_floor,0,244674,244674,306180,30,0.0,8155.8,0.0
+simulation,0,site,all,uw,all,exact_floor,27,244674,244674,306180,30,0.9,8155.8,0.00011035091591260208
+simulation,0,site,all,uw,all,above_floor_to_310,2697,244674,244674,306180,30,89.9,8155.8,0.011022830378381029
+simulation,0,site,all,uw,all,310_to_325,3942,244674,244674,306180,30,131.4,8155.8,0.016111233723239905
+simulation,0,site,all,uw,all,325_to_350,5920,244674,244674,306180,30,197.33333333333334,8155.8,0.024195460081577937
+simulation,0,site,all,uw,all,350_to_400,10779,244674,244674,306180,30,359.3,8155.8,0.044054537874886585
+simulation,0,site,all,uw,all,within_10ms,2724,244674,244674,306180,30,90.8,8155.8,0.011133181294293632
+simulation,0,site,all,uw,all,within_25ms,6666,244674,244674,306180,30,222.2,8155.8,0.027244415017533535
+simulation,0,site,all,uw,all,within_50ms,12586,244674,244674,306180,30,419.53333333333336,8155.8,0.05143987509911147
+simulation,0,site,all,uw,all,moved_to_floor,27,244674,244674,306180,30,0.9,8155.8,0.00011035091591260208
+simulation,0,site,all,uw,all,nonresponse,61506,306180,244674,306180,30,2050.2,8155.8,0.20088183421516756
+simulation,0,pulse_status,all,all,no pulse,below_floor,0,365283,365283,420420,30,0.0,12176.1,0.0
+simulation,0,pulse_status,all,all,no pulse,exact_floor,13,365283,365283,420420,30,0.43333333333333335,12176.1,3.558884481347339e-05
+simulation,0,pulse_status,all,all,no pulse,above_floor_to_310,2991,365283,365283,420420,30,99.7,12176.1,0.00818817191054607
+simulation,0,pulse_status,all,all,no pulse,310_to_325,4265,365283,365283,420420,30,142.16666666666666,12176.1,0.011675878702266463
+simulation,0,pulse_status,all,all,no pulse,325_to_350,6676,365283,365283,420420,30,222.53333333333333,12176.1,0.01827624061344218
+simulation,0,pulse_status,all,all,no pulse,350_to_400,11753,365283,365283,420420,30,391.76666666666665,12176.1,0.03217505331482713
+simulation,0,pulse_status,all,all,no pulse,within_10ms,3004,365283,365283,420420,30,100.13333333333334,12176.1,0.008223760755359542
+simulation,0,pulse_status,all,all,no pulse,within_25ms,7269,365283,365283,420420,30,242.3,12176.1,0.019899639457626007
+simulation,0,pulse_status,all,all,no pulse,within_50ms,13945,365283,365283,420420,30,464.8333333333333,12176.1,0.03817588007106819
+simulation,0,pulse_status,all,all,no pulse,moved_to_floor,13,365283,365283,420420,30,0.43333333333333335,12176.1,3.558884481347339e-05
+simulation,0,pulse_status,all,all,no pulse,nonresponse,55137,420420,365283,420420,30,1837.9,12176.1,0.13114742400456686
+simulation,0,pulse_status,all,all,pulse,below_floor,0,289817,289817,344370,30,0.0,9660.566666666668,0.0
+simulation,0,pulse_status,all,all,pulse,exact_floor,14,289817,289817,344370,30,0.4666666666666667,9660.566666666668,4.8306345038420796e-05
+simulation,0,pulse_status,all,all,pulse,above_floor_to_310,2607,289817,289817,344370,30,86.9,9660.566666666668,0.008995331536797359
+simulation,0,pulse_status,all,all,pulse,310_to_325,3824,289817,289817,344370,30,127.46666666666667,9660.566666666668,0.013194533101922937
+simulation,0,pulse_status,all,all,pulse,325_to_350,5733,289817,289817,344370,30,191.1,9660.566666666668,0.019781448293233316
+simulation,0,pulse_status,all,all,pulse,350_to_400,10322,289817,289817,344370,30,344.06666666666666,9660.566666666668,0.035615578106184244
+simulation,0,pulse_status,all,all,pulse,within_10ms,2621,289817,289817,344370,30,87.36666666666666,9660.566666666668,0.00904363788183578
+simulation,0,pulse_status,all,all,pulse,within_25ms,6445,289817,289817,344370,30,214.83333333333334,9660.566666666668,0.02223817098375872
+simulation,0,pulse_status,all,all,pulse,within_50ms,12178,289817,289817,344370,30,405.93333333333334,9660.566666666668,0.042019619276992035
+simulation,0,pulse_status,all,all,pulse,moved_to_floor,14,289817,289817,344370,30,0.4666666666666667,9660.566666666668,4.8306345038420796e-05
+simulation,0,pulse_status,all,all,pulse,nonresponse,54553,344370,289817,344370,30,1818.4333333333334,9660.566666666668,0.1584139152655574
+simulation,0,site+pulse_status,all,ucla,no pulse,below_floor,0,249801,249801,277710,30,0.0,8326.7,0.0
+simulation,0,site+pulse_status,all,ucla,no pulse,exact_floor,0,249801,249801,277710,30,0.0,8326.7,0.0
+simulation,0,site+pulse_status,all,ucla,no pulse,above_floor_to_310,1743,249801,249801,277710,30,58.1,8326.7,0.00697755413308994
+simulation,0,site+pulse_status,all,ucla,no pulse,310_to_325,2449,249801,249801,277710,30,81.63333333333334,8326.7,0.009803803827846966
+simulation,0,site+pulse_status,all,ucla,no pulse,325_to_350,3868,249801,249801,277710,30,128.93333333333334,8326.7,0.015484325523116401
+simulation,0,site+pulse_status,all,ucla,no pulse,350_to_400,6727,249801,249801,277710,30,224.23333333333332,8326.7,0.026929435830921413
+simulation,0,site+pulse_status,all,ucla,no pulse,within_10ms,1743,249801,249801,277710,30,58.1,8326.7,0.00697755413308994
+simulation,0,site+pulse_status,all,ucla,no pulse,within_25ms,4192,249801,249801,277710,30,139.73333333333332,8326.7,0.016781357960936907
+simulation,0,site+pulse_status,all,ucla,no pulse,within_50ms,8060,249801,249801,277710,30,268.6666666666667,8326.7,0.03226568348405331
+simulation,0,site+pulse_status,all,ucla,no pulse,moved_to_floor,0,249801,249801,277710,30,0.0,8326.7,0.0
+simulation,0,site+pulse_status,all,ucla,no pulse,nonresponse,27909,277710,249801,277710,30,930.3,8326.7,0.1004969212487847
+simulation,0,site+pulse_status,all,ucla,pulse,below_floor,0,160625,160625,180900,30,0.0,5354.166666666667,0.0
+simulation,0,site+pulse_status,all,ucla,pulse,exact_floor,0,160625,160625,180900,30,0.0,5354.166666666667,0.0
+simulation,0,site+pulse_status,all,ucla,pulse,above_floor_to_310,1158,160625,160625,180900,30,38.6,5354.166666666667,0.0072093385214007785
+simulation,0,site+pulse_status,all,ucla,pulse,310_to_325,1698,160625,160625,180900,30,56.6,5354.166666666667,0.010571206225680934
+simulation,0,site+pulse_status,all,ucla,pulse,325_to_350,2621,160625,160625,180900,30,87.36666666666666,5354.166666666667,0.01631750972762646
+simulation,0,site+pulse_status,all,ucla,pulse,350_to_400,4569,160625,160625,180900,30,152.3,5354.166666666667,0.02844513618677043
+simulation,0,site+pulse_status,all,ucla,pulse,within_10ms,1158,160625,160625,180900,30,38.6,5354.166666666667,0.0072093385214007785
+simulation,0,site+pulse_status,all,ucla,pulse,within_25ms,2856,160625,160625,180900,30,95.2,5354.166666666667,0.01778054474708171
+simulation,0,site+pulse_status,all,ucla,pulse,within_50ms,5477,160625,160625,180900,30,182.56666666666666,5354.166666666667,0.03409805447470817
+simulation,0,site+pulse_status,all,ucla,pulse,moved_to_floor,0,160625,160625,180900,30,0.0,5354.166666666667,0.0
+simulation,0,site+pulse_status,all,ucla,pulse,nonresponse,20275,180900,160625,180900,30,675.8333333333334,5354.166666666667,0.11207849640685462
+simulation,0,site+pulse_status,all,uw,no pulse,below_floor,0,115482,115482,142710,30,0.0,3849.4,0.0
+simulation,0,site+pulse_status,all,uw,no pulse,exact_floor,13,115482,115482,142710,30,0.43333333333333335,3849.4,0.00011257165618884328
+simulation,0,site+pulse_status,all,uw,no pulse,above_floor_to_310,1248,115482,115482,142710,30,41.6,3849.4,0.010806878994128955
+simulation,0,site+pulse_status,all,uw,no pulse,310_to_325,1816,115482,115482,142710,30,60.53333333333333,3849.4,0.01572539443376457
+simulation,0,site+pulse_status,all,uw,no pulse,325_to_350,2808,115482,115482,142710,30,93.6,3849.4,0.024315477736790148
+simulation,0,site+pulse_status,all,uw,no pulse,350_to_400,5026,115482,115482,142710,30,167.53333333333333,3849.4,0.04352193415424049
+simulation,0,site+pulse_status,all,uw,no pulse,within_10ms,1261,115482,115482,142710,30,42.03333333333333,3849.4,0.010919450650317799
+simulation,0,site+pulse_status,all,uw,no pulse,within_25ms,3077,115482,115482,142710,30,102.56666666666666,3849.4,0.026644845084082366
+simulation,0,site+pulse_status,all,uw,no pulse,within_50ms,5885,115482,115482,142710,30,196.16666666666666,3849.4,0.05096032282087252
+simulation,0,site+pulse_status,all,uw,no pulse,moved_to_floor,13,115482,115482,142710,30,0.43333333333333335,3849.4,0.00011257165618884328
+simulation,0,site+pulse_status,all,uw,no pulse,nonresponse,27228,142710,115482,142710,30,907.6,3849.4,0.19079251629178054
+simulation,0,site+pulse_status,all,uw,pulse,below_floor,0,129192,129192,163470,30,0.0,4306.4,0.0
+simulation,0,site+pulse_status,all,uw,pulse,exact_floor,14,129192,129192,163470,30,0.4666666666666667,4306.4,0.00010836584308625921
+simulation,0,site+pulse_status,all,uw,pulse,above_floor_to_310,1449,129192,129192,163470,30,48.3,4306.4,0.011215864759427829
+simulation,0,site+pulse_status,all,uw,pulse,310_to_325,2126,129192,129192,163470,30,70.86666666666666,4306.4,0.01645612731438479
+simulation,0,site+pulse_status,all,uw,pulse,325_to_350,3112,129192,129192,163470,30,103.73333333333333,4306.4,0.02408817883460276
+simulation,0,site+pulse_status,all,uw,pulse,350_to_400,5753,129192,129192,163470,30,191.76666666666668,4306.4,0.04453062109108923
+simulation,0,site+pulse_status,all,uw,pulse,within_10ms,1463,129192,129192,163470,30,48.766666666666666,4306.4,0.011324230602514088
+simulation,0,site+pulse_status,all,uw,pulse,within_25ms,3589,129192,129192,163470,30,119.63333333333334,4306.4,0.02778035791689888
+simulation,0,site+pulse_status,all,uw,pulse,within_50ms,6701,129192,129192,163470,30,223.36666666666667,4306.4,0.05186853675150164
+simulation,0,site+pulse_status,all,uw,pulse,moved_to_floor,14,129192,129192,163470,30,0.4666666666666667,4306.4,0.00010836584308625921
+simulation,0,site+pulse_status,all,uw,pulse,nonresponse,34278,163470,129192,163470,30,1142.6,4306.4,0.20968985134887136
+simulation,0,mouse+pulse_status,DBM12,all,no pulse,below_floor,0,21109,21109,23550,30,0.0,703.6333333333333,0.0
+simulation,0,mouse+pulse_status,DBM12,all,no pulse,exact_floor,13,21109,21109,23550,30,0.43333333333333335,703.6333333333333,0.0006158510587900895
+simulation,0,mouse+pulse_status,DBM12,all,no pulse,above_floor_to_310,288,21109,21109,23550,30,9.6,703.6333333333333,0.013643469610118907
+simulation,0,mouse+pulse_status,DBM12,all,no pulse,310_to_325,472,21109,21109,23550,30,15.733333333333333,703.6333333333333,0.022360130749917096
+simulation,0,mouse+pulse_status,DBM12,all,no pulse,325_to_350,714,21109,21109,23550,30,23.8,703.6333333333333,0.03382443507508646
+simulation,0,mouse+pulse_status,DBM12,all,no pulse,350_to_400,1450,21109,21109,23550,30,48.333333333333336,703.6333333333333,0.06869107963427921
+simulation,0,mouse+pulse_status,DBM12,all,no pulse,within_10ms,301,21109,21109,23550,30,10.033333333333333,703.6333333333333,0.014259320668908997
+simulation,0,mouse+pulse_status,DBM12,all,no pulse,within_25ms,773,21109,21109,23550,30,25.766666666666666,703.6333333333333,0.036619451418826096
+simulation,0,mouse+pulse_status,DBM12,all,no pulse,within_50ms,1487,21109,21109,23550,30,49.56666666666667,703.6333333333333,0.07044388649391255
+simulation,0,mouse+pulse_status,DBM12,all,no pulse,moved_to_floor,13,21109,21109,23550,30,0.43333333333333335,703.6333333333333,0.0006158510587900895
+simulation,0,mouse+pulse_status,DBM12,all,no pulse,nonresponse,2441,23550,21109,23550,30,81.36666666666666,703.6333333333333,0.10365180467091295
+simulation,0,mouse+pulse_status,DBM12,all,pulse,below_floor,0,24329,24329,27450,30,0.0,810.9666666666667,0.0
+simulation,0,mouse+pulse_status,DBM12,all,pulse,exact_floor,14,24329,24329,27450,30,0.4666666666666667,810.9666666666667,0.0005754449422499898
+simulation,0,mouse+pulse_status,DBM12,all,pulse,above_floor_to_310,311,24329,24329,27450,30,10.366666666666667,810.9666666666667,0.012783098359981914
+simulation,0,mouse+pulse_status,DBM12,all,pulse,310_to_325,590,24329,24329,27450,30,19.666666666666668,810.9666666666667,0.024250893994820995
+simulation,0,mouse+pulse_status,DBM12,all,pulse,325_to_350,822,24329,24329,27450,30,27.4,810.9666666666667,0.033786838752106536
+simulation,0,mouse+pulse_status,DBM12,all,pulse,350_to_400,1728,24329,24329,27450,30,57.6,810.9666666666667,0.07102634715771301
+simulation,0,mouse+pulse_status,DBM12,all,pulse,within_10ms,325,24329,24329,27450,30,10.833333333333334,810.9666666666667,0.013358543302231905
+simulation,0,mouse+pulse_status,DBM12,all,pulse,within_25ms,915,24329,24329,27450,30,30.5,810.9666666666667,0.0376094372970529
+simulation,0,mouse+pulse_status,DBM12,all,pulse,within_50ms,1737,24329,24329,27450,30,57.9,810.9666666666667,0.07139627604915944
+simulation,0,mouse+pulse_status,DBM12,all,pulse,moved_to_floor,14,24329,24329,27450,30,0.4666666666666667,810.9666666666667,0.0005754449422499898
+simulation,0,mouse+pulse_status,DBM12,all,pulse,nonresponse,3121,27450,24329,27450,30,104.03333333333333,810.9666666666667,0.1136976320582878
+simulation,0,mouse+pulse_status,DBM13,all,no pulse,below_floor,0,9837,9837,10410,30,0.0,327.9,0.0
+simulation,0,mouse+pulse_status,DBM13,all,no pulse,exact_floor,0,9837,9837,10410,30,0.0,327.9,0.0
+simulation,0,mouse+pulse_status,DBM13,all,no pulse,above_floor_to_310,120,9837,9837,10410,30,4.0,327.9,0.012198841110094541
+simulation,0,mouse+pulse_status,DBM13,all,no pulse,310_to_325,204,9837,9837,10410,30,6.8,327.9,0.02073802988716072
+simulation,0,mouse+pulse_status,DBM13,all,no pulse,325_to_350,267,9837,9837,10410,30,8.9,327.9,0.027142421469960355
+simulation,0,mouse+pulse_status,DBM13,all,no pulse,350_to_400,454,9837,9837,10410,30,15.133333333333333,327.9,0.04615228219985768
+simulation,0,mouse+pulse_status,DBM13,all,no pulse,within_10ms,120,9837,9837,10410,30,4.0,327.9,0.012198841110094541
+simulation,0,mouse+pulse_status,DBM13,all,no pulse,within_25ms,324,9837,9837,10410,30,10.8,327.9,0.03293687099725526
+simulation,0,mouse+pulse_status,DBM13,all,no pulse,within_50ms,591,9837,9837,10410,30,19.7,327.9,0.06007929246721561
+simulation,0,mouse+pulse_status,DBM13,all,no pulse,moved_to_floor,0,9837,9837,10410,30,0.0,327.9,0.0
+simulation,0,mouse+pulse_status,DBM13,all,no pulse,nonresponse,573,10410,9837,10410,30,19.1,327.9,0.05504322766570605
+simulation,0,mouse+pulse_status,DBM13,all,pulse,below_floor,0,10465,10465,11160,30,0.0,348.8333333333333,0.0
+simulation,0,mouse+pulse_status,DBM13,all,pulse,exact_floor,0,10465,10465,11160,30,0.0,348.8333333333333,0.0
+simulation,0,mouse+pulse_status,DBM13,all,pulse,above_floor_to_310,150,10465,10465,11160,30,5.0,348.8333333333333,0.01433349259436216
+simulation,0,mouse+pulse_status,DBM13,all,pulse,310_to_325,191,10465,10465,11160,30,6.366666666666666,348.8333333333333,0.018251313903487817
+simulation,0,mouse+pulse_status,DBM13,all,pulse,325_to_350,280,10465,10465,11160,30,9.333333333333334,348.8333333333333,0.026755852842809364
+simulation,0,mouse+pulse_status,DBM13,all,pulse,350_to_400,493,10465,10465,11160,30,16.433333333333334,348.8333333333333,0.04710941232680363
+simulation,0,mouse+pulse_status,DBM13,all,pulse,within_10ms,150,10465,10465,11160,30,5.0,348.8333333333333,0.01433349259436216
+simulation,0,mouse+pulse_status,DBM13,all,pulse,within_25ms,341,10465,10465,11160,30,11.366666666666667,348.8333333333333,0.03258480649784998
+simulation,0,mouse+pulse_status,DBM13,all,pulse,within_50ms,621,10465,10465,11160,30,20.7,348.8333333333333,0.05934065934065934
+simulation,0,mouse+pulse_status,DBM13,all,pulse,moved_to_floor,0,10465,10465,11160,30,0.0,348.8333333333333,0.0
+simulation,0,mouse+pulse_status,DBM13,all,pulse,nonresponse,695,11160,10465,11160,30,23.166666666666668,348.8333333333333,0.062275985663082435
+simulation,0,mouse+pulse_status,DBM14,all,no pulse,below_floor,0,8526,8526,11880,30,0.0,284.2,0.0
+simulation,0,mouse+pulse_status,DBM14,all,no pulse,exact_floor,0,8526,8526,11880,30,0.0,284.2,0.0
+simulation,0,mouse+pulse_status,DBM14,all,no pulse,above_floor_to_310,119,8526,8526,11880,30,3.966666666666667,284.2,0.013957307060755337
+simulation,0,mouse+pulse_status,DBM14,all,no pulse,310_to_325,167,8526,8526,11880,30,5.566666666666666,284.2,0.01958714520290875
+simulation,0,mouse+pulse_status,DBM14,all,no pulse,325_to_350,262,8526,8526,11880,30,8.733333333333333,284.2,0.03072953319258738
+simulation,0,mouse+pulse_status,DBM14,all,no pulse,350_to_400,406,8526,8526,11880,30,13.533333333333333,284.2,0.047619047619047616
+simulation,0,mouse+pulse_status,DBM14,all,no pulse,within_10ms,119,8526,8526,11880,30,3.966666666666667,284.2,0.013957307060755337
+simulation,0,mouse+pulse_status,DBM14,all,no pulse,within_25ms,286,8526,8526,11880,30,9.533333333333333,284.2,0.033544452263664086
+simulation,0,mouse+pulse_status,DBM14,all,no pulse,within_50ms,548,8526,8526,11880,30,18.266666666666666,284.2,0.06427398545625147
+simulation,0,mouse+pulse_status,DBM14,all,no pulse,moved_to_floor,0,8526,8526,11880,30,0.0,284.2,0.0
+simulation,0,mouse+pulse_status,DBM14,all,no pulse,nonresponse,3354,11880,8526,11880,30,111.8,284.2,0.2823232323232323
+simulation,0,mouse+pulse_status,DBM14,all,pulse,below_floor,0,9119,9119,12990,30,0.0,303.96666666666664,0.0
+simulation,0,mouse+pulse_status,DBM14,all,pulse,exact_floor,0,9119,9119,12990,30,0.0,303.96666666666664,0.0
+simulation,0,mouse+pulse_status,DBM14,all,pulse,above_floor_to_310,144,9119,9119,12990,30,4.8,303.96666666666664,0.01579120517600614
+simulation,0,mouse+pulse_status,DBM14,all,pulse,310_to_325,195,9119,9119,12990,30,6.5,303.96666666666664,0.02138392367584165
+simulation,0,mouse+pulse_status,DBM14,all,pulse,325_to_350,257,9119,9119,12990,30,8.566666666666666,303.96666666666664,0.028182914793288737
+simulation,0,mouse+pulse_status,DBM14,all,pulse,350_to_400,477,9119,9119,12990,30,15.9,303.96666666666664,0.05230836714552034
+simulation,0,mouse+pulse_status,DBM14,all,pulse,within_10ms,144,9119,9119,12990,30,4.8,303.96666666666664,0.01579120517600614
+simulation,0,mouse+pulse_status,DBM14,all,pulse,within_25ms,339,9119,9119,12990,30,11.3,303.96666666666664,0.03717512885184779
+simulation,0,mouse+pulse_status,DBM14,all,pulse,within_50ms,596,9119,9119,12990,30,19.866666666666667,303.96666666666664,0.06535804364513653
+simulation,0,mouse+pulse_status,DBM14,all,pulse,moved_to_floor,0,9119,9119,12990,30,0.0,303.96666666666664,0.0
+simulation,0,mouse+pulse_status,DBM14,all,pulse,nonresponse,3871,12990,9119,12990,30,129.03333333333333,303.96666666666664,0.29799846035411853
+simulation,0,mouse+pulse_status,DBM15,all,no pulse,below_floor,0,13711,13711,15420,30,0.0,457.03333333333336,0.0
+simulation,0,mouse+pulse_status,DBM15,all,no pulse,exact_floor,0,13711,13711,15420,30,0.0,457.03333333333336,0.0
+simulation,0,mouse+pulse_status,DBM15,all,no pulse,above_floor_to_310,100,13711,13711,15420,30,3.3333333333333335,457.03333333333336,0.007293414047115455
+simulation,0,mouse+pulse_status,DBM15,all,no pulse,310_to_325,146,13711,13711,15420,30,4.866666666666666,457.03333333333336,0.010648384508788564
+simulation,0,mouse+pulse_status,DBM15,all,no pulse,325_to_350,245,13711,13711,15420,30,8.166666666666666,457.03333333333336,0.017868864415432863
+simulation,0,mouse+pulse_status,DBM15,all,no pulse,350_to_400,356,13711,13711,15420,30,11.866666666666667,457.03333333333336,0.025964554007731018
+simulation,0,mouse+pulse_status,DBM15,all,no pulse,within_10ms,100,13711,13711,15420,30,3.3333333333333335,457.03333333333336,0.007293414047115455
+simulation,0,mouse+pulse_status,DBM15,all,no pulse,within_25ms,246,13711,13711,15420,30,8.2,457.03333333333336,0.01794179855590402
+simulation,0,mouse+pulse_status,DBM15,all,no pulse,within_50ms,491,13711,13711,15420,30,16.366666666666667,457.03333333333336,0.035810662971336886
+simulation,0,mouse+pulse_status,DBM15,all,no pulse,moved_to_floor,0,13711,13711,15420,30,0.0,457.03333333333336,0.0
+simulation,0,mouse+pulse_status,DBM15,all,no pulse,nonresponse,1709,15420,13711,15420,30,56.96666666666667,457.03333333333336,0.11083009079118028
+simulation,0,mouse+pulse_status,DBM15,all,pulse,below_floor,0,15384,15384,17430,30,0.0,512.8,0.0
+simulation,0,mouse+pulse_status,DBM15,all,pulse,exact_floor,0,15384,15384,17430,30,0.0,512.8,0.0
+simulation,0,mouse+pulse_status,DBM15,all,pulse,above_floor_to_310,102,15384,15384,17430,30,3.4,512.8,0.006630265210608425
+simulation,0,mouse+pulse_status,DBM15,all,pulse,310_to_325,160,15384,15384,17430,30,5.333333333333333,512.8,0.010400416016640665
+simulation,0,mouse+pulse_status,DBM15,all,pulse,325_to_350,247,15384,15384,17430,30,8.233333333333333,512.8,0.01605564222568903
+simulation,0,mouse+pulse_status,DBM15,all,pulse,350_to_400,415,15384,15384,17430,30,13.833333333333334,512.8,0.026976079043161728
+simulation,0,mouse+pulse_status,DBM15,all,pulse,within_10ms,102,15384,15384,17430,30,3.4,512.8,0.006630265210608425
+simulation,0,mouse+pulse_status,DBM15,all,pulse,within_25ms,262,15384,15384,17430,30,8.733333333333333,512.8,0.01703068122724909
+simulation,0,mouse+pulse_status,DBM15,all,pulse,within_50ms,509,15384,15384,17430,30,16.966666666666665,512.8,0.03308632345293812
+simulation,0,mouse+pulse_status,DBM15,all,pulse,moved_to_floor,0,15384,15384,17430,30,0.0,512.8,0.0
+simulation,0,mouse+pulse_status,DBM15,all,pulse,nonresponse,2046,17430,15384,17430,30,68.2,512.8,0.11738382099827883
+simulation,0,mouse+pulse_status,DBM5,all,no pulse,below_floor,0,28882,28882,36390,30,0.0,962.7333333333333,0.0
+simulation,0,mouse+pulse_status,DBM5,all,no pulse,exact_floor,0,28882,28882,36390,30,0.0,962.7333333333333,0.0
+simulation,0,mouse+pulse_status,DBM5,all,no pulse,above_floor_to_310,328,28882,28882,36390,30,10.933333333333334,962.7333333333333,0.011356554255245482
+simulation,0,mouse+pulse_status,DBM5,all,no pulse,310_to_325,418,28882,28882,36390,30,13.933333333333334,962.7333333333333,0.01447268194723357
+simulation,0,mouse+pulse_status,DBM5,all,no pulse,325_to_350,747,28882,28882,36390,30,24.9,962.7333333333333,0.025863859843501143
+simulation,0,mouse+pulse_status,DBM5,all,no pulse,350_to_400,1243,28882,28882,36390,30,41.43333333333333,962.7333333333333,0.043037185790457726
+simulation,0,mouse+pulse_status,DBM5,all,no pulse,within_10ms,328,28882,28882,36390,30,10.933333333333334,962.7333333333333,0.011356554255245482
+simulation,0,mouse+pulse_status,DBM5,all,no pulse,within_25ms,746,28882,28882,36390,30,24.866666666666667,962.7333333333333,0.025829236202479053
+simulation,0,mouse+pulse_status,DBM5,all,no pulse,within_50ms,1493,28882,28882,36390,30,49.766666666666666,962.7333333333333,0.05169309604598019
+simulation,0,mouse+pulse_status,DBM5,all,no pulse,moved_to_floor,0,28882,28882,36390,30,0.0,962.7333333333333,0.0
+simulation,0,mouse+pulse_status,DBM5,all,no pulse,nonresponse,7508,36390,28882,36390,30,250.26666666666668,962.7333333333333,0.20632041769716955
+simulation,0,mouse+pulse_status,DBM5,all,pulse,below_floor,0,33333,33333,42990,30,0.0,1111.1,0.0
+simulation,0,mouse+pulse_status,DBM5,all,pulse,exact_floor,0,33333,33333,42990,30,0.0,1111.1,0.0
+simulation,0,mouse+pulse_status,DBM5,all,pulse,above_floor_to_310,433,33333,33333,42990,30,14.433333333333334,1111.1,0.012990129901299012
+simulation,0,mouse+pulse_status,DBM5,all,pulse,310_to_325,527,33333,33333,42990,30,17.566666666666666,1111.1,0.015810158101581016
+simulation,0,mouse+pulse_status,DBM5,all,pulse,325_to_350,826,33333,33333,42990,30,27.533333333333335,1111.1,0.024780247802478023
+simulation,0,mouse+pulse_status,DBM5,all,pulse,350_to_400,1446,33333,33333,42990,30,48.2,1111.1,0.043380433804338044
+simulation,0,mouse+pulse_status,DBM5,all,pulse,within_10ms,433,33333,33333,42990,30,14.433333333333334,1111.1,0.012990129901299012
+simulation,0,mouse+pulse_status,DBM5,all,pulse,within_25ms,960,33333,33333,42990,30,32.0,1111.1,0.02880028800288003
+simulation,0,mouse+pulse_status,DBM5,all,pulse,within_50ms,1786,33333,33333,42990,30,59.53333333333333,1111.1,0.05358053580535806
+simulation,0,mouse+pulse_status,DBM5,all,pulse,moved_to_floor,0,33333,33333,42990,30,0.0,1111.1,0.0
+simulation,0,mouse+pulse_status,DBM5,all,pulse,nonresponse,9657,42990,33333,42990,30,321.9,1111.1,0.22463363572923936
+simulation,0,mouse+pulse_status,DBM6,all,no pulse,below_floor,0,33417,33417,45060,30,0.0,1113.9,0.0
+simulation,0,mouse+pulse_status,DBM6,all,no pulse,exact_floor,0,33417,33417,45060,30,0.0,1113.9,0.0
+simulation,0,mouse+pulse_status,DBM6,all,no pulse,above_floor_to_310,293,33417,33417,45060,30,9.766666666666667,1113.9,0.008767992339228536
+simulation,0,mouse+pulse_status,DBM6,all,no pulse,310_to_325,409,33417,33417,45060,30,13.633333333333333,1113.9,0.012239279408684203
+simulation,0,mouse+pulse_status,DBM6,all,no pulse,325_to_350,573,33417,33417,45060,30,19.1,1113.9,0.0171469611275698
+simulation,0,mouse+pulse_status,DBM6,all,no pulse,350_to_400,1117,33417,33417,45060,30,37.233333333333334,1113.9,0.03342610048777568
+simulation,0,mouse+pulse_status,DBM6,all,no pulse,within_10ms,293,33417,33417,45060,30,9.766666666666667,1113.9,0.008767992339228536
+simulation,0,mouse+pulse_status,DBM6,all,no pulse,within_25ms,702,33417,33417,45060,30,23.4,1113.9,0.02100727174791274
+simulation,0,mouse+pulse_status,DBM6,all,no pulse,within_50ms,1275,33417,33417,45060,30,42.5,1113.9,0.03815423287548254
+simulation,0,mouse+pulse_status,DBM6,all,no pulse,moved_to_floor,0,33417,33417,45060,30,0.0,1113.9,0.0
+simulation,0,mouse+pulse_status,DBM6,all,no pulse,nonresponse,11643,45060,33417,45060,30,388.1,1113.9,0.25838881491344873
+simulation,0,mouse+pulse_status,DBM6,all,pulse,below_floor,0,36562,36562,51450,30,0.0,1218.7333333333333,0.0
+simulation,0,mouse+pulse_status,DBM6,all,pulse,exact_floor,0,36562,36562,51450,30,0.0,1218.7333333333333,0.0
+simulation,0,mouse+pulse_status,DBM6,all,pulse,above_floor_to_310,309,36562,36562,51450,30,10.3,1218.7333333333333,0.00845139762595044
+simulation,0,mouse+pulse_status,DBM6,all,pulse,310_to_325,463,36562,36562,51450,30,15.433333333333334,1218.7333333333333,0.01266342103823642
+simulation,0,mouse+pulse_status,DBM6,all,pulse,325_to_350,680,36562,36562,51450,30,22.666666666666668,1218.7333333333333,0.018598544937366665
+simulation,0,mouse+pulse_status,DBM6,all,pulse,350_to_400,1194,36562,36562,51450,30,39.8,1218.7333333333333,0.03265685684590559
+simulation,0,mouse+pulse_status,DBM6,all,pulse,within_10ms,309,36562,36562,51450,30,10.3,1218.7333333333333,0.00845139762595044
+simulation,0,mouse+pulse_status,DBM6,all,pulse,within_25ms,772,36562,36562,51450,30,25.733333333333334,1218.7333333333333,0.021114818664186862
+simulation,0,mouse+pulse_status,DBM6,all,pulse,within_50ms,1452,36562,36562,51450,30,48.4,1218.7333333333333,0.039713363601553524
+simulation,0,mouse+pulse_status,DBM6,all,pulse,moved_to_floor,0,36562,36562,51450,30,0.0,1218.7333333333333,0.0
+simulation,0,mouse+pulse_status,DBM6,all,pulse,nonresponse,14888,51450,36562,51450,30,496.26666666666665,1218.7333333333333,0.2893683187560739
+simulation,0,mouse+pulse_status,PSUIM10,all,no pulse,below_floor,0,7164,7164,7770,30,0.0,238.8,0.0
+simulation,0,mouse+pulse_status,PSUIM10,all,no pulse,exact_floor,0,7164,7164,7770,30,0.0,238.8,0.0
+simulation,0,mouse+pulse_status,PSUIM10,all,no pulse,above_floor_to_310,26,7164,7164,7770,30,0.8666666666666667,238.8,0.0036292573981016193
+simulation,0,mouse+pulse_status,PSUIM10,all,no pulse,310_to_325,45,7164,7164,7770,30,1.5,238.8,0.00628140703517588
+simulation,0,mouse+pulse_status,PSUIM10,all,no pulse,325_to_350,67,7164,7164,7770,30,2.2333333333333334,238.8,0.009352317141261866
+simulation,0,mouse+pulse_status,PSUIM10,all,no pulse,350_to_400,112,7164,7164,7770,30,3.7333333333333334,238.8,0.015633724176437745
+simulation,0,mouse+pulse_status,PSUIM10,all,no pulse,within_10ms,26,7164,7164,7770,30,0.8666666666666667,238.8,0.0036292573981016193
+simulation,0,mouse+pulse_status,PSUIM10,all,no pulse,within_25ms,71,7164,7164,7770,30,2.3666666666666667,238.8,0.009910664433277499
+simulation,0,mouse+pulse_status,PSUIM10,all,no pulse,within_50ms,138,7164,7164,7770,30,4.6,238.8,0.019262981574539362
+simulation,0,mouse+pulse_status,PSUIM10,all,no pulse,moved_to_floor,0,7164,7164,7770,30,0.0,238.8,0.0
+simulation,0,mouse+pulse_status,PSUIM10,all,no pulse,nonresponse,606,7770,7164,7770,30,20.2,238.8,0.077992277992278
+simulation,0,mouse+pulse_status,PSUIM10,all,pulse,below_floor,0,4598,4598,4980,30,0.0,153.26666666666668,0.0
+simulation,0,mouse+pulse_status,PSUIM10,all,pulse,exact_floor,0,4598,4598,4980,30,0.0,153.26666666666668,0.0
+simulation,0,mouse+pulse_status,PSUIM10,all,pulse,above_floor_to_310,25,4598,4598,4980,30,0.8333333333333334,153.26666666666668,0.005437146585471945
+simulation,0,mouse+pulse_status,PSUIM10,all,pulse,310_to_325,37,4598,4598,4980,30,1.2333333333333334,153.26666666666668,0.008046976946498478
+simulation,0,mouse+pulse_status,PSUIM10,all,pulse,325_to_350,52,4598,4598,4980,30,1.7333333333333334,153.26666666666668,0.011309264897781644
+simulation,0,mouse+pulse_status,PSUIM10,all,pulse,350_to_400,64,4598,4598,4980,30,2.1333333333333333,153.26666666666668,0.013919095258808177
+simulation,0,mouse+pulse_status,PSUIM10,all,pulse,within_10ms,25,4598,4598,4980,30,0.8333333333333334,153.26666666666668,0.005437146585471945
+simulation,0,mouse+pulse_status,PSUIM10,all,pulse,within_25ms,62,4598,4598,4980,30,2.066666666666667,153.26666666666668,0.013484123531970421
+simulation,0,mouse+pulse_status,PSUIM10,all,pulse,within_50ms,114,4598,4598,4980,30,3.8,153.26666666666668,0.024793388429752067
+simulation,0,mouse+pulse_status,PSUIM10,all,pulse,moved_to_floor,0,4598,4598,4980,30,0.0,153.26666666666668,0.0
+simulation,0,mouse+pulse_status,PSUIM10,all,pulse,nonresponse,382,4980,4598,4980,30,12.733333333333333,153.26666666666668,0.07670682730923695
+simulation,0,mouse+pulse_status,PSUIM5,all,no pulse,below_floor,0,35443,35443,40110,30,0.0,1181.4333333333334,0.0
+simulation,0,mouse+pulse_status,PSUIM5,all,no pulse,exact_floor,0,35443,35443,40110,30,0.0,1181.4333333333334,0.0
+simulation,0,mouse+pulse_status,PSUIM5,all,no pulse,above_floor_to_310,171,35443,35443,40110,30,5.7,1181.4333333333334,0.0048246480264086
+simulation,0,mouse+pulse_status,PSUIM5,all,no pulse,310_to_325,234,35443,35443,40110,30,7.8,1181.4333333333334,0.006602149930874926
+simulation,0,mouse+pulse_status,PSUIM5,all,no pulse,325_to_350,391,35443,35443,40110,30,13.033333333333333,1181.4333333333334,0.011031797534068787
+simulation,0,mouse+pulse_status,PSUIM5,all,no pulse,350_to_400,606,35443,35443,40110,30,20.2,1181.4333333333334,0.017097875462009422
+simulation,0,mouse+pulse_status,PSUIM5,all,no pulse,within_10ms,171,35443,35443,40110,30,5.7,1181.4333333333334,0.0048246480264086
+simulation,0,mouse+pulse_status,PSUIM5,all,no pulse,within_25ms,405,35443,35443,40110,30,13.5,1181.4333333333334,0.011426797957283526
+simulation,0,mouse+pulse_status,PSUIM5,all,no pulse,within_50ms,796,35443,35443,40110,30,26.533333333333335,1181.4333333333334,0.02245859549135231
+simulation,0,mouse+pulse_status,PSUIM5,all,no pulse,moved_to_floor,0,35443,35443,40110,30,0.0,1181.4333333333334,0.0
+simulation,0,mouse+pulse_status,PSUIM5,all,no pulse,nonresponse,4667,40110,35443,40110,30,155.56666666666666,1181.4333333333334,0.11635502368486662
+simulation,0,mouse+pulse_status,PSUIM5,all,pulse,below_floor,0,21986,21986,25410,30,0.0,732.8666666666667,0.0
+simulation,0,mouse+pulse_status,PSUIM5,all,pulse,exact_floor,0,21986,21986,25410,30,0.0,732.8666666666667,0.0
+simulation,0,mouse+pulse_status,PSUIM5,all,pulse,above_floor_to_310,121,21986,21986,25410,30,4.033333333333333,732.8666666666667,0.005503502228690985
+simulation,0,mouse+pulse_status,PSUIM5,all,pulse,310_to_325,146,21986,21986,25410,30,4.866666666666666,732.8666666666667,0.006640589466023833
+simulation,0,mouse+pulse_status,PSUIM5,all,pulse,325_to_350,250,21986,21986,25410,30,8.333333333333334,732.8666666666667,0.011370872373328482
+simulation,0,mouse+pulse_status,PSUIM5,all,pulse,350_to_400,372,21986,21986,25410,30,12.4,732.8666666666667,0.01691985809151278
+simulation,0,mouse+pulse_status,PSUIM5,all,pulse,within_10ms,121,21986,21986,25410,30,4.033333333333333,732.8666666666667,0.005503502228690985
+simulation,0,mouse+pulse_status,PSUIM5,all,pulse,within_25ms,267,21986,21986,25410,30,8.9,732.8666666666667,0.012144091694714818
+simulation,0,mouse+pulse_status,PSUIM5,all,pulse,within_50ms,517,21986,21986,25410,30,17.233333333333334,732.8666666666667,0.0235149640680433
+simulation,0,mouse+pulse_status,PSUIM5,all,pulse,moved_to_floor,0,21986,21986,25410,30,0.0,732.8666666666667,0.0
+simulation,0,mouse+pulse_status,PSUIM5,all,pulse,nonresponse,3424,25410,21986,25410,30,114.13333333333334,732.8666666666667,0.134750098386462
+simulation,0,mouse+pulse_status,PSUIM6,all,no pulse,below_floor,0,90126,90126,106980,30,0.0,3004.2,0.0
+simulation,0,mouse+pulse_status,PSUIM6,all,no pulse,exact_floor,0,90126,90126,106980,30,0.0,3004.2,0.0
+simulation,0,mouse+pulse_status,PSUIM6,all,no pulse,above_floor_to_310,337,90126,90126,106980,30,11.233333333333333,3004.2,0.0037392095510729423
+simulation,0,mouse+pulse_status,PSUIM6,all,no pulse,310_to_325,444,90126,90126,106980,30,14.8,3004.2,0.004926436322481859
+simulation,0,mouse+pulse_status,PSUIM6,all,no pulse,325_to_350,707,90126,90126,106980,30,23.566666666666666,3004.2,0.007844573153141158
+simulation,0,mouse+pulse_status,PSUIM6,all,no pulse,350_to_400,1341,90126,90126,106980,30,44.7,3004.2,0.014879169163171559
+simulation,0,mouse+pulse_status,PSUIM6,all,no pulse,within_10ms,337,90126,90126,106980,30,11.233333333333333,3004.2,0.0037392095510729423
+simulation,0,mouse+pulse_status,PSUIM6,all,no pulse,within_25ms,781,90126,90126,106980,30,26.033333333333335,3004.2,0.008665645873554801
+simulation,0,mouse+pulse_status,PSUIM6,all,no pulse,within_50ms,1488,90126,90126,106980,30,49.6,3004.2,0.016510219026695958
+simulation,0,mouse+pulse_status,PSUIM6,all,no pulse,moved_to_floor,0,90126,90126,106980,30,0.0,3004.2,0.0
+simulation,0,mouse+pulse_status,PSUIM6,all,no pulse,nonresponse,16854,106980,90126,106980,30,561.8,3004.2,0.157543466068424
+simulation,0,mouse+pulse_status,PSUIM6,all,pulse,below_floor,0,56178,56178,68310,30,0.0,1872.6,0.0
+simulation,0,mouse+pulse_status,PSUIM6,all,pulse,exact_floor,0,56178,56178,68310,30,0.0,1872.6,0.0
+simulation,0,mouse+pulse_status,PSUIM6,all,pulse,above_floor_to_310,184,56178,56178,68310,30,6.133333333333334,1872.6,0.003275303499590587
+simulation,0,mouse+pulse_status,PSUIM6,all,pulse,310_to_325,287,56178,56178,68310,30,9.566666666666666,1872.6,0.0051087614368614045
+simulation,0,mouse+pulse_status,PSUIM6,all,pulse,325_to_350,424,56178,56178,68310,30,14.133333333333333,1872.6,0.0075474384990565704
+simulation,0,mouse+pulse_status,PSUIM6,all,pulse,350_to_400,883,56178,56178,68310,30,29.433333333333334,1872.6,0.015717896685535263
+simulation,0,mouse+pulse_status,PSUIM6,all,pulse,within_10ms,184,56178,56178,68310,30,6.133333333333334,1872.6,0.003275303499590587
+simulation,0,mouse+pulse_status,PSUIM6,all,pulse,within_25ms,471,56178,56178,68310,30,15.7,1872.6,0.008384064936451992
+simulation,0,mouse+pulse_status,PSUIM6,all,pulse,within_50ms,895,56178,56178,68310,30,29.833333333333332,1872.6,0.015931503435508563
+simulation,0,mouse+pulse_status,PSUIM6,all,pulse,moved_to_floor,0,56178,56178,68310,30,0.0,1872.6,0.0
+simulation,0,mouse+pulse_status,PSUIM6,all,pulse,nonresponse,12132,68310,56178,68310,30,404.4,1872.6,0.17760210803689064
+simulation,0,mouse+pulse_status,PSUIM7,all,no pulse,below_floor,0,117068,117068,122850,30,0.0,3902.266666666667,0.0
+simulation,0,mouse+pulse_status,PSUIM7,all,no pulse,exact_floor,0,117068,117068,122850,30,0.0,3902.266666666667,0.0
+simulation,0,mouse+pulse_status,PSUIM7,all,no pulse,above_floor_to_310,1209,117068,117068,122850,30,40.3,3902.266666666667,0.0103273311237913
+simulation,0,mouse+pulse_status,PSUIM7,all,no pulse,310_to_325,1726,117068,117068,122850,30,57.53333333333333,3902.266666666667,0.014743567840912974
+simulation,0,mouse+pulse_status,PSUIM7,all,no pulse,325_to_350,2703,117068,117068,122850,30,90.1,3902.266666666667,0.0230891447705607
+simulation,0,mouse+pulse_status,PSUIM7,all,no pulse,350_to_400,4668,117068,117068,122850,30,155.6,3902.266666666667,0.039874261113199166
+simulation,0,mouse+pulse_status,PSUIM7,all,no pulse,within_10ms,1209,117068,117068,122850,30,40.3,3902.266666666667,0.0103273311237913
+simulation,0,mouse+pulse_status,PSUIM7,all,no pulse,within_25ms,2935,117068,117068,122850,30,97.83333333333333,3902.266666666667,0.025070898964704276
+simulation,0,mouse+pulse_status,PSUIM7,all,no pulse,within_50ms,5638,117068,117068,122850,30,187.93333333333334,3902.266666666667,0.048160043735264974
+simulation,0,mouse+pulse_status,PSUIM7,all,no pulse,moved_to_floor,0,117068,117068,122850,30,0.0,3902.266666666667,0.0
+simulation,0,mouse+pulse_status,PSUIM7,all,no pulse,nonresponse,5782,122850,117068,122850,30,192.73333333333332,3902.266666666667,0.047065527065527066
+simulation,0,mouse+pulse_status,PSUIM7,all,pulse,below_floor,0,77863,77863,82200,30,0.0,2595.4333333333334,0.0
+simulation,0,mouse+pulse_status,PSUIM7,all,pulse,exact_floor,0,77863,77863,82200,30,0.0,2595.4333333333334,0.0
+simulation,0,mouse+pulse_status,PSUIM7,all,pulse,above_floor_to_310,828,77863,77863,82200,30,27.6,2595.4333333333334,0.010634062391636593
+simulation,0,mouse+pulse_status,PSUIM7,all,pulse,310_to_325,1228,77863,77863,82200,30,40.93333333333333,2595.4333333333334,0.015771290600156685
+simulation,0,mouse+pulse_status,PSUIM7,all,pulse,325_to_350,1895,77863,77863,82200,30,63.166666666666664,2595.4333333333334,0.02433761863786394
+simulation,0,mouse+pulse_status,PSUIM7,all,pulse,350_to_400,3250,77863,77863,82200,30,108.33333333333333,2595.4333333333334,0.04173997919422576
+simulation,0,mouse+pulse_status,PSUIM7,all,pulse,within_10ms,828,77863,77863,82200,30,27.6,2595.4333333333334,0.010634062391636593
+simulation,0,mouse+pulse_status,PSUIM7,all,pulse,within_25ms,2056,77863,77863,82200,30,68.53333333333333,2595.4333333333334,0.02640535299179328
+simulation,0,mouse+pulse_status,PSUIM7,all,pulse,within_50ms,3951,77863,77863,82200,30,131.7,2595.4333333333334,0.05074297162965722
+simulation,0,mouse+pulse_status,PSUIM7,all,pulse,moved_to_floor,0,77863,77863,82200,30,0.0,2595.4333333333334,0.0
+simulation,0,mouse+pulse_status,PSUIM7,all,pulse,nonresponse,4337,82200,77863,82200,30,144.56666666666666,2595.4333333333334,0.05276155717761557
+simulation,1,overall,all,all,all,below_floor,0,655117,655117,764790,30,0.0,21837.233333333334,0.0
+simulation,1,overall,all,all,all,exact_floor,31,655117,655117,764790,30,1.0333333333333334,21837.233333333334,4.731979173185859e-05
+simulation,1,overall,all,all,all,above_floor_to_310,5614,655117,655117,764790,30,187.13333333333333,21837.233333333334,0.008569461638150132
+simulation,1,overall,all,all,all,310_to_325,7987,655117,655117,764790,30,266.23333333333335,21837.233333333334,0.012191715372979178
+simulation,1,overall,all,all,all,325_to_350,12452,655117,655117,764790,30,415.06666666666666,21837.233333333334,0.01900729182726139
+simulation,1,overall,all,all,all,350_to_400,22311,655117,655117,764790,30,743.7,21837.233333333334,0.034056512042887
+simulation,1,overall,all,all,all,within_10ms,5645,655117,655117,764790,30,188.16666666666666,21837.233333333334,0.00861678142988199
+simulation,1,overall,all,all,all,within_25ms,13632,655117,655117,764790,30,454.4,21837.233333333334,0.02080849680286117
+simulation,1,overall,all,all,all,within_50ms,26084,655117,655117,764790,30,869.4666666666667,21837.233333333334,0.039815788630122556
+simulation,1,overall,all,all,all,moved_to_floor,31,655117,655117,764790,30,1.0333333333333334,21837.233333333334,4.731979173185859e-05
+simulation,1,overall,all,all,all,nonresponse,109673,764790,655117,764790,30,3655.766666666667,21837.233333333334,0.14340276415748113
+simulation,1,mouse,DBM12,all,all,below_floor,0,45497,45497,51000,30,0.0,1516.5666666666666,0.0
+simulation,1,mouse,DBM12,all,all,exact_floor,31,45497,45497,51000,30,1.0333333333333334,1516.5666666666666,0.0006813636063916302
+simulation,1,mouse,DBM12,all,all,above_floor_to_310,681,45497,45497,51000,30,22.7,1516.5666666666666,0.014968019869441941
+simulation,1,mouse,DBM12,all,all,310_to_325,1011,45497,45497,51000,30,33.7,1516.5666666666666,0.022221245356836714
+simulation,1,mouse,DBM12,all,all,325_to_350,1588,45497,45497,51000,30,52.93333333333333,1516.5666666666666,0.034903400224190605
+simulation,1,mouse,DBM12,all,all,350_to_400,3164,45497,45497,51000,30,105.46666666666667,1516.5666666666666,0.06954304679429413
+simulation,1,mouse,DBM12,all,all,within_10ms,712,45497,45497,51000,30,23.733333333333334,1516.5666666666666,0.01564938347583357
+simulation,1,mouse,DBM12,all,all,within_25ms,1723,45497,45497,51000,30,57.43333333333333,1516.5666666666666,0.03787062883267028
+simulation,1,mouse,DBM12,all,all,within_50ms,3311,45497,45497,51000,30,110.36666666666666,1516.5666666666666,0.0727740290568609
+simulation,1,mouse,DBM12,all,all,moved_to_floor,31,45497,45497,51000,30,1.0333333333333334,1516.5666666666666,0.0006813636063916302
+simulation,1,mouse,DBM12,all,all,nonresponse,5503,51000,45497,51000,30,183.43333333333334,1516.5666666666666,0.10790196078431373
+simulation,1,mouse,DBM13,all,all,below_floor,0,20254,20254,21570,30,0.0,675.1333333333333,0.0
+simulation,1,mouse,DBM13,all,all,exact_floor,0,20254,20254,21570,30,0.0,675.1333333333333,0.0
+simulation,1,mouse,DBM13,all,all,above_floor_to_310,259,20254,20254,21570,30,8.633333333333333,675.1333333333333,0.012787597511602647
+simulation,1,mouse,DBM13,all,all,310_to_325,315,20254,20254,21570,30,10.5,675.1333333333333,0.015552483460057272
+simulation,1,mouse,DBM13,all,all,325_to_350,506,20254,20254,21570,30,16.866666666666667,675.1333333333333,0.02498271946282216
+simulation,1,mouse,DBM13,all,all,350_to_400,936,20254,20254,21570,30,31.2,675.1333333333333,0.04621309370988447
+simulation,1,mouse,DBM13,all,all,within_10ms,259,20254,20254,21570,30,8.633333333333333,675.1333333333333,0.012787597511602647
+simulation,1,mouse,DBM13,all,all,within_25ms,574,20254,20254,21570,30,19.133333333333333,675.1333333333333,0.02834008097165992
+simulation,1,mouse,DBM13,all,all,within_50ms,1080,20254,20254,21570,30,36.0,675.1333333333333,0.05332280043448208
+simulation,1,mouse,DBM13,all,all,moved_to_floor,0,20254,20254,21570,30,0.0,675.1333333333333,0.0
+simulation,1,mouse,DBM13,all,all,nonresponse,1316,21570,20254,21570,30,43.86666666666667,675.1333333333333,0.061010662957811775
+simulation,1,mouse,DBM14,all,all,below_floor,0,17521,17521,24870,30,0.0,584.0333333333333,0.0
+simulation,1,mouse,DBM14,all,all,exact_floor,0,17521,17521,24870,30,0.0,584.0333333333333,0.0
+simulation,1,mouse,DBM14,all,all,above_floor_to_310,236,17521,17521,24870,30,7.866666666666666,584.0333333333333,0.013469550824724617
+simulation,1,mouse,DBM14,all,all,310_to_325,364,17521,17521,24870,30,12.133333333333333,584.0333333333333,0.020775069916100678
+simulation,1,mouse,DBM14,all,all,325_to_350,518,17521,17521,24870,30,17.266666666666666,584.0333333333333,0.029564522572912505
+simulation,1,mouse,DBM14,all,all,350_to_400,930,17521,17521,24870,30,31.0,584.0333333333333,0.05307916214827921
+simulation,1,mouse,DBM14,all,all,within_10ms,236,17521,17521,24870,30,7.866666666666666,584.0333333333333,0.013469550824724617
+simulation,1,mouse,DBM14,all,all,within_25ms,600,17521,17521,24870,30,20.0,584.0333333333333,0.03424462074082529
+simulation,1,mouse,DBM14,all,all,within_50ms,1118,17521,17521,24870,30,37.266666666666666,584.0333333333333,0.0638091433137378
+simulation,1,mouse,DBM14,all,all,moved_to_floor,0,17521,17521,24870,30,0.0,584.0333333333333,0.0
+simulation,1,mouse,DBM14,all,all,nonresponse,7349,24870,17521,24870,30,244.96666666666667,584.0333333333333,0.29549658222758346
+simulation,1,mouse,DBM15,all,all,below_floor,0,29046,29046,32850,30,0.0,968.2,0.0
+simulation,1,mouse,DBM15,all,all,exact_floor,0,29046,29046,32850,30,0.0,968.2,0.0
+simulation,1,mouse,DBM15,all,all,above_floor_to_310,201,29046,29046,32850,30,6.7,968.2,0.006920057839289403
+simulation,1,mouse,DBM15,all,all,310_to_325,291,29046,29046,32850,30,9.7,968.2,0.010018591200165254
+simulation,1,mouse,DBM15,all,all,325_to_350,471,29046,29046,32850,30,15.7,968.2,0.01621565792191696
+simulation,1,mouse,DBM15,all,all,350_to_400,797,29046,29046,32850,30,26.566666666666666,968.2,0.02743923431797838
+simulation,1,mouse,DBM15,all,all,within_10ms,201,29046,29046,32850,30,6.7,968.2,0.006920057839289403
+simulation,1,mouse,DBM15,all,all,within_25ms,492,29046,29046,32850,30,16.4,968.2,0.01693864903945466
+simulation,1,mouse,DBM15,all,all,within_50ms,963,29046,29046,32850,30,32.1,968.2,0.033154306961371616
+simulation,1,mouse,DBM15,all,all,moved_to_floor,0,29046,29046,32850,30,0.0,968.2,0.0
+simulation,1,mouse,DBM15,all,all,nonresponse,3804,32850,29046,32850,30,126.8,968.2,0.11579908675799087
+simulation,1,mouse,DBM5,all,all,below_floor,0,62246,62246,79380,30,0.0,2074.866666666667,0.0
+simulation,1,mouse,DBM5,all,all,exact_floor,0,62246,62246,79380,30,0.0,2074.866666666667,0.0
+simulation,1,mouse,DBM5,all,all,above_floor_to_310,694,62246,62246,79380,30,23.133333333333333,2074.866666666667,0.011149310799087491
+simulation,1,mouse,DBM5,all,all,310_to_325,978,62246,62246,79380,30,32.6,2074.866666666667,0.015711852970472
+simulation,1,mouse,DBM5,all,all,325_to_350,1484,62246,62246,79380,30,49.46666666666667,2074.866666666667,0.023840889374417633
+simulation,1,mouse,DBM5,all,all,350_to_400,2668,62246,62246,79380,30,88.93333333333334,2074.866666666667,0.042862191948076986
+simulation,1,mouse,DBM5,all,all,within_10ms,694,62246,62246,79380,30,23.133333333333333,2074.866666666667,0.011149310799087491
+simulation,1,mouse,DBM5,all,all,within_25ms,1672,62246,62246,79380,30,55.733333333333334,2074.866666666667,0.02686116376955949
+simulation,1,mouse,DBM5,all,all,within_50ms,3156,62246,62246,79380,30,105.2,2074.866666666667,0.050702053143977126
+simulation,1,mouse,DBM5,all,all,moved_to_floor,0,62246,62246,79380,30,0.0,2074.866666666667,0.0
+simulation,1,mouse,DBM5,all,all,nonresponse,17134,79380,62246,79380,30,571.1333333333333,2074.866666666667,0.21584782060972538
+simulation,1,mouse,DBM6,all,all,below_floor,0,69895,69895,96510,30,0.0,2329.8333333333335,0.0
+simulation,1,mouse,DBM6,all,all,exact_floor,0,69895,69895,96510,30,0.0,2329.8333333333335,0.0
+simulation,1,mouse,DBM6,all,all,above_floor_to_310,591,69895,69895,96510,30,19.7,2329.8333333333335,0.00845554045353745
+simulation,1,mouse,DBM6,all,all,310_to_325,848,69895,69895,96510,30,28.266666666666666,2329.8333333333335,0.012132484440947135
+simulation,1,mouse,DBM6,all,all,325_to_350,1276,69895,69895,96510,30,42.53333333333333,2329.8333333333335,0.01825595536161385
+simulation,1,mouse,DBM6,all,all,350_to_400,2305,69895,69895,96510,30,76.83333333333333,2329.8333333333335,0.03297803848630088
+simulation,1,mouse,DBM6,all,all,within_10ms,591,69895,69895,96510,30,19.7,2329.8333333333335,0.00845554045353745
+simulation,1,mouse,DBM6,all,all,within_25ms,1439,69895,69895,96510,30,47.96666666666667,2329.8333333333335,0.020588024894484584
+simulation,1,mouse,DBM6,all,all,within_50ms,2715,69895,69895,96510,30,90.5,2329.8333333333335,0.038843980256098434
+simulation,1,mouse,DBM6,all,all,moved_to_floor,0,69895,69895,96510,30,0.0,2329.8333333333335,0.0
+simulation,1,mouse,DBM6,all,all,nonresponse,26615,96510,69895,96510,30,887.1666666666666,2329.8333333333335,0.2757745311366698
+simulation,1,mouse,PSUIM10,all,all,below_floor,0,11776,11776,12750,30,0.0,392.53333333333336,0.0
+simulation,1,mouse,PSUIM10,all,all,exact_floor,0,11776,11776,12750,30,0.0,392.53333333333336,0.0
+simulation,1,mouse,PSUIM10,all,all,above_floor_to_310,62,11776,11776,12750,30,2.066666666666667,392.53333333333336,0.005264945652173913
+simulation,1,mouse,PSUIM10,all,all,310_to_325,81,11776,11776,12750,30,2.7,392.53333333333336,0.006878396739130435
+simulation,1,mouse,PSUIM10,all,all,325_to_350,128,11776,11776,12750,30,4.266666666666667,392.53333333333336,0.010869565217391304
+simulation,1,mouse,PSUIM10,all,all,350_to_400,192,11776,11776,12750,30,6.4,392.53333333333336,0.016304347826086956
+simulation,1,mouse,PSUIM10,all,all,within_10ms,62,11776,11776,12750,30,2.066666666666667,392.53333333333336,0.005264945652173913
+simulation,1,mouse,PSUIM10,all,all,within_25ms,143,11776,11776,12750,30,4.766666666666667,392.53333333333336,0.012143342391304348
+simulation,1,mouse,PSUIM10,all,all,within_50ms,271,11776,11776,12750,30,9.033333333333333,392.53333333333336,0.023012907608695652
+simulation,1,mouse,PSUIM10,all,all,moved_to_floor,0,11776,11776,12750,30,0.0,392.53333333333336,0.0
+simulation,1,mouse,PSUIM10,all,all,nonresponse,974,12750,11776,12750,30,32.46666666666667,392.53333333333336,0.0763921568627451
+simulation,1,mouse,PSUIM5,all,all,below_floor,0,57437,57437,65520,30,0.0,1914.5666666666666,0.0
+simulation,1,mouse,PSUIM5,all,all,exact_floor,0,57437,57437,65520,30,0.0,1914.5666666666666,0.0
+simulation,1,mouse,PSUIM5,all,all,above_floor_to_310,282,57437,57437,65520,30,9.4,1914.5666666666666,0.004909727179344325
+simulation,1,mouse,PSUIM5,all,all,310_to_325,374,57437,57437,65520,30,12.466666666666667,1914.5666666666666,0.0065114821456552395
+simulation,1,mouse,PSUIM5,all,all,325_to_350,596,57437,57437,65520,30,19.866666666666667,1914.5666666666666,0.010376586520883751
+simulation,1,mouse,PSUIM5,all,all,350_to_400,1029,57437,57437,65520,30,34.3,1914.5666666666666,0.017915281090586207
+simulation,1,mouse,PSUIM5,all,all,within_10ms,282,57437,57437,65520,30,9.4,1914.5666666666666,0.004909727179344325
+simulation,1,mouse,PSUIM5,all,all,within_25ms,656,57437,57437,65520,30,21.866666666666667,1914.5666666666666,0.011421209324999565
+simulation,1,mouse,PSUIM5,all,all,within_50ms,1252,57437,57437,65520,30,41.733333333333334,1914.5666666666666,0.021797795845883317
+simulation,1,mouse,PSUIM5,all,all,moved_to_floor,0,57437,57437,65520,30,0.0,1914.5666666666666,0.0
+simulation,1,mouse,PSUIM5,all,all,nonresponse,8083,65520,57437,65520,30,269.43333333333334,1914.5666666666666,0.12336691086691087
+simulation,1,mouse,PSUIM6,all,all,below_floor,0,146432,146432,175290,30,0.0,4881.066666666667,0.0
+simulation,1,mouse,PSUIM6,all,all,exact_floor,0,146432,146432,175290,30,0.0,4881.066666666667,0.0
+simulation,1,mouse,PSUIM6,all,all,above_floor_to_310,536,146432,146432,175290,30,17.866666666666667,4881.066666666667,0.003660402097902098
+simulation,1,mouse,PSUIM6,all,all,310_to_325,741,146432,146432,175290,30,24.7,4881.066666666667,0.005060369318181818
+simulation,1,mouse,PSUIM6,all,all,325_to_350,1155,146432,146432,175290,30,38.5,4881.066666666667,0.007887620192307692
+simulation,1,mouse,PSUIM6,all,all,350_to_400,2369,146432,146432,175290,30,78.96666666666667,4881.066666666667,0.01617815777972028
+simulation,1,mouse,PSUIM6,all,all,within_10ms,536,146432,146432,175290,30,17.866666666666667,4881.066666666667,0.003660402097902098
+simulation,1,mouse,PSUIM6,all,all,within_25ms,1277,146432,146432,175290,30,42.56666666666667,4881.066666666667,0.008720771416083916
+simulation,1,mouse,PSUIM6,all,all,within_50ms,2432,146432,146432,175290,30,81.06666666666666,4881.066666666667,0.016608391608391608
+simulation,1,mouse,PSUIM6,all,all,moved_to_floor,0,146432,146432,175290,30,0.0,4881.066666666667,0.0
+simulation,1,mouse,PSUIM6,all,all,nonresponse,28858,175290,146432,175290,30,961.9333333333333,4881.066666666667,0.16463004164527353
+simulation,1,mouse,PSUIM7,all,all,below_floor,0,195013,195013,205050,30,0.0,6500.433333333333,0.0
+simulation,1,mouse,PSUIM7,all,all,exact_floor,0,195013,195013,205050,30,0.0,6500.433333333333,0.0
+simulation,1,mouse,PSUIM7,all,all,above_floor_to_310,2072,195013,195013,205050,30,69.06666666666666,6500.433333333333,0.010624932696794572
+simulation,1,mouse,PSUIM7,all,all,310_to_325,2984,195013,195013,205050,30,99.46666666666667,6500.433333333333,0.015301543999630794
+simulation,1,mouse,PSUIM7,all,all,325_to_350,4730,195013,195013,205050,30,157.66666666666666,6500.433333333333,0.024254793270192244
+simulation,1,mouse,PSUIM7,all,all,350_to_400,7921,195013,195013,205050,30,264.03333333333336,6500.433333333333,0.040617804966848366
+simulation,1,mouse,PSUIM7,all,all,within_10ms,2072,195013,195013,205050,30,69.06666666666666,6500.433333333333,0.010624932696794572
+simulation,1,mouse,PSUIM7,all,all,within_25ms,5056,195013,195013,205050,30,168.53333333333333,6500.433333333333,0.025926476696425366
+simulation,1,mouse,PSUIM7,all,all,within_50ms,9786,195013,195013,205050,30,326.2,6500.433333333333,0.05018126996661761
+simulation,1,mouse,PSUIM7,all,all,moved_to_floor,0,195013,195013,205050,30,0.0,6500.433333333333,0.0
+simulation,1,mouse,PSUIM7,all,all,nonresponse,10037,205050,195013,205050,30,334.56666666666666,6500.433333333333,0.048949036820287735
+simulation,1,site,all,ucla,all,below_floor,0,410658,410658,458610,30,0.0,13688.6,0.0
+simulation,1,site,all,ucla,all,exact_floor,0,410658,410658,458610,30,0.0,13688.6,0.0
+simulation,1,site,all,ucla,all,above_floor_to_310,2952,410658,410658,458610,30,98.4,13688.6,0.007188463392896279
+simulation,1,site,all,ucla,all,310_to_325,4180,410658,410658,458610,30,139.33333333333334,13688.6,0.010178786240618715
+simulation,1,site,all,ucla,all,325_to_350,6609,410658,410658,458610,30,220.3,13688.6,0.0160936837952749
+simulation,1,site,all,ucla,all,350_to_400,11511,410658,410658,458610,30,383.7,13688.6,0.028030624022909574
+simulation,1,site,all,ucla,all,within_10ms,2952,410658,410658,458610,30,98.4,13688.6,0.007188463392896279
+simulation,1,site,all,ucla,all,within_25ms,7132,410658,410658,458610,30,237.73333333333332,13688.6,0.017367249633514992
+simulation,1,site,all,ucla,all,within_50ms,13741,410658,410658,458610,30,458.03333333333336,13688.6,0.03346093342878989
+simulation,1,site,all,ucla,all,moved_to_floor,0,410658,410658,458610,30,0.0,13688.6,0.0
+simulation,1,site,all,ucla,all,nonresponse,47952,458610,410658,458610,30,1598.4,13688.6,0.10455942958068948
+simulation,1,site,all,uw,all,below_floor,0,244459,244459,306180,30,0.0,8148.633333333333,0.0
+simulation,1,site,all,uw,all,exact_floor,31,244459,244459,306180,30,1.0333333333333334,8148.633333333333,0.00012681063082152836
+simulation,1,site,all,uw,all,above_floor_to_310,2662,244459,244459,306180,30,88.73333333333333,8148.633333333333,0.010889351588609951
+simulation,1,site,all,uw,all,310_to_325,3807,244459,244459,306180,30,126.9,8148.633333333333,0.015573163597985756
+simulation,1,site,all,uw,all,325_to_350,5843,244459,244459,306180,30,194.76666666666668,8148.633333333333,0.02390175857710291
+simulation,1,site,all,uw,all,350_to_400,10800,244459,244459,306180,30,360.0,8148.633333333333,0.04417918751201633
+simulation,1,site,all,uw,all,within_10ms,2693,244459,244459,306180,30,89.76666666666667,8148.633333333333,0.01101616221943148
+simulation,1,site,all,uw,all,within_25ms,6500,244459,244459,306180,30,216.66666666666666,8148.633333333333,0.026589325817417235
+simulation,1,site,all,uw,all,within_50ms,12343,244459,244459,306180,30,411.43333333333334,8148.633333333333,0.050491084394520144
+simulation,1,site,all,uw,all,moved_to_floor,31,244459,244459,306180,30,1.0333333333333334,8148.633333333333,0.00012681063082152836
+simulation,1,site,all,uw,all,nonresponse,61721,306180,244459,306180,30,2057.366666666667,8148.633333333333,0.20158403553465282
+simulation,1,pulse_status,all,all,no pulse,below_floor,0,365722,365722,420420,30,0.0,12190.733333333334,0.0
+simulation,1,pulse_status,all,all,no pulse,exact_floor,15,365722,365722,420420,30,0.5,12190.733333333334,4.1014759844909524e-05
+simulation,1,pulse_status,all,all,no pulse,above_floor_to_310,3053,365722,365722,420420,30,101.76666666666667,12190.733333333334,0.008347870787100585
+simulation,1,pulse_status,all,all,no pulse,310_to_325,4266,365722,365722,420420,30,142.2,12190.733333333334,0.011664597699892268
+simulation,1,pulse_status,all,all,no pulse,325_to_350,6659,365722,365722,420420,30,221.96666666666667,12190.733333333334,0.018207819053816833
+simulation,1,pulse_status,all,all,no pulse,350_to_400,11919,365722,365722,420420,30,397.3,12190.733333333334,0.0325903281727651
+simulation,1,pulse_status,all,all,no pulse,within_10ms,3068,365722,365722,420420,30,102.26666666666667,12190.733333333334,0.008388885546945495
+simulation,1,pulse_status,all,all,no pulse,within_25ms,7334,365722,365722,420420,30,244.46666666666667,12190.733333333334,0.020053483246837762
+simulation,1,pulse_status,all,all,no pulse,within_50ms,13993,365722,365722,420420,30,466.43333333333334,12190.733333333334,0.038261302300654595
+simulation,1,pulse_status,all,all,no pulse,moved_to_floor,15,365722,365722,420420,30,0.5,12190.733333333334,4.1014759844909524e-05
+simulation,1,pulse_status,all,all,no pulse,nonresponse,54698,420420,365722,420420,30,1823.2666666666667,12190.733333333334,0.1301032301032301
+simulation,1,pulse_status,all,all,pulse,below_floor,0,289395,289395,344370,30,0.0,9646.5,0.0
+simulation,1,pulse_status,all,all,pulse,exact_floor,16,289395,289395,344370,30,0.5333333333333333,9646.5,5.5287755489901346e-05
+simulation,1,pulse_status,all,all,pulse,above_floor_to_310,2561,289395,289395,344370,30,85.36666666666666,9646.5,0.008849496363102335
+simulation,1,pulse_status,all,all,pulse,310_to_325,3721,289395,289395,344370,30,124.03333333333333,9646.5,0.012857858636120182
+simulation,1,pulse_status,all,all,pulse,325_to_350,5793,289395,289395,344370,30,193.1,9646.5,0.020017622972062405
+simulation,1,pulse_status,all,all,pulse,350_to_400,10392,289395,289395,344370,30,346.4,9646.5,0.035909397190690924
+simulation,1,pulse_status,all,all,pulse,within_10ms,2577,289395,289395,344370,30,85.9,9646.5,0.008904784118592236
+simulation,1,pulse_status,all,all,pulse,within_25ms,6298,289395,289395,344370,30,209.93333333333334,9646.5,0.021762642754712416
+simulation,1,pulse_status,all,all,pulse,within_50ms,12091,289395,289395,344370,30,403.03333333333336,9646.5,0.041780265726774825
+simulation,1,pulse_status,all,all,pulse,moved_to_floor,16,289395,289395,344370,30,0.5333333333333333,9646.5,5.5287755489901346e-05
+simulation,1,pulse_status,all,all,pulse,nonresponse,54975,344370,289395,344370,30,1832.5,9646.5,0.15963934140604583
+simulation,1,site+pulse_status,all,ucla,no pulse,below_floor,0,250185,250185,277710,30,0.0,8339.5,0.0
+simulation,1,site+pulse_status,all,ucla,no pulse,exact_floor,0,250185,250185,277710,30,0.0,8339.5,0.0
+simulation,1,site+pulse_status,all,ucla,no pulse,above_floor_to_310,1784,250185,250185,277710,30,59.46666666666667,8339.5,0.0071307232647840595
+simulation,1,site+pulse_status,all,ucla,no pulse,310_to_325,2487,250185,250185,277710,30,82.9,8339.5,0.009940643923496613
+simulation,1,site+pulse_status,all,ucla,no pulse,325_to_350,3980,250185,250185,277710,30,132.66666666666666,8339.5,0.015908227911345604
+simulation,1,site+pulse_status,all,ucla,no pulse,350_to_400,6837,250185,250185,277710,30,227.9,8339.5,0.027327777444690927
+simulation,1,site+pulse_status,all,ucla,no pulse,within_10ms,1784,250185,250185,277710,30,59.46666666666667,8339.5,0.0071307232647840595
+simulation,1,site+pulse_status,all,ucla,no pulse,within_25ms,4271,250185,250185,277710,30,142.36666666666667,8339.5,0.017071367188280673
+simulation,1,site+pulse_status,all,ucla,no pulse,within_50ms,8251,250185,250185,277710,30,275.03333333333336,8339.5,0.03297959509962628
+simulation,1,site+pulse_status,all,ucla,no pulse,moved_to_floor,0,250185,250185,277710,30,0.0,8339.5,0.0
+simulation,1,site+pulse_status,all,ucla,no pulse,nonresponse,27525,277710,250185,277710,30,917.5,8339.5,0.09911418386086206
+simulation,1,site+pulse_status,all,ucla,pulse,below_floor,0,160473,160473,180900,30,0.0,5349.1,0.0
+simulation,1,site+pulse_status,all,ucla,pulse,exact_floor,0,160473,160473,180900,30,0.0,5349.1,0.0
+simulation,1,site+pulse_status,all,ucla,pulse,above_floor_to_310,1168,160473,160473,180900,30,38.93333333333333,5349.1,0.00727848298467655
+simulation,1,site+pulse_status,all,ucla,pulse,310_to_325,1693,160473,160473,180900,30,56.43333333333333,5349.1,0.010550061381042294
+simulation,1,site+pulse_status,all,ucla,pulse,325_to_350,2629,160473,160473,180900,30,87.63333333333334,5349.1,0.016382818293420077
+simulation,1,site+pulse_status,all,ucla,pulse,350_to_400,4674,160473,160473,180900,30,155.8,5349.1,0.029126395094501878
+simulation,1,site+pulse_status,all,ucla,pulse,within_10ms,1168,160473,160473,180900,30,38.93333333333333,5349.1,0.00727848298467655
+simulation,1,site+pulse_status,all,ucla,pulse,within_25ms,2861,160473,160473,180900,30,95.36666666666666,5349.1,0.017828544365718842
+simulation,1,site+pulse_status,all,ucla,pulse,within_50ms,5490,160473,160473,180900,30,183.0,5349.1,0.03421136265913892
+simulation,1,site+pulse_status,all,ucla,pulse,moved_to_floor,0,160473,160473,180900,30,0.0,5349.1,0.0
+simulation,1,site+pulse_status,all,ucla,pulse,nonresponse,20427,180900,160473,180900,30,680.9,5349.1,0.11291873963515754
+simulation,1,site+pulse_status,all,uw,no pulse,below_floor,0,115537,115537,142710,30,0.0,3851.233333333333,0.0
+simulation,1,site+pulse_status,all,uw,no pulse,exact_floor,15,115537,115537,142710,30,0.5,3851.233333333333,0.00012982853977513696
+simulation,1,site+pulse_status,all,uw,no pulse,above_floor_to_310,1269,115537,115537,142710,30,42.3,3851.233333333333,0.010983494464976588
+simulation,1,site+pulse_status,all,uw,no pulse,310_to_325,1779,115537,115537,142710,30,59.3,3851.233333333333,0.015397664817331244
+simulation,1,site+pulse_status,all,uw,no pulse,325_to_350,2679,115537,115537,142710,30,89.3,3851.233333333333,0.02318737720383946
+simulation,1,site+pulse_status,all,uw,no pulse,350_to_400,5082,115537,115537,142710,30,169.4,3851.233333333333,0.04398590927581641
+simulation,1,site+pulse_status,all,uw,no pulse,within_10ms,1284,115537,115537,142710,30,42.8,3851.233333333333,0.011113323004751725
+simulation,1,site+pulse_status,all,uw,no pulse,within_25ms,3063,115537,115537,142710,30,102.1,3851.233333333333,0.026510987822082967
+simulation,1,site+pulse_status,all,uw,no pulse,within_50ms,5742,115537,115537,142710,30,191.4,3851.233333333333,0.04969836502592243
+simulation,1,site+pulse_status,all,uw,no pulse,moved_to_floor,15,115537,115537,142710,30,0.5,3851.233333333333,0.00012982853977513696
+simulation,1,site+pulse_status,all,uw,no pulse,nonresponse,27173,142710,115537,142710,30,905.7666666666667,3851.233333333333,0.1904071193329129
+simulation,1,site+pulse_status,all,uw,pulse,below_floor,0,128922,128922,163470,30,0.0,4297.4,0.0
+simulation,1,site+pulse_status,all,uw,pulse,exact_floor,16,128922,128922,163470,30,0.5333333333333333,4297.4,0.00012410604861854454
+simulation,1,site+pulse_status,all,uw,pulse,above_floor_to_310,1393,128922,128922,163470,30,46.43333333333333,4297.4,0.010804982857852035
+simulation,1,site+pulse_status,all,uw,pulse,310_to_325,2028,128922,128922,163470,30,67.6,4297.4,0.01573044166240052
+simulation,1,site+pulse_status,all,uw,pulse,325_to_350,3164,128922,128922,163470,30,105.46666666666667,4297.4,0.024541971114317183
+simulation,1,site+pulse_status,all,uw,pulse,350_to_400,5718,128922,128922,163470,30,190.6,4297.4,0.04435239912505236
+simulation,1,site+pulse_status,all,uw,pulse,within_10ms,1409,128922,128922,163470,30,46.96666666666667,4297.4,0.01092908890647058
+simulation,1,site+pulse_status,all,uw,pulse,within_25ms,3437,128922,128922,163470,30,114.56666666666666,4297.4,0.0266595305688711
+simulation,1,site+pulse_status,all,uw,pulse,within_50ms,6601,128922,128922,163470,30,220.03333333333333,4297.4,0.05120150168318829
+simulation,1,site+pulse_status,all,uw,pulse,moved_to_floor,16,128922,128922,163470,30,0.5333333333333333,4297.4,0.00012410604861854454
+simulation,1,site+pulse_status,all,uw,pulse,nonresponse,34548,163470,128922,163470,30,1151.6,4297.4,0.21134153055606533
+simulation,1,mouse+pulse_status,DBM12,all,no pulse,below_floor,0,21160,21160,23550,30,0.0,705.3333333333334,0.0
+simulation,1,mouse+pulse_status,DBM12,all,no pulse,exact_floor,15,21160,21160,23550,30,0.5,705.3333333333334,0.0007088846880907373
+simulation,1,mouse+pulse_status,DBM12,all,no pulse,above_floor_to_310,324,21160,21160,23550,30,10.8,705.3333333333334,0.015311909262759925
+simulation,1,mouse+pulse_status,DBM12,all,no pulse,310_to_325,482,21160,21160,23550,30,16.066666666666666,705.3333333333334,0.02277882797731569
+simulation,1,mouse+pulse_status,DBM12,all,no pulse,325_to_350,713,21160,21160,23550,30,23.766666666666666,705.3333333333334,0.03369565217391304
+simulation,1,mouse+pulse_status,DBM12,all,no pulse,350_to_400,1490,21160,21160,23550,30,49.666666666666664,705.3333333333334,0.07041587901701324
+simulation,1,mouse+pulse_status,DBM12,all,no pulse,within_10ms,339,21160,21160,23550,30,11.3,705.3333333333334,0.01602079395085066
+simulation,1,mouse+pulse_status,DBM12,all,no pulse,within_25ms,821,21160,21160,23550,30,27.366666666666667,705.3333333333334,0.03879962192816635
+simulation,1,mouse+pulse_status,DBM12,all,no pulse,within_50ms,1534,21160,21160,23550,30,51.13333333333333,705.3333333333334,0.0724952741020794
+simulation,1,mouse+pulse_status,DBM12,all,no pulse,moved_to_floor,15,21160,21160,23550,30,0.5,705.3333333333334,0.0007088846880907373
+simulation,1,mouse+pulse_status,DBM12,all,no pulse,nonresponse,2390,23550,21160,23550,30,79.66666666666667,705.3333333333334,0.10148619957537156
+simulation,1,mouse+pulse_status,DBM12,all,pulse,below_floor,0,24337,24337,27450,30,0.0,811.2333333333333,0.0
+simulation,1,mouse+pulse_status,DBM12,all,pulse,exact_floor,16,24337,24337,27450,30,0.5333333333333333,811.2333333333333,0.0006574351810001233
+simulation,1,mouse+pulse_status,DBM12,all,pulse,above_floor_to_310,357,24337,24337,27450,30,11.9,811.2333333333333,0.01466902247606525
+simulation,1,mouse+pulse_status,DBM12,all,pulse,310_to_325,529,24337,24337,27450,30,17.633333333333333,811.2333333333333,0.021736450671816576
+simulation,1,mouse+pulse_status,DBM12,all,pulse,325_to_350,875,24337,24337,27450,30,29.166666666666668,811.2333333333333,0.03595348646094424
+simulation,1,mouse+pulse_status,DBM12,all,pulse,350_to_400,1674,24337,24337,27450,30,55.8,811.2333333333333,0.0687841558121379
+simulation,1,mouse+pulse_status,DBM12,all,pulse,within_10ms,373,24337,24337,27450,30,12.433333333333334,811.2333333333333,0.015326457657065374
+simulation,1,mouse+pulse_status,DBM12,all,pulse,within_25ms,902,24337,24337,27450,30,30.066666666666666,811.2333333333333,0.03706290832888195
+simulation,1,mouse+pulse_status,DBM12,all,pulse,within_50ms,1777,24337,24337,27450,30,59.233333333333334,811.2333333333333,0.07301639478982619
+simulation,1,mouse+pulse_status,DBM12,all,pulse,moved_to_floor,16,24337,24337,27450,30,0.5333333333333333,811.2333333333333,0.0006574351810001233
+simulation,1,mouse+pulse_status,DBM12,all,pulse,nonresponse,3113,27450,24337,27450,30,103.76666666666667,811.2333333333333,0.11340619307832422
+simulation,1,mouse+pulse_status,DBM13,all,no pulse,below_floor,0,9784,9784,10410,30,0.0,326.1333333333333,0.0
+simulation,1,mouse+pulse_status,DBM13,all,no pulse,exact_floor,0,9784,9784,10410,30,0.0,326.1333333333333,0.0
+simulation,1,mouse+pulse_status,DBM13,all,no pulse,above_floor_to_310,126,9784,9784,10410,30,4.2,326.1333333333333,0.012878168438266557
+simulation,1,mouse+pulse_status,DBM13,all,no pulse,310_to_325,139,9784,9784,10410,30,4.633333333333334,326.1333333333333,0.014206868356500408
+simulation,1,mouse+pulse_status,DBM13,all,no pulse,325_to_350,241,9784,9784,10410,30,8.033333333333333,326.1333333333333,0.02463205233033524
+simulation,1,mouse+pulse_status,DBM13,all,no pulse,350_to_400,461,9784,9784,10410,30,15.366666666666667,326.1333333333333,0.04711774325429272
+simulation,1,mouse+pulse_status,DBM13,all,no pulse,within_10ms,126,9784,9784,10410,30,4.2,326.1333333333333,0.012878168438266557
+simulation,1,mouse+pulse_status,DBM13,all,no pulse,within_25ms,265,9784,9784,10410,30,8.833333333333334,326.1333333333333,0.027085036794766967
+simulation,1,mouse+pulse_status,DBM13,all,no pulse,within_50ms,506,9784,9784,10410,30,16.866666666666667,326.1333333333333,0.05171708912510221
+simulation,1,mouse+pulse_status,DBM13,all,no pulse,moved_to_floor,0,9784,9784,10410,30,0.0,326.1333333333333,0.0
+simulation,1,mouse+pulse_status,DBM13,all,no pulse,nonresponse,626,10410,9784,10410,30,20.866666666666667,326.1333333333333,0.06013448607108549
+simulation,1,mouse+pulse_status,DBM13,all,pulse,below_floor,0,10470,10470,11160,30,0.0,349.0,0.0
+simulation,1,mouse+pulse_status,DBM13,all,pulse,exact_floor,0,10470,10470,11160,30,0.0,349.0,0.0
+simulation,1,mouse+pulse_status,DBM13,all,pulse,above_floor_to_310,133,10470,10470,11160,30,4.433333333333334,349.0,0.012702960840496658
+simulation,1,mouse+pulse_status,DBM13,all,pulse,310_to_325,176,10470,10470,11160,30,5.866666666666666,349.0,0.016809933142311367
+simulation,1,mouse+pulse_status,DBM13,all,pulse,325_to_350,265,10470,10470,11160,30,8.833333333333334,349.0,0.025310410697230182
+simulation,1,mouse+pulse_status,DBM13,all,pulse,350_to_400,475,10470,10470,11160,30,15.833333333333334,349.0,0.04536771728748806
+simulation,1,mouse+pulse_status,DBM13,all,pulse,within_10ms,133,10470,10470,11160,30,4.433333333333334,349.0,0.012702960840496658
+simulation,1,mouse+pulse_status,DBM13,all,pulse,within_25ms,309,10470,10470,11160,30,10.3,349.0,0.029512893982808024
+simulation,1,mouse+pulse_status,DBM13,all,pulse,within_50ms,574,10470,10470,11160,30,19.133333333333333,349.0,0.0548233046800382
+simulation,1,mouse+pulse_status,DBM13,all,pulse,moved_to_floor,0,10470,10470,11160,30,0.0,349.0,0.0
+simulation,1,mouse+pulse_status,DBM13,all,pulse,nonresponse,690,11160,10470,11160,30,23.0,349.0,0.06182795698924731
+simulation,1,mouse+pulse_status,DBM14,all,no pulse,below_floor,0,8520,8520,11880,30,0.0,284.0,0.0
+simulation,1,mouse+pulse_status,DBM14,all,no pulse,exact_floor,0,8520,8520,11880,30,0.0,284.0,0.0
+simulation,1,mouse+pulse_status,DBM14,all,no pulse,above_floor_to_310,118,8520,8520,11880,30,3.933333333333333,284.0,0.013849765258215962
+simulation,1,mouse+pulse_status,DBM14,all,no pulse,310_to_325,158,8520,8520,11880,30,5.266666666666667,284.0,0.018544600938967135
+simulation,1,mouse+pulse_status,DBM14,all,no pulse,325_to_350,236,8520,8520,11880,30,7.866666666666666,284.0,0.027699530516431925
+simulation,1,mouse+pulse_status,DBM14,all,no pulse,350_to_400,440,8520,8520,11880,30,14.666666666666666,284.0,0.051643192488262914
+simulation,1,mouse+pulse_status,DBM14,all,no pulse,within_10ms,118,8520,8520,11880,30,3.933333333333333,284.0,0.013849765258215962
+simulation,1,mouse+pulse_status,DBM14,all,no pulse,within_25ms,276,8520,8520,11880,30,9.2,284.0,0.0323943661971831
+simulation,1,mouse+pulse_status,DBM14,all,no pulse,within_50ms,512,8520,8520,11880,30,17.066666666666666,284.0,0.06009389671361502
+simulation,1,mouse+pulse_status,DBM14,all,no pulse,moved_to_floor,0,8520,8520,11880,30,0.0,284.0,0.0
+simulation,1,mouse+pulse_status,DBM14,all,no pulse,nonresponse,3360,11880,8520,11880,30,112.0,284.0,0.2828282828282828
+simulation,1,mouse+pulse_status,DBM14,all,pulse,below_floor,0,9001,9001,12990,30,0.0,300.03333333333336,0.0
+simulation,1,mouse+pulse_status,DBM14,all,pulse,exact_floor,0,9001,9001,12990,30,0.0,300.03333333333336,0.0
+simulation,1,mouse+pulse_status,DBM14,all,pulse,above_floor_to_310,118,9001,9001,12990,30,3.933333333333333,300.03333333333336,0.01310965448283524
+simulation,1,mouse+pulse_status,DBM14,all,pulse,310_to_325,206,9001,9001,12990,30,6.866666666666666,300.03333333333336,0.022886345961559827
+simulation,1,mouse+pulse_status,DBM14,all,pulse,325_to_350,282,9001,9001,12990,30,9.4,300.03333333333336,0.031329852238640155
+simulation,1,mouse+pulse_status,DBM14,all,pulse,350_to_400,490,9001,9001,12990,30,16.333333333333332,300.03333333333336,0.054438395733807356
+simulation,1,mouse+pulse_status,DBM14,all,pulse,within_10ms,118,9001,9001,12990,30,3.933333333333333,300.03333333333336,0.01310965448283524
+simulation,1,mouse+pulse_status,DBM14,all,pulse,within_25ms,324,9001,9001,12990,30,10.8,300.03333333333336,0.03599600044439507
+simulation,1,mouse+pulse_status,DBM14,all,pulse,within_50ms,606,9001,9001,12990,30,20.2,300.03333333333336,0.06732585268303522
+simulation,1,mouse+pulse_status,DBM14,all,pulse,moved_to_floor,0,9001,9001,12990,30,0.0,300.03333333333336,0.0
+simulation,1,mouse+pulse_status,DBM14,all,pulse,nonresponse,3989,12990,9001,12990,30,132.96666666666667,300.03333333333336,0.3070823710546574
+simulation,1,mouse+pulse_status,DBM15,all,no pulse,below_floor,0,13702,13702,15420,30,0.0,456.73333333333335,0.0
+simulation,1,mouse+pulse_status,DBM15,all,no pulse,exact_floor,0,13702,13702,15420,30,0.0,456.73333333333335,0.0
+simulation,1,mouse+pulse_status,DBM15,all,no pulse,above_floor_to_310,97,13702,13702,15420,30,3.2333333333333334,456.73333333333335,0.007079258502408407
+simulation,1,mouse+pulse_status,DBM15,all,no pulse,310_to_325,134,13702,13702,15420,30,4.466666666666667,456.73333333333335,0.009779594219821924
+simulation,1,mouse+pulse_status,DBM15,all,no pulse,325_to_350,217,13702,13702,15420,30,7.233333333333333,456.73333333333335,0.01583710407239819
+simulation,1,mouse+pulse_status,DBM15,all,no pulse,350_to_400,377,13702,13702,15420,30,12.566666666666666,456.73333333333335,0.027514231499051234
+simulation,1,mouse+pulse_status,DBM15,all,no pulse,within_10ms,97,13702,13702,15420,30,3.2333333333333334,456.73333333333335,0.007079258502408407
+simulation,1,mouse+pulse_status,DBM15,all,no pulse,within_25ms,231,13702,13702,15420,30,7.7,456.73333333333335,0.01685885272223033
+simulation,1,mouse+pulse_status,DBM15,all,no pulse,within_50ms,448,13702,13702,15420,30,14.933333333333334,456.73333333333335,0.03269595679462852
+simulation,1,mouse+pulse_status,DBM15,all,no pulse,moved_to_floor,0,13702,13702,15420,30,0.0,456.73333333333335,0.0
+simulation,1,mouse+pulse_status,DBM15,all,no pulse,nonresponse,1718,15420,13702,15420,30,57.266666666666666,456.73333333333335,0.11141374837872893
+simulation,1,mouse+pulse_status,DBM15,all,pulse,below_floor,0,15344,15344,17430,30,0.0,511.46666666666664,0.0
+simulation,1,mouse+pulse_status,DBM15,all,pulse,exact_floor,0,15344,15344,17430,30,0.0,511.46666666666664,0.0
+simulation,1,mouse+pulse_status,DBM15,all,pulse,above_floor_to_310,104,15344,15344,17430,30,3.466666666666667,511.46666666666664,0.006777893639207508
+simulation,1,mouse+pulse_status,DBM15,all,pulse,310_to_325,157,15344,15344,17430,30,5.233333333333333,511.46666666666664,0.01023201251303441
+simulation,1,mouse+pulse_status,DBM15,all,pulse,325_to_350,254,15344,15344,17430,30,8.466666666666667,511.46666666666664,0.016553701772679875
+simulation,1,mouse+pulse_status,DBM15,all,pulse,350_to_400,420,15344,15344,17430,30,14.0,511.46666666666664,0.02737226277372263
+simulation,1,mouse+pulse_status,DBM15,all,pulse,within_10ms,104,15344,15344,17430,30,3.466666666666667,511.46666666666664,0.006777893639207508
+simulation,1,mouse+pulse_status,DBM15,all,pulse,within_25ms,261,15344,15344,17430,30,8.7,511.46666666666664,0.01700990615224192
+simulation,1,mouse+pulse_status,DBM15,all,pulse,within_50ms,515,15344,15344,17430,30,17.166666666666668,511.46666666666664,0.033563607924921794
+simulation,1,mouse+pulse_status,DBM15,all,pulse,moved_to_floor,0,15344,15344,17430,30,0.0,511.46666666666664,0.0
+simulation,1,mouse+pulse_status,DBM15,all,pulse,nonresponse,2086,17430,15344,17430,30,69.53333333333333,511.46666666666664,0.11967871485943775
+simulation,1,mouse+pulse_status,DBM5,all,no pulse,below_floor,0,28978,28978,36390,30,0.0,965.9333333333333,0.0
+simulation,1,mouse+pulse_status,DBM5,all,no pulse,exact_floor,0,28978,28978,36390,30,0.0,965.9333333333333,0.0
+simulation,1,mouse+pulse_status,DBM5,all,no pulse,above_floor_to_310,330,28978,28978,36390,30,11.0,965.9333333333333,0.01138794947891504
+simulation,1,mouse+pulse_status,DBM5,all,no pulse,310_to_325,469,28978,28978,36390,30,15.633333333333333,965.9333333333333,0.016184691835185314
+simulation,1,mouse+pulse_status,DBM5,all,no pulse,325_to_350,685,28978,28978,36390,30,22.833333333333332,965.9333333333333,0.023638622403202428
+simulation,1,mouse+pulse_status,DBM5,all,no pulse,350_to_400,1254,28978,28978,36390,30,41.8,965.9333333333333,0.04327420801987715
+simulation,1,mouse+pulse_status,DBM5,all,no pulse,within_10ms,330,28978,28978,36390,30,11.0,965.9333333333333,0.01138794947891504
+simulation,1,mouse+pulse_status,DBM5,all,no pulse,within_25ms,799,28978,28978,36390,30,26.633333333333333,965.9333333333333,0.027572641314100352
+simulation,1,mouse+pulse_status,DBM5,all,no pulse,within_50ms,1484,28978,28978,36390,30,49.46666666666667,965.9333333333333,0.05121126371730278
+simulation,1,mouse+pulse_status,DBM5,all,no pulse,moved_to_floor,0,28978,28978,36390,30,0.0,965.9333333333333,0.0
+simulation,1,mouse+pulse_status,DBM5,all,no pulse,nonresponse,7412,36390,28978,36390,30,247.06666666666666,965.9333333333333,0.20368233031052488
+simulation,1,mouse+pulse_status,DBM5,all,pulse,below_floor,0,33268,33268,42990,30,0.0,1108.9333333333334,0.0
+simulation,1,mouse+pulse_status,DBM5,all,pulse,exact_floor,0,33268,33268,42990,30,0.0,1108.9333333333334,0.0
+simulation,1,mouse+pulse_status,DBM5,all,pulse,above_floor_to_310,364,33268,33268,42990,30,12.133333333333333,1108.9333333333334,0.010941445232656007
+simulation,1,mouse+pulse_status,DBM5,all,pulse,310_to_325,509,33268,33268,42990,30,16.966666666666665,1108.9333333333334,0.01529998797643381
+simulation,1,mouse+pulse_status,DBM5,all,pulse,325_to_350,799,33268,33268,42990,30,26.633333333333333,1108.9333333333334,0.02401707346398942
+simulation,1,mouse+pulse_status,DBM5,all,pulse,350_to_400,1414,33268,33268,42990,30,47.13333333333333,1108.9333333333334,0.04250330648070218
+simulation,1,mouse+pulse_status,DBM5,all,pulse,within_10ms,364,33268,33268,42990,30,12.133333333333333,1108.9333333333334,0.010941445232656007
+simulation,1,mouse+pulse_status,DBM5,all,pulse,within_25ms,873,33268,33268,42990,30,29.1,1108.9333333333334,0.026241433209089816
+simulation,1,mouse+pulse_status,DBM5,all,pulse,within_50ms,1672,33268,33268,42990,30,55.733333333333334,1108.9333333333334,0.05025850667307923
+simulation,1,mouse+pulse_status,DBM5,all,pulse,moved_to_floor,0,33268,33268,42990,30,0.0,1108.9333333333334,0.0
+simulation,1,mouse+pulse_status,DBM5,all,pulse,nonresponse,9722,42990,33268,42990,30,324.06666666666666,1108.9333333333334,0.22614561525936264
+simulation,1,mouse+pulse_status,DBM6,all,no pulse,below_floor,0,33393,33393,45060,30,0.0,1113.1,0.0
+simulation,1,mouse+pulse_status,DBM6,all,no pulse,exact_floor,0,33393,33393,45060,30,0.0,1113.1,0.0
+simulation,1,mouse+pulse_status,DBM6,all,no pulse,above_floor_to_310,274,33393,33393,45060,30,9.133333333333333,1113.1,0.00820531249064175
+simulation,1,mouse+pulse_status,DBM6,all,no pulse,310_to_325,397,33393,33393,45060,30,13.233333333333333,1113.1,0.011888719192645164
+simulation,1,mouse+pulse_status,DBM6,all,no pulse,325_to_350,587,33393,33393,45060,30,19.566666666666666,1113.1,0.017578534423382145
+simulation,1,mouse+pulse_status,DBM6,all,no pulse,350_to_400,1060,33393,33393,45060,30,35.333333333333336,1113.1,0.031743179708322106
+simulation,1,mouse+pulse_status,DBM6,all,no pulse,within_10ms,274,33393,33393,45060,30,9.133333333333333,1113.1,0.00820531249064175
+simulation,1,mouse+pulse_status,DBM6,all,no pulse,within_25ms,671,33393,33393,45060,30,22.366666666666667,1113.1,0.020094031683286915
+simulation,1,mouse+pulse_status,DBM6,all,no pulse,within_50ms,1258,33393,33393,45060,30,41.93333333333333,1113.1,0.03767256610666906
+simulation,1,mouse+pulse_status,DBM6,all,no pulse,moved_to_floor,0,33393,33393,45060,30,0.0,1113.1,0.0
+simulation,1,mouse+pulse_status,DBM6,all,no pulse,nonresponse,11667,45060,33393,45060,30,388.9,1113.1,0.2589214380825566
+simulation,1,mouse+pulse_status,DBM6,all,pulse,below_floor,0,36502,36502,51450,30,0.0,1216.7333333333333,0.0
+simulation,1,mouse+pulse_status,DBM6,all,pulse,exact_floor,0,36502,36502,51450,30,0.0,1216.7333333333333,0.0
+simulation,1,mouse+pulse_status,DBM6,all,pulse,above_floor_to_310,317,36502,36502,51450,30,10.566666666666666,1216.7333333333333,0.008684455646265958
+simulation,1,mouse+pulse_status,DBM6,all,pulse,310_to_325,451,36502,36502,51450,30,15.033333333333333,1216.7333333333333,0.012355487370555038
+simulation,1,mouse+pulse_status,DBM6,all,pulse,325_to_350,689,36502,36502,51450,30,22.966666666666665,1216.7333333333333,0.01887567804503863
+simulation,1,mouse+pulse_status,DBM6,all,pulse,350_to_400,1245,36502,36502,51450,30,41.5,1216.7333333333333,0.03410772012492466
+simulation,1,mouse+pulse_status,DBM6,all,pulse,within_10ms,317,36502,36502,51450,30,10.566666666666666,1216.7333333333333,0.008684455646265958
+simulation,1,mouse+pulse_status,DBM6,all,pulse,within_25ms,768,36502,36502,51450,30,25.6,1216.7333333333333,0.021039943016820994
+simulation,1,mouse+pulse_status,DBM6,all,pulse,within_50ms,1457,36502,36502,51450,30,48.56666666666667,1216.7333333333333,0.03991562106185963
+simulation,1,mouse+pulse_status,DBM6,all,pulse,moved_to_floor,0,36502,36502,51450,30,0.0,1216.7333333333333,0.0
+simulation,1,mouse+pulse_status,DBM6,all,pulse,nonresponse,14948,51450,36502,51450,30,498.26666666666665,1216.7333333333333,0.2905344995140913
+simulation,1,mouse+pulse_status,PSUIM10,all,no pulse,below_floor,0,7196,7196,7770,30,0.0,239.86666666666667,0.0
+simulation,1,mouse+pulse_status,PSUIM10,all,no pulse,exact_floor,0,7196,7196,7770,30,0.0,239.86666666666667,0.0
+simulation,1,mouse+pulse_status,PSUIM10,all,no pulse,above_floor_to_310,39,7196,7196,7770,30,1.3,239.86666666666667,0.005419677598665925
+simulation,1,mouse+pulse_status,PSUIM10,all,no pulse,310_to_325,49,7196,7196,7770,30,1.6333333333333333,239.86666666666667,0.006809338521400778
+simulation,1,mouse+pulse_status,PSUIM10,all,no pulse,325_to_350,83,7196,7196,7770,30,2.7666666666666666,239.86666666666667,0.011534185658699278
+simulation,1,mouse+pulse_status,PSUIM10,all,no pulse,350_to_400,111,7196,7196,7770,30,3.7,239.86666666666667,0.015425236242356866
+simulation,1,mouse+pulse_status,PSUIM10,all,no pulse,within_10ms,39,7196,7196,7770,30,1.3,239.86666666666667,0.005419677598665925
+simulation,1,mouse+pulse_status,PSUIM10,all,no pulse,within_25ms,88,7196,7196,7770,30,2.933333333333333,239.86666666666667,0.012229016120066704
+simulation,1,mouse+pulse_status,PSUIM10,all,no pulse,within_50ms,171,7196,7196,7770,30,5.7,239.86666666666667,0.02376320177876598
+simulation,1,mouse+pulse_status,PSUIM10,all,no pulse,moved_to_floor,0,7196,7196,7770,30,0.0,239.86666666666667,0.0
+simulation,1,mouse+pulse_status,PSUIM10,all,no pulse,nonresponse,574,7770,7196,7770,30,19.133333333333333,239.86666666666667,0.07387387387387387
+simulation,1,mouse+pulse_status,PSUIM10,all,pulse,below_floor,0,4580,4580,4980,30,0.0,152.66666666666666,0.0
+simulation,1,mouse+pulse_status,PSUIM10,all,pulse,exact_floor,0,4580,4580,4980,30,0.0,152.66666666666666,0.0
+simulation,1,mouse+pulse_status,PSUIM10,all,pulse,above_floor_to_310,23,4580,4580,4980,30,0.7666666666666667,152.66666666666666,0.005021834061135371
+simulation,1,mouse+pulse_status,PSUIM10,all,pulse,310_to_325,32,4580,4580,4980,30,1.0666666666666667,152.66666666666666,0.0069868995633187774
+simulation,1,mouse+pulse_status,PSUIM10,all,pulse,325_to_350,45,4580,4580,4980,30,1.5,152.66666666666666,0.009825327510917031
+simulation,1,mouse+pulse_status,PSUIM10,all,pulse,350_to_400,81,4580,4580,4980,30,2.7,152.66666666666666,0.017685589519650654
+simulation,1,mouse+pulse_status,PSUIM10,all,pulse,within_10ms,23,4580,4580,4980,30,0.7666666666666667,152.66666666666666,0.005021834061135371
+simulation,1,mouse+pulse_status,PSUIM10,all,pulse,within_25ms,55,4580,4580,4980,30,1.8333333333333333,152.66666666666666,0.012008733624454149
+simulation,1,mouse+pulse_status,PSUIM10,all,pulse,within_50ms,100,4580,4580,4980,30,3.3333333333333335,152.66666666666666,0.021834061135371178
+simulation,1,mouse+pulse_status,PSUIM10,all,pulse,moved_to_floor,0,4580,4580,4980,30,0.0,152.66666666666666,0.0
+simulation,1,mouse+pulse_status,PSUIM10,all,pulse,nonresponse,400,4980,4580,4980,30,13.333333333333334,152.66666666666666,0.08032128514056225
+simulation,1,mouse+pulse_status,PSUIM5,all,no pulse,below_floor,0,35508,35508,40110,30,0.0,1183.6,0.0
+simulation,1,mouse+pulse_status,PSUIM5,all,no pulse,exact_floor,0,35508,35508,40110,30,0.0,1183.6,0.0
+simulation,1,mouse+pulse_status,PSUIM5,all,no pulse,above_floor_to_310,168,35508,35508,40110,30,5.6,1183.6,0.004731328151402501
+simulation,1,mouse+pulse_status,PSUIM5,all,no pulse,310_to_325,241,35508,35508,40110,30,8.033333333333333,1183.6,0.006787202883857159
+simulation,1,mouse+pulse_status,PSUIM5,all,no pulse,325_to_350,365,35508,35508,40110,30,12.166666666666666,1183.6,0.01027937366227329
+simulation,1,mouse+pulse_status,PSUIM5,all,no pulse,350_to_400,626,35508,35508,40110,30,20.866666666666667,1183.6,0.01762982989748789
+simulation,1,mouse+pulse_status,PSUIM5,all,no pulse,within_10ms,168,35508,35508,40110,30,5.6,1183.6,0.004731328151402501
+simulation,1,mouse+pulse_status,PSUIM5,all,no pulse,within_25ms,409,35508,35508,40110,30,13.633333333333333,1183.6,0.01151853103525966
+simulation,1,mouse+pulse_status,PSUIM5,all,no pulse,within_50ms,774,35508,35508,40110,30,25.8,1183.6,0.02179790469753295
+simulation,1,mouse+pulse_status,PSUIM5,all,no pulse,moved_to_floor,0,35508,35508,40110,30,0.0,1183.6,0.0
+simulation,1,mouse+pulse_status,PSUIM5,all,no pulse,nonresponse,4602,40110,35508,40110,30,153.4,1183.6,0.11473448017950635
+simulation,1,mouse+pulse_status,PSUIM5,all,pulse,below_floor,0,21929,21929,25410,30,0.0,730.9666666666667,0.0
+simulation,1,mouse+pulse_status,PSUIM5,all,pulse,exact_floor,0,21929,21929,25410,30,0.0,730.9666666666667,0.0
+simulation,1,mouse+pulse_status,PSUIM5,all,pulse,above_floor_to_310,114,21929,21929,25410,30,3.8,730.9666666666667,0.005198595467189566
+simulation,1,mouse+pulse_status,PSUIM5,all,pulse,310_to_325,133,21929,21929,25410,30,4.433333333333334,730.9666666666667,0.006065028045054494
+simulation,1,mouse+pulse_status,PSUIM5,all,pulse,325_to_350,231,21929,21929,25410,30,7.7,730.9666666666667,0.010533996078252542
+simulation,1,mouse+pulse_status,PSUIM5,all,pulse,350_to_400,403,21929,21929,25410,30,13.433333333333334,730.9666666666667,0.01837749099366136
+simulation,1,mouse+pulse_status,PSUIM5,all,pulse,within_10ms,114,21929,21929,25410,30,3.8,730.9666666666667,0.005198595467189566
+simulation,1,mouse+pulse_status,PSUIM5,all,pulse,within_25ms,247,21929,21929,25410,30,8.233333333333333,730.9666666666667,0.01126362351224406
+simulation,1,mouse+pulse_status,PSUIM5,all,pulse,within_50ms,478,21929,21929,25410,30,15.933333333333334,730.9666666666667,0.021797619590496604
+simulation,1,mouse+pulse_status,PSUIM5,all,pulse,moved_to_floor,0,21929,21929,25410,30,0.0,730.9666666666667,0.0
+simulation,1,mouse+pulse_status,PSUIM5,all,pulse,nonresponse,3481,25410,21929,25410,30,116.03333333333333,730.9666666666667,0.13699330972058243
+simulation,1,mouse+pulse_status,PSUIM6,all,no pulse,below_floor,0,90371,90371,106980,30,0.0,3012.366666666667,0.0
+simulation,1,mouse+pulse_status,PSUIM6,all,no pulse,exact_floor,0,90371,90371,106980,30,0.0,3012.366666666667,0.0
+simulation,1,mouse+pulse_status,PSUIM6,all,no pulse,above_floor_to_310,307,90371,90371,106980,30,10.233333333333333,3012.366666666667,0.0033971074791692025
+simulation,1,mouse+pulse_status,PSUIM6,all,no pulse,310_to_325,456,90371,90371,106980,30,15.2,3012.366666666667,0.0050458664837171215
+simulation,1,mouse+pulse_status,PSUIM6,all,no pulse,325_to_350,707,90371,90371,106980,30,23.566666666666666,3012.366666666667,0.007823306149096503
+simulation,1,mouse+pulse_status,PSUIM6,all,no pulse,350_to_400,1422,90371,90371,106980,30,47.4,3012.366666666667,0.01573513627159155
+simulation,1,mouse+pulse_status,PSUIM6,all,no pulse,within_10ms,307,90371,90371,106980,30,10.233333333333333,3012.366666666667,0.0033971074791692025
+simulation,1,mouse+pulse_status,PSUIM6,all,no pulse,within_25ms,763,90371,90371,106980,30,25.433333333333334,3012.366666666667,0.008442973962886324
+simulation,1,mouse+pulse_status,PSUIM6,all,no pulse,within_50ms,1470,90371,90371,106980,30,49.0,3012.366666666667,0.016266280111982827
+simulation,1,mouse+pulse_status,PSUIM6,all,no pulse,moved_to_floor,0,90371,90371,106980,30,0.0,3012.366666666667,0.0
+simulation,1,mouse+pulse_status,PSUIM6,all,no pulse,nonresponse,16609,106980,90371,106980,30,553.6333333333333,3012.366666666667,0.15525331837726677
+simulation,1,mouse+pulse_status,PSUIM6,all,pulse,below_floor,0,56061,56061,68310,30,0.0,1868.7,0.0
+simulation,1,mouse+pulse_status,PSUIM6,all,pulse,exact_floor,0,56061,56061,68310,30,0.0,1868.7,0.0
+simulation,1,mouse+pulse_status,PSUIM6,all,pulse,above_floor_to_310,229,56061,56061,68310,30,7.633333333333334,1868.7,0.004084836160610763
+simulation,1,mouse+pulse_status,PSUIM6,all,pulse,310_to_325,285,56061,56061,68310,30,9.5,1868.7,0.005083748060148766
+simulation,1,mouse+pulse_status,PSUIM6,all,pulse,325_to_350,448,56061,56061,68310,30,14.933333333333334,1868.7,0.007991295196304026
+simulation,1,mouse+pulse_status,PSUIM6,all,pulse,350_to_400,947,56061,56061,68310,30,31.566666666666666,1868.7,0.016892313729687306
+simulation,1,mouse+pulse_status,PSUIM6,all,pulse,within_10ms,229,56061,56061,68310,30,7.633333333333334,1868.7,0.004084836160610763
+simulation,1,mouse+pulse_status,PSUIM6,all,pulse,within_25ms,514,56061,56061,68310,30,17.133333333333333,1868.7,0.00916858422075953
+simulation,1,mouse+pulse_status,PSUIM6,all,pulse,within_50ms,962,56061,56061,68310,30,32.06666666666667,1868.7,0.017159879417063557
+simulation,1,mouse+pulse_status,PSUIM6,all,pulse,moved_to_floor,0,56061,56061,68310,30,0.0,1868.7,0.0
+simulation,1,mouse+pulse_status,PSUIM6,all,pulse,nonresponse,12249,68310,56061,68310,30,408.3,1868.7,0.17931488801054019
+simulation,1,mouse+pulse_status,PSUIM7,all,no pulse,below_floor,0,117110,117110,122850,30,0.0,3903.6666666666665,0.0
+simulation,1,mouse+pulse_status,PSUIM7,all,no pulse,exact_floor,0,117110,117110,122850,30,0.0,3903.6666666666665,0.0
+simulation,1,mouse+pulse_status,PSUIM7,all,no pulse,above_floor_to_310,1270,117110,117110,122850,30,42.333333333333336,3903.6666666666665,0.010844505166083169
+simulation,1,mouse+pulse_status,PSUIM7,all,no pulse,310_to_325,1741,117110,117110,122850,30,58.03333333333333,3903.6666666666665,0.014866364956024251
+simulation,1,mouse+pulse_status,PSUIM7,all,no pulse,325_to_350,2825,117110,117110,122850,30,94.16666666666667,3903.6666666666665,0.024122619759200752
+simulation,1,mouse+pulse_status,PSUIM7,all,no pulse,350_to_400,4678,117110,117110,122850,30,155.93333333333334,3903.6666666666665,0.0399453505251473
+simulation,1,mouse+pulse_status,PSUIM7,all,no pulse,within_10ms,1270,117110,117110,122850,30,42.333333333333336,3903.6666666666665,0.010844505166083169
+simulation,1,mouse+pulse_status,PSUIM7,all,no pulse,within_25ms,3011,117110,117110,122850,30,100.36666666666666,3903.6666666666665,0.02571087012210742
+simulation,1,mouse+pulse_status,PSUIM7,all,no pulse,within_50ms,5836,117110,117110,122850,30,194.53333333333333,3903.6666666666665,0.049833489881308174
+simulation,1,mouse+pulse_status,PSUIM7,all,no pulse,moved_to_floor,0,117110,117110,122850,30,0.0,3903.6666666666665,0.0
+simulation,1,mouse+pulse_status,PSUIM7,all,no pulse,nonresponse,5740,122850,117110,122850,30,191.33333333333334,3903.6666666666665,0.046723646723646726
+simulation,1,mouse+pulse_status,PSUIM7,all,pulse,below_floor,0,77903,77903,82200,30,0.0,2596.766666666667,0.0
+simulation,1,mouse+pulse_status,PSUIM7,all,pulse,exact_floor,0,77903,77903,82200,30,0.0,2596.766666666667,0.0
+simulation,1,mouse+pulse_status,PSUIM7,all,pulse,above_floor_to_310,802,77903,77903,82200,30,26.733333333333334,2596.766666666667,0.010294853856719254
+simulation,1,mouse+pulse_status,PSUIM7,all,pulse,310_to_325,1243,77903,77903,82200,30,41.43333333333333,2596.766666666667,0.015955739830301786
+simulation,1,mouse+pulse_status,PSUIM7,all,pulse,325_to_350,1905,77903,77903,82200,30,63.5,2596.766666666667,0.02445348702874087
+simulation,1,mouse+pulse_status,PSUIM7,all,pulse,350_to_400,3243,77903,77903,82200,30,108.1,2596.766666666667,0.04162869209144705
+simulation,1,mouse+pulse_status,PSUIM7,all,pulse,within_10ms,802,77903,77903,82200,30,26.733333333333334,2596.766666666667,0.010294853856719254
+simulation,1,mouse+pulse_status,PSUIM7,all,pulse,within_25ms,2045,77903,77903,82200,30,68.16666666666667,2596.766666666667,0.02625059368702104
+simulation,1,mouse+pulse_status,PSUIM7,all,pulse,within_50ms,3950,77903,77903,82200,30,131.66666666666666,2596.766666666667,0.05070408071576191
+simulation,1,mouse+pulse_status,PSUIM7,all,pulse,moved_to_floor,0,77903,77903,82200,30,0.0,2596.766666666667,0.0
+simulation,1,mouse+pulse_status,PSUIM7,all,pulse,nonresponse,4297,82200,77903,82200,30,143.23333333333332,2596.766666666667,0.05227493917274939

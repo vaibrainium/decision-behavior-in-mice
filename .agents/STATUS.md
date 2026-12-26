@@ -2,6 +2,7 @@
 Last updated: 2026-12-22 by Codex
 
 ## Current focus
+Comment 7 RT-floor check is complete. The fixed Figure 5 model predicts about one exact-floor response per simulated run, all from DBM12, and underpredicts the immediately-above-floor bin overall. Results and native trial-file manifest are in `dissemination/comment7_rt_floor_2026-12-25/v001/`.
 Comment 6 fast-guess attribution and matched fixed-fit rescoring are complete. The 2,100 reduced-training refits await authenticated Hyak submission. Results and launch instructions are in `dissemination/comment6_full_coherence_2026-12-25/v001/`.
 Comment 5 matched predictive checks are complete. Both Figure 5 models miss observed pulse onset and persistence effects. The refitted zero-leak model has lower six-bin normalized persistence RMSE and a weaker late reversal. Results are in `dissemination/comment5_predictive_check_2026-12-25/v001/`.
 Figure 5 six-family model recovery is complete. All 720 primary fits and 98 profile fits passed validation. The generating family won 41/120 held-out comparisons, including 6/20 for the Figure 5 winner. The two PSUIM10 profiles show held-out ambiguity in leak for Power L+U and urgency for Power UGM. Final outputs are in `dissemination/figure5_model_recovery_2026-12-22/v002/`.
@@ -200,6 +201,7 @@ Primary paper question: integration versus extrema detection; primacy secondary,
   (3.3 confirmed the strict model); next: guess-bias fits, fit quality, gate 1 first pass, recovery (jobs running)
 
 ## Recent reports (newest first, keep about 10)
+- reports/2026-12-25-comment7-rt-floor.md — fixed-fit response-floor audit and prediction check
 - reports/2026-12-25-comment6-full-coherence.md — fast-guess attribution, reduced fixed-fit scoring and pending Hyak refits
 - reports/2026-12-25-comment5-predictive-check.md — matched leaky and zero-leak predictions for Figure 4D and 4E
 - reports/2026-12-25-figure5-six-model-recovery-results.md — primary results, confusion gaps, and parameter recovery
