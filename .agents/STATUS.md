@@ -1,5 +1,5 @@
 # Status
-Last updated: 2026-12-27 by Codex
+Last updated: 2026-12-28 by Codex
 
 ## Current focus
 Comment 7 RT-floor check is complete. The fixed Figure 5 model predicts about one exact-floor response per simulated run, all from DBM12, and underpredicts the immediately-above-floor bin overall. Results and native trial-file manifest are in `dissemination/comment7_rt_floor_2026-12-25/v001/`.
@@ -8,7 +8,7 @@ Comment 5 matched predictive checks are complete. Both Figure 5 models miss obse
 Figure 5 six-family model recovery is complete. All 720 primary fits and 98 profile fits passed validation. The generating family won 41/120 held-out comparisons, including 6/20 for the Figure 5 winner. The two PSUIM10 profiles show held-out ambiguity in leak for Power L+U and urgency for Power UGM. Final outputs are in `dissemination/figure5_model_recovery_2026-12-22/v002/`.
 The Figure 5 winner pulse-weight extension is complete. Neither a shared pulse weight (−0.000032 bits/trial, BCa −0.001068–0.001029) nor timing-specific weights (−0.000767, −0.001566–0.000360) improve held-out prediction. Out-of-fold pulse-bias gaps shrink only ~0.6–0.7 pp and remain ~5.9 pp; full-data weights cluster near one and are fold-unstable. Final machine-readable outputs and figure: `dissemination/power_lu_pulse_weight_2026-12-22/v005/`. Report: `reports/2026-12-22-power-pulse-weight-results.md`.
 
-Reviewer-comment-2 fast-error analysis is active. The exact 14,014 Figure 3 controls have been analyzed; the simulator now retains explicit evidence/guess branch labels without changing outcomes; and matched Z0/Z1 fitting plus 200-repetition simulations are ready for Hyak. Local PSUIM10 fit/simulation smoke tests and a ten-mouse end-to-end aggregation/figure smoke test pass. Production checkpoint and commands: `dissemination/fast_error_2026-12-22/v001/RUN_ON_HYAK.md`. Plan: `plans/2026-12-22-fast-error-reviewer2.md`.
+Reviewer Comment 2 is complete. The Figure 5 winner predicts smaller fast-error differences than observed, and matched guess-off simulations reverse their sign. Free starting-point variability gives no mean held-out gain. All 120 fits and 30 simulation bundles passed audit. Final outputs are in `dissemination/fast_error_2026-12-22/v003/`.
 
 Figure 1C–D now use the exact 14,014 original DDM control IDs, with archived choices/RTs asserted before plotting. Corrected non-overwriting export: `notebook_exports/figure01/full_figure/run_v003/`; the complete publication-facing editable SVG collection is `notebook_exports/selected_figures_pdf_layout/editable_panel_svg_sets/set_v009/` (21 SVGs, Figure 1 updated and Figures 2–6 preserved from `set_v008`). Report: `reports/2026-12-21-figure1-control-population.md`.
 
@@ -185,7 +185,6 @@ Primary paper question: integration versus extrema detection; primacy secondary,
 
 ## Active plans
 - plans/2026-12-22-figure5-six-model-recovery.md : setup and 120 fixed pairs complete; next step is commit/push, Hyak sync, and the 12-fit smoke
-- plans/2026-12-22-fast-error-reviewer2.md : observed analysis and local smoke tests done; next submit archived-winner simulations and 120 matched Z0/Z1 fits on Hyak, sync, summarize, and report
 - plans/2026-11-28-figure-by-figure-review.md : continue the notebook-native figure review; current user changes are in progress and were left untouched
 - plans/2026-11-28-figure-by-figure-review.md : sequential review on clean branch; next step Figure 1 panel-by-panel alignment
 - plans/2026-11-19-choice-misfit-followup.md : choice misfit follow-up; PW and pulse-weight fits scored 2026-11-20 (neither fixes the PSUIM6/7 residual); next: author OK on rig check, then 4i
@@ -201,6 +200,7 @@ Primary paper question: integration versus extrema detection; primacy secondary,
   (3.3 confirmed the strict model); next: guess-bias fits, fit quality, gate 1 first pass, recovery (jobs running)
 
 ## Recent reports (newest first, keep about 10)
+- reports/2026-12-28-fast-error-results.md — production timing and guess-off diagnostics, paired starting-point refit comparison, and Comment 2 reply
 - reports/2026-12-27-comment6-reduced-cv-results.md — audited full reduced-coherence Figure 5 comparison and reviewer reply
 - reports/2026-12-25-comment7-rt-floor.md — fixed-fit response-floor audit and prediction check
 - reports/2026-12-25-comment6-full-coherence.md — fast-guess attribution, initial reduced fixed-fit scoring and Hyak setup
@@ -209,7 +209,7 @@ Primary paper question: integration versus extrema detection; primacy secondary,
 - reports/2026-12-22-figure5-six-model-recovery-setup.md : audited 60 source fits/25,493 trials and generated 120 fixed checksummed pairs; 720-fit Hyak workflow awaits authorization
 - reports/2026-12-22-power-pulse-weight-results.md : neither pulse-weight extension improves held-out prediction; small OOF bias-gap reduction leaves ~5.9 pp mismatch
 - reports/2026-12-22-power-pulse-weight-setup.md : 180-fit power-winner pulse-weight workflow audited and ready; no scientific results until Hyak completes
-- reports/2026-12-22-fast-error-observed-setup.md : observed fast-error means are negative at all four coherences but primary 9/18/36 contrasts do not survive Holm; production Figure 5 simulations and matched Z refits await Hyak
+- reports/2026-12-22-fast-error-observed-setup.md : observed fast-error means are negative at all four coherences but primary 9/18/36 contrasts do not survive Holm; historical observed analysis and Hyak setup
 - reports/2026-12-22-no-pulse-leak-results.md : free leak gains 0.00520 bits/trial, BCa CI excludes zero, but effects are heterogeneous and four full-data lambdas are effectively zero
 - reports/2026-12-21-figure1-control-population.md : Figure 1C–D regenerated from exact 14,014 archived DDM control IDs; one missing-duration descriptive control excluded and prior correct/incorrect revisions traced
 - reports/2026-12-21-no-pulse-leak-setup.md : exact Figure 3 population and matched fit workflow verified; Figure 5 taus extracted; production fits await author-run Hyak launch

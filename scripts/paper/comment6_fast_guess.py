@@ -1,10 +1,8 @@
 """Audit Comment 2 simulations and count task-defined full-coherence errors."""
 
 import argparse
-import gzip
 import json
 from pathlib import Path
-import pickle
 
 import numpy as np
 import pandas as pd
@@ -14,25 +12,6 @@ from scripts.ddm import fast_error_analysis as fast
 OBSERVED = Path("dissemination/fast_error_2026-12-22/v001/observed_trial_inventory.csv")
 SIMULATIONS = fast.DDM / "fast_error_sim_2026-12-22_v1"
 TARGETS = fast.PROCESSED / "valid_data.csv"
-
-
-class ProductionUnpickler(pickle.Unpickler):
-    """Map NumPy 2 private module names onto this environment's NumPy 1 names."""
-
-    def find_class(self, module, name):
-        if module.startswith("numpy._core"):
-            module = module.replace("numpy._core", "numpy.core", 1)
-        return super().find_class(module, name)
-
-
-def load_bundle(path):
-    try:
-        return pd.read_pickle(path)
-    except ModuleNotFoundError as exc:
-        if not (exc.name or "").startswith("numpy._core"):
-            raise
-        with gzip.open(path, "rb") as stream:
-            return ProductionUnpickler(stream).load()
 
 
 def rates(table):
@@ -76,7 +55,7 @@ def run(output, simulations):
         expected.update({f"{key}_sha256": value for key, value in input_hashes.items()})
         for key, value in expected.items():
             assert meta[key] == value, (bundle, key, meta[key], value)
-        sim = load_bundle(bundle)
+        sim = fast.load_bundle(bundle)
         assert len(sim) == meta["output_rows"]
         sim = sim[sim.scenario.eq("fitted")].copy()
         reps = meta["n_reps_per_scenario"]

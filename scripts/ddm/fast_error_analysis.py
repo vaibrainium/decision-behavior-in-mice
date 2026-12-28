@@ -21,6 +21,7 @@ evidence/guess branch selected before response-window mapping.
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import json
 import pickle
@@ -33,7 +34,7 @@ import pandas as pd
 from scipy import stats
 
 from config import dir_config
-from scripts.ddm.fit_mouse_ddm import MIN_RT, load_inputs, responded_only, select
+from scripts.ddm.fit_mouse_ddm import DE_TOL, MIN_RT, N_FOLDS, cv_folds, load_inputs, responded_only, select
 from scripts.ddm.no_pulse_leak_comparison import trial_inventory
 from scripts.ddm.primacy import make_model
 
@@ -54,6 +55,25 @@ SIMULATION_SEED = 202612220
 DEFAULT_SIM_REPS = 200
 SIM_BATCH_REPS = 10
 NEAR_BOUND_FRACTION = 0.01
+
+
+class ProductionUnpickler(pickle.Unpickler):
+    """Map NumPy 2 private module names onto this environment's NumPy 1 names."""
+
+    def find_class(self, module, name):
+        if module.startswith("numpy._core"):
+            module = module.replace("numpy._core", "numpy.core", 1)
+        return super().find_class(module, name)
+
+
+def load_bundle(path):
+    try:
+        return pd.read_pickle(path)
+    except ModuleNotFoundError as exc:
+        if not (exc.name or "").startswith("numpy._core"):
+            raise
+        with gzip.open(path, "rb") as stream:
+            return ProductionUnpickler(stream).load()
 
 
 def sha256(path: Path) -> str:
@@ -441,28 +461,39 @@ def bca_summary(values: np.ndarray, definition: str) -> tuple[dict, np.ndarray]:
     }, distribution
 
 
-def summarize_fits_command(fits: Path, output: Path) -> None:
+def summarize_fits_command(fits: Path, output: Path, allow_missing_full: bool = False) -> None:
     variants = list(SZ_VARIANTS)
     splits = ["cv0", "cv1", "cv2", "cv3", "cv4", "all"]
     joint = responded_only(load_inputs(JOINT_INPUT))
     mice = sorted(np.unique(joint["subject_id"]))
-    expected = [fits / f"{mouse}_{variant}_{split}.pkl" for split in splits for variant in variants for mouse in mice]
-    missing = [str(path) for path in expected if not path.exists()]
-    if missing:
-        raise FileNotFoundError(f"missing {len(missing)}/120 fits:\n" + "\n".join(missing))
+    assert len(joint["choice"]) == 25_493
+    fold_ids = {}
+    for mouse in mice:
+        rows = np.flatnonzero(joint["subject_id"] == mouse)
+        folds = cv_folds(joint["condition"][rows], N_FOLDS)
+        fold_ids[mouse] = {"all": (joint["agg_code"][rows], np.array([], dtype=str))}
+        for fold in range(N_FOLDS):
+            fold_ids[mouse][f"cv{fold}"] = (
+                joint["agg_code"][rows[folds != fold]], joint["agg_code"][rows[folds == fold]],
+            )
+    expected = [(mouse, variant, split, fits / f"{mouse}_{variant}_{split}.pkl")
+                for split in splits for variant in variants for mouse in mice]
+    missing = [(split, str(path)) for _, _, split, path in expected
+               if not path.is_file() or path.stat().st_size == 0]
+    if missing and (not allow_missing_full or any(split != "all" for split, _ in missing)):
+        raise FileNotFoundError(f"missing {len(missing)}/120 fits:\n" + "\n".join(path for _, path in missing))
     records, parameters = [], []
-    for path in expected:
-        with path.open("rb") as stream:
-            fit = pickle.load(stream)
-        mouse, variant, split = fit["mouse"], fit["variant"], fit["split"]
-        expected_mouse_n = int(np.sum(joint["subject_id"] == mouse))
-        audit_joint_fit(
-            path, mouse, variant,
-            expected_mouse_n if split == "all" else int(fit["n_train"]),
-            expected_split=split,
-        )
-        assert fit["n_reps"] == 15 and fit["max_iterations"] == 1000
-        assert fit["success"]
+    for mouse, variant, split, path in expected:
+        if (split, str(path)) in missing:
+            continue
+        train_ids, test_ids = fold_ids[mouse][split]
+        fit = audit_joint_fit(path, mouse, variant, len(train_ids), expected_split=split)
+        assert int(fit.get("n_test", 0)) == len(test_ids), path
+        assert fit["n_reps"] == 15 and fit["max_iterations"] == 1000 and fit["de_tol"] == DE_TOL, path
+        assert fit["success"] and np.isfinite(fit["train_nll"]), path
+        assert split == "all" or np.isfinite(fit["test_nll"]), path
+        assert ("sz" in fit["free_parameters"]) == (variant == SZ_VARIANTS[1]), path
+        assert variant == SZ_VARIANTS[1] or fit["parameters"].get("sz", 0) == 0, path
         record = {
             "mouse": mouse, "variant": variant, "split": split,
             "n_train": int(fit["n_train"]), "n_test": int(fit.get("n_test", 0)),
@@ -471,6 +502,10 @@ def summarize_fits_command(fits: Path, output: Path) -> None:
             "n_reps": int(fit["n_reps"]), "max_iterations": int(fit["max_iterations"]),
             "front_end": fit["front_end"], "guess_model": fit["guess_model"],
             "heldout_seed": 12345, "path": str(path), "sha256": sha256(path),
+            "n_iterations": fit["n_iterations"],
+            "iteration_cap_reached": fit["n_iterations"] >= fit["max_iterations"],
+            "reconstructed_train_ids_sha256": ids_hash(train_ids),
+            "reconstructed_test_ids_sha256": ids_hash(test_ids),
         }
         records.append(record)
         if split == "all":
@@ -523,9 +558,10 @@ def summarize_fits_command(fits: Path, output: Path) -> None:
     write_new_csv(comparison, output / "sz_heldout_comparison.csv")
     write_new_csv(pd.DataFrame({"bootstrap_mean_delta_bits_per_trial": distribution}), output / "sz_bootstrap_distribution.csv.gz")
     write_new_json({
-        "fit_folder": str(fits), "n_complete": len(expected), "n_expected": 120,
+        "fit_folder": str(fits), "n_complete": len(audit), "n_expected": 120,
+        "missing_full_fit_paths": [path for _, path in missing],
         "variants": variants, "splits": splits, "joint_input": str(JOINT_INPUT),
-        "joint_input_sha256": sha256(JOINT_INPUT), "joint_trials_across_mice": len(joint),
+        "joint_input_sha256": sha256(JOINT_INPUT), "joint_trials_across_mice": len(joint["choice"]),
         "common_settings": {
             "responded_only": True, "front_end": "power", "guess_model": "fast_only",
             "n_reps": 15, "likelihood": {"method": "qmle_censored", "nbins": 9, "rt_nllh_weight": 1.0, "include_censored": False},
@@ -657,26 +693,101 @@ def plot_rt_distributions(observed: pd.DataFrame, model: pd.DataFrame, label: st
     plt.close(fig)
 
 
+def audit_simulation_bundle(path, meta, model, observed, fit_path, variant, mouse, mouse_index, input_hashes):
+    expected = {
+        "mouse": mouse, "variant": variant, "fit_sha256": sha256(fit_path),
+        "n_reps_per_scenario": DEFAULT_SIM_REPS, "response_window_s": [0.3, 5.0],
+        "seed_base": SIMULATION_SEED, "mouse_seed": SIMULATION_SEED + mouse_index * 10_000,
+        "batch_reps": SIM_BATCH_REPS, "sorted_control_trial_ids_sha256": ids_hash(observed.index),
+        "n_input_control_trials": len(observed), "output_rows": len(model),
+        "control_ids_equal_figure3": True, **input_hashes,
+    }
+    for key, value in expected.items():
+        assert meta[key] == value, (path, key)
+    assert model.mouse.eq(mouse).all() and model.variant.eq(variant).all(), path
+    assert set(model.scenario) == {"fitted", "guess_off"}, path
+    keys = ["rep", "trial_id"]
+    for scenario, frame in model.groupby("scenario"):
+        assert set(frame.trial_id) == set(observed.index), (path, scenario)
+        assert set(frame.rep) == set(range(DEFAULT_SIM_REPS)), (path, scenario)
+        assert len(frame) == DEFAULT_SIM_REPS * len(observed) and not frame.duplicated(keys).any(), path
+    assert model.response_component.isin(["guess", "evidence"]).all(), path
+    assert model.loc[model.scenario.eq("guess_off"), "response_component"].eq("evidence").all(), path
+    responded = model.choice.ge(0) & model.rt.between(0.3, 5.0)
+    np.testing.assert_array_equal(responded, model.responded)
+    coherence = model.trial_id.map(observed.signed_coherence)
+    np.testing.assert_allclose(coherence, model.signed_coherence, atol=1e-6, rtol=0)
+    target = model.trial_id.map(observed.target_right)
+    np.testing.assert_array_equal(model.correct, responded & coherence.ne(0) & model.choice.eq(target))
+    evidence = model.scenario.eq("fitted") & model.response_component.eq("evidence")
+    matched = model.loc[evidence, keys + ["choice", "rt", "responded"]].merge(
+        model.loc[model.scenario.eq("guess_off"), keys + ["choice", "rt", "responded"]],
+        on=keys, suffixes=("_fitted", "_off"), validate="one_to_one",
+    )
+    assert len(matched) == evidence.sum(), path
+    for field in ("choice", "responded"):
+        np.testing.assert_array_equal(matched[f"{field}_fitted"], matched[f"{field}_off"])
+    # The floor can be represented in float32 on one branch and float64 on the other.
+    np.testing.assert_allclose(matched.rt_fitted, matched.rt_off, atol=2e-8, rtol=0)
+    different = matched.rt_fitted.ne(matched.rt_off) & matched.rt_fitted.notna()
+    assert np.all(np.isclose(matched.loc[different, "rt_fitted"], 0.3, atol=2e-8, rtol=0)), path
+    return int(different.sum())
+
+
 def summarize_simulations_command(simulations: list[str], output: Path) -> None:
     observed = pd.read_csv(output / "observed_trial_inventory.csv")
-    all_cells, all_mouse, branch_rows, mc_rows = [], [], [], []
+    targets_path = PROCESSED / "valid_data.csv"
+    targets = pd.read_csv(targets_path, usecols=["agg_code", "target", "signed_coherence", "outcome"])
+    targets = targets.set_index("agg_code", verify_integrity=True).loc[observed.trial_id]
+    assert targets.target.isin([-1, 1]).all()
+    np.testing.assert_allclose(targets.signed_coherence, 100 * observed.signed_coherence, atol=1e-5, rtol=0)
+    observed["target_right"] = targets.target.gt(0).to_numpy()
+    np.testing.assert_array_equal(observed.choice.eq(observed.target_right), targets.outcome.astype(bool))
+    nonzero = observed.signed_coherence.ne(0)
+    np.testing.assert_array_equal(observed.loc[nonzero, "target_right"], observed.loc[nonzero, "signed_coherence"].gt(0))
+    inventory = observed.set_index("trial_id", verify_integrity=True)
+    assert len(inventory) == 14_014 and inventory.rt_s.between(0.3, 5.0).all()
+    observed_settings = json.loads((output / "observed_settings.json").read_text())
+    assert ids_hash(inventory.index) == observed_settings["sorted_trial_ids_sha256"]
+    input_hashes = {"figure3_input_sha256": sha256(FIGURE3_INPUT), "joint_input_sha256": sha256(JOINT_INPUT)}
+    assert input_hashes["figure3_input_sha256"] == observed_settings["figure3_input_sha256"]
+    all_cells, all_mouse, branch_rows, mc_rows, response_rows = [], [], [], [], []
     settings = {}
+    expected_mice = sorted(observed.mouse.unique())
     for specification in simulations:
         label, folder_text = specification.split("=", 1)
         folder = Path(folder_text)
-        paths = sorted(folder.glob("*_all.pkl.gz"))
-        if not paths:
-            raise FileNotFoundError(f"no simulation files in {folder}")
-        frames = [pd.read_pickle(path) for path in paths]
+        fit_folder, variant = {
+            "winner": (WINNING_FITS, WINNING_VARIANT),
+            "refit_Z0": (DDM / "fits_fast_error_sz_2026-12-22_v1", SZ_VARIANTS[0]),
+            "refit_Z1": (DDM / "fits_fast_error_sz_2026-12-22_v1", SZ_VARIANTS[1]),
+        }[label]
+        paths, metadata, frames = [], [], []
+        for i, mouse in enumerate(expected_mice):
+            stem = f"{mouse}_{variant}_all"
+            path = folder / f"{stem}.pkl.gz"
+            meta = json.loads((folder / f"{stem}.json").read_text())
+            frame = load_bundle(path)
+            floor_dtype_differences = audit_simulation_bundle(
+                path, meta, frame, inventory[inventory.mouse.eq(mouse)], fit_folder / f"{stem}.pkl",
+                variant, mouse, i, input_hashes,
+            )
+            paths.append(path)
+            metadata.append({**meta, "bundle_sha256": sha256(path),
+                             "matched_evidence_floor_dtype_differences": floor_dtype_differences})
+            frames.append(frame)
         model = pd.concat(frames, ignore_index=True)
-        if model.variant.nunique() != 1:
-            raise ValueError(f"{label}: use a separate simulation directory per variant")
-        expected_mice = sorted(observed.mouse.unique())
-        if sorted(model.mouse.unique()) != expected_mice:
-            raise ValueError(f"{label}: simulations cover {sorted(model.mouse.unique())}, expected {expected_mice}")
-        model["model_label"] = label
-        metadata = [json.loads(path.with_suffix("").with_suffix(".json").read_text()) for path in paths]
+        del frames
         settings[label] = {"folder": str(folder), "files": [str(p) for p in paths], "metadata": metadata}
+        by_response = (
+            model.assign(abs_coherence=model.signed_coherence.abs())
+            .groupby(["mouse", "scenario", "abs_coherence"], as_index=False, observed=True)
+            .responded.agg(n_draws="size", n_responses="sum")
+        )
+        for counts in (by_response, by_response.groupby(["mouse", "scenario"], as_index=False)[
+            ["n_draws", "n_responses"]
+        ].sum()):
+            response_rows.append(counts.assign(model_label=label))
         for branch in ("all", "evidence"):
             cells = simulation_cells(model, branch)
             cells["model_label"] = label
@@ -735,6 +846,37 @@ def summarize_simulations_command(simulations: list[str], output: Path) -> None:
             ("n_mice", "size"), ("equal_mouse_mean_guess_fraction", "mean"), ("mouse_sd", "std")
         ])
     )
+    response = pd.concat(response_rows, ignore_index=True)
+    response["n_nonresponses"] = response.n_draws - response.n_responses
+    response["nonresponse_rate"] = response.n_nonresponses / response.n_draws
+    response["expected_responses_per_run"] = response.n_responses / DEFAULT_SIM_REPS
+    response_group = response.groupby(["model_label", "scenario", "abs_coherence"], dropna=False, as_index=False).agg(
+        n_draws=("n_draws", "sum"), n_responses=("n_responses", "sum"),
+        n_nonresponses=("n_nonresponses", "sum"), expected_responses_per_run=("expected_responses_per_run", "sum"),
+        equal_mouse_nonresponse_rate=("nonresponse_rate", "mean"),
+    )
+    response_group["pooled_nonresponse_rate"] = response_group.n_nonresponses / response_group.n_draws
+    observed_mouse = pd.read_csv(output / "observed_per_mouse.csv")
+    paired = observed_mouse[observed_mouse.eligible][[
+        "mouse", "abs_coherence", "minimum_per_outcome_direction", "error_minus_correct_rt_s",
+    ]].rename(columns={"error_minus_correct_rt_s": "observed_rt_difference_s"}).merge(
+        per_mouse[per_mouse.eligible][[
+            "mouse", "abs_coherence", "model_label", "scenario", "branch", "error_minus_correct_rt_s",
+        ]], on=["mouse", "abs_coherence"], how="inner",
+    )
+    paired["model_minus_observed_s"] = paired.error_minus_correct_rt_s - paired.observed_rt_difference_s
+    paired["observed_faster_errors"] = paired.observed_rt_difference_s.lt(0)
+    paired["model_faster_errors"] = paired.error_minus_correct_rt_s.lt(0)
+    paired_group = paired.groupby([
+        "model_label", "scenario", "branch", "minimum_per_outcome_direction", "abs_coherence",
+    ], as_index=False).agg(
+        n_mice=("mouse", "size"), observed_rt_difference_s=("observed_rt_difference_s", "mean"),
+        model_rt_difference_s=("error_minus_correct_rt_s", "mean"), model_minus_observed_s=("model_minus_observed_s", "mean"),
+        observed_mice_faster_errors=("observed_faster_errors", "sum"), model_mice_faster_errors=("model_faster_errors", "sum"),
+    )
+    write_new_csv(response, output / "simulation_response_counts_by_mouse.csv")
+    write_new_csv(response_group, output / "simulation_response_counts_group.csv")
+    write_new_csv(paired_group, output / "paired_rt_comparison_group.csv")
     observed_group_path = output / "observed_group.csv"
     observed_group = pd.read_csv(observed_group_path)
     observed_primary = observed_group[
@@ -756,7 +898,8 @@ def summarize_simulations_command(simulations: list[str], output: Path) -> None:
     write_new_csv(branch_group, output / "guess_branch_fraction_group.csv")
     write_new_csv(mc, output / "simulation_mc_stability.csv")
     write_new_json({
-        "simulations": settings, "estimand": "error minus correct mean RT; directions averaged within mouse; mice equally weighted",
+        "simulations": settings, "targets_path": str(targets_path), "targets_sha256": sha256(targets_path),
+        "estimand": "error minus correct mean RT; directions averaged within mouse; mice equally weighted",
         "branches": {"all": "all responded simulations", "evidence": "response_component == evidence only"},
         "guess_off": "p_guess fixed to zero with all other full-fit parameters fixed; not refitted",
         "mc_stability": "each mouse's repetitions split into up to four contiguous fixed-seed blocks",
@@ -783,6 +926,8 @@ def main() -> None:
     fit_summary = sub.add_parser("summarize-fits")
     fit_summary.add_argument("--fits", type=Path, required=True)
     fit_summary.add_argument("--output", type=Path, required=True)
+    fit_summary.add_argument("--allow-missing-full", action="store_true",
+                             help="report complete CV scores when only full-data fits are missing")
     sim_summary = sub.add_parser("summarize-simulations")
     sim_summary.add_argument("--simulation", action="append", required=True, metavar="LABEL=DIR")
     sim_summary.add_argument("--output", type=Path, required=True)
@@ -796,7 +941,7 @@ def main() -> None:
     elif args.command == "simulate":
         simulate_command(args.mouse, args.job_id, args.sim_dir, args.n_reps, args.seed, args.fit_dir, args.variants)
     elif args.command == "summarize-fits":
-        summarize_fits_command(args.fits, args.output)
+        summarize_fits_command(args.fits, args.output, args.allow_missing_full)
     elif args.command == "summarize-simulations":
         summarize_simulations_command(args.simulation, args.output)
     elif args.command == "audit-smoke":

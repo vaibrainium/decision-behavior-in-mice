@@ -1,0 +1,23 @@
+{
+  "analysis": "reviewer comment 2 fast errors",
+  "bootstrap_seed": 20261222,
+  "correct_definition": "choice == int(signed_coherence > 0)",
+  "direction_averaging": "unweighted mean of -|coherence| and +|coherence| differences within mouse",
+  "figure3_input": "/mnt/data/processed/ddm/ddm_inputs_global.npz",
+  "figure3_input_sha256": "1a6c88ecf5da258e18435ceab600c799b3e413f0a0adc464d70b6115e1d69980",
+  "git_commit_at_run": "b25eab72ed2edefda0f415077721db67eb2b0d22",
+  "inference": "exact two-sided sign-flip of mouse differences; Holm across 9%, 18%, 36%; 100% separate",
+  "interval": "mouse bootstrap percentile 95%, 20000 draws",
+  "mouse_averaging": "equal weight",
+  "n_mice": 10,
+  "n_trials": 14014,
+  "primary_minimum_per_outcome_direction": 1,
+  "response_window_s": [
+    0.3,
+    5.0
+  ],
+  "selection": "choice >= 0 and sched_pulse_type == 0; exact Figure 3 control IDs",
+  "sensitivity_minimum_per_outcome_direction": 10,
+  "sorted_trial_ids_sha256": "cc84bde3d1c556aeb9189a675a0fd2e3f880e68966ea952c4fe80565e01d3030",
+  "zero_coherence_excluded": true
+}

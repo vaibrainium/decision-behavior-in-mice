@@ -1,0 +1,321 @@
+mouse,variant,parameter,value,lower_bound,upper_bound,near_lower_bound,near_upper_bound,near_bound_rule,path
+DBM12,L1U1V1Z0G1,dt,0.001,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM12_L1U1V1Z0G1_all.pkl
+DBM12,L1U1V1Z0G1,variance,1.0,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM12_L1U1V1Z0G1_all.pkl
+DBM12,L1U1V1Z0G1,guess_t0,0.3,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM12_L1U1V1Z0G1_all.pkl
+DBM12,L1U1V1Z0G1,sz,0.0,0.0,0.9,True,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM12_L1U1V1Z0G1_all.pkl
+DBM12,L1U1V1Z0G1,ndt,0.20196204347329116,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM12_L1U1V1Z0G1_all.pkl
+DBM12,L1U1V1Z0G1,a,5.2848772768700485,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM12_L1U1V1Z0G1_all.pkl
+DBM12,L1U1V1Z0G1,z,0.24492622343062448,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM12_L1U1V1Z0G1_all.pkl
+DBM12,L1U1V1Z0G1,drift_gain,3.112332736129215,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM12_L1U1V1Z0G1_all.pkl
+DBM12,L1U1V1Z0G1,drift_offset,0.5706596864498161,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM12_L1U1V1Z0G1_all.pkl
+DBM12,L1U1V1Z0G1,fe_gamma,0.7837664823716854,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM12_L1U1V1Z0G1_all.pkl
+DBM12,L1U1V1Z0G1,leak_rate,0.4542415725578608,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM12_L1U1V1Z0G1_all.pkl
+DBM12,L1U1V1Z0G1,time_constant,0.004267731877391268,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM12_L1U1V1Z0G1_all.pkl
+DBM12,L1U1V1Z0G1,sv,2.979631453971149,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM12_L1U1V1Z0G1_all.pkl
+DBM12,L1U1V1Z0G1,p_guess,0.35479758220068974,0.0,0.6,False,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM12_L1U1V1Z0G1_all.pkl
+DBM12,L1U1V1Z0G1,guess_bias,0.691003327756293,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM12_L1U1V1Z0G1_all.pkl
+DBM12,L1U1V1Z0G1,guess_tau,0.2779822855075018,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM12_L1U1V1Z0G1_all.pkl
+DBM13,L1U1V1Z0G1,dt,0.001,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM13_L1U1V1Z0G1_all.pkl
+DBM13,L1U1V1Z0G1,variance,1.0,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM13_L1U1V1Z0G1_all.pkl
+DBM13,L1U1V1Z0G1,guess_t0,0.3,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM13_L1U1V1Z0G1_all.pkl
+DBM13,L1U1V1Z0G1,sz,0.0,0.0,0.9,True,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM13_L1U1V1Z0G1_all.pkl
+DBM13,L1U1V1Z0G1,ndt,0.41852591369612,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM13_L1U1V1Z0G1_all.pkl
+DBM13,L1U1V1Z0G1,a,3.979045605688476,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM13_L1U1V1Z0G1_all.pkl
+DBM13,L1U1V1Z0G1,z,0.336900631616614,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM13_L1U1V1Z0G1_all.pkl
+DBM13,L1U1V1Z0G1,drift_gain,2.118397215117046,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM13_L1U1V1Z0G1_all.pkl
+DBM13,L1U1V1Z0G1,drift_offset,0.4949960662840662,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM13_L1U1V1Z0G1_all.pkl
+DBM13,L1U1V1Z0G1,fe_gamma,1.2684728697347833,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM13_L1U1V1Z0G1_all.pkl
+DBM13,L1U1V1Z0G1,leak_rate,1.4395995036822984,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM13_L1U1V1Z0G1_all.pkl
+DBM13,L1U1V1Z0G1,time_constant,0.1815191727879335,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM13_L1U1V1Z0G1_all.pkl
+DBM13,L1U1V1Z0G1,sv,2.9381125412331808,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM13_L1U1V1Z0G1_all.pkl
+DBM13,L1U1V1Z0G1,p_guess,0.25159454481469823,0.0,0.6,False,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM13_L1U1V1Z0G1_all.pkl
+DBM13,L1U1V1Z0G1,guess_bias,0.5026153654990658,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM13_L1U1V1Z0G1_all.pkl
+DBM13,L1U1V1Z0G1,guess_tau,0.19929055113701932,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM13_L1U1V1Z0G1_all.pkl
+DBM14,L1U1V1Z0G1,dt,0.001,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM14_L1U1V1Z0G1_all.pkl
+DBM14,L1U1V1Z0G1,variance,1.0,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM14_L1U1V1Z0G1_all.pkl
+DBM14,L1U1V1Z0G1,guess_t0,0.3,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM14_L1U1V1Z0G1_all.pkl
+DBM14,L1U1V1Z0G1,sz,0.0,0.0,0.9,True,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM14_L1U1V1Z0G1_all.pkl
+DBM14,L1U1V1Z0G1,ndt,0.04493033504424225,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM14_L1U1V1Z0G1_all.pkl
+DBM14,L1U1V1Z0G1,a,3.7886461500409334,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM14_L1U1V1Z0G1_all.pkl
+DBM14,L1U1V1Z0G1,z,0.45181582013956184,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM14_L1U1V1Z0G1_all.pkl
+DBM14,L1U1V1Z0G1,drift_gain,1.5113483509398224,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM14_L1U1V1Z0G1_all.pkl
+DBM14,L1U1V1Z0G1,drift_offset,0.02799784000539008,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM14_L1U1V1Z0G1_all.pkl
+DBM14,L1U1V1Z0G1,fe_gamma,0.9129329747280576,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM14_L1U1V1Z0G1_all.pkl
+DBM14,L1U1V1Z0G1,leak_rate,1.020498631544167,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM14_L1U1V1Z0G1_all.pkl
+DBM14,L1U1V1Z0G1,time_constant,1.1139237275763225e-16,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM14_L1U1V1Z0G1_all.pkl
+DBM14,L1U1V1Z0G1,sv,1.2084686768398791,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM14_L1U1V1Z0G1_all.pkl
+DBM14,L1U1V1Z0G1,p_guess,0.15149658486045997,0.0,0.6,False,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM14_L1U1V1Z0G1_all.pkl
+DBM14,L1U1V1Z0G1,guess_bias,0.6465106317935749,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM14_L1U1V1Z0G1_all.pkl
+DBM14,L1U1V1Z0G1,guess_tau,0.17505389785594583,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM14_L1U1V1Z0G1_all.pkl
+DBM15,L1U1V1Z0G1,dt,0.001,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM15_L1U1V1Z0G1_all.pkl
+DBM15,L1U1V1Z0G1,variance,1.0,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM15_L1U1V1Z0G1_all.pkl
+DBM15,L1U1V1Z0G1,guess_t0,0.3,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM15_L1U1V1Z0G1_all.pkl
+DBM15,L1U1V1Z0G1,sz,0.0,0.0,0.9,True,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM15_L1U1V1Z0G1_all.pkl
+DBM15,L1U1V1Z0G1,ndt,0.11811790096642455,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM15_L1U1V1Z0G1_all.pkl
+DBM15,L1U1V1Z0G1,a,8.7251739259947,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM15_L1U1V1Z0G1_all.pkl
+DBM15,L1U1V1Z0G1,z,0.32715986730892255,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM15_L1U1V1Z0G1_all.pkl
+DBM15,L1U1V1Z0G1,drift_gain,1.9763758102599098,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM15_L1U1V1Z0G1_all.pkl
+DBM15,L1U1V1Z0G1,drift_offset,0.06127199286458751,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM15_L1U1V1Z0G1_all.pkl
+DBM15,L1U1V1Z0G1,fe_gamma,1.081529135790232,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM15_L1U1V1Z0G1_all.pkl
+DBM15,L1U1V1Z0G1,leak_rate,0.22492659161642514,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM15_L1U1V1Z0G1_all.pkl
+DBM15,L1U1V1Z0G1,time_constant,1.1102230246251565e-16,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM15_L1U1V1Z0G1_all.pkl
+DBM15,L1U1V1Z0G1,sv,2.814136147272891,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM15_L1U1V1Z0G1_all.pkl
+DBM15,L1U1V1Z0G1,p_guess,0.14273776557828677,0.0,0.6,False,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM15_L1U1V1Z0G1_all.pkl
+DBM15,L1U1V1Z0G1,guess_bias,0.7666673564464432,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM15_L1U1V1Z0G1_all.pkl
+DBM15,L1U1V1Z0G1,guess_tau,0.26136737712609565,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM15_L1U1V1Z0G1_all.pkl
+DBM5,L1U1V1Z0G1,dt,0.001,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM5_L1U1V1Z0G1_all.pkl
+DBM5,L1U1V1Z0G1,variance,1.0,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM5_L1U1V1Z0G1_all.pkl
+DBM5,L1U1V1Z0G1,guess_t0,0.3,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM5_L1U1V1Z0G1_all.pkl
+DBM5,L1U1V1Z0G1,sz,0.0,0.0,0.9,True,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM5_L1U1V1Z0G1_all.pkl
+DBM5,L1U1V1Z0G1,ndt,0.5086706565051856,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM5_L1U1V1Z0G1_all.pkl
+DBM5,L1U1V1Z0G1,a,4.0374127279773395,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM5_L1U1V1Z0G1_all.pkl
+DBM5,L1U1V1Z0G1,z,0.4425359593543686,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM5_L1U1V1Z0G1_all.pkl
+DBM5,L1U1V1Z0G1,drift_gain,2.9405611191220533,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM5_L1U1V1Z0G1_all.pkl
+DBM5,L1U1V1Z0G1,drift_offset,0.12885708139106267,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM5_L1U1V1Z0G1_all.pkl
+DBM5,L1U1V1Z0G1,fe_gamma,0.98077423690286,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM5_L1U1V1Z0G1_all.pkl
+DBM5,L1U1V1Z0G1,leak_rate,1.4543365255342828,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM5_L1U1V1Z0G1_all.pkl
+DBM5,L1U1V1Z0G1,time_constant,0.025474818053970068,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM5_L1U1V1Z0G1_all.pkl
+DBM5,L1U1V1Z0G1,sv,2.6936268591282504,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM5_L1U1V1Z0G1_all.pkl
+DBM5,L1U1V1Z0G1,p_guess,0.248184056518663,0.0,0.6,False,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM5_L1U1V1Z0G1_all.pkl
+DBM5,L1U1V1Z0G1,guess_bias,0.5561537443780278,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM5_L1U1V1Z0G1_all.pkl
+DBM5,L1U1V1Z0G1,guess_tau,0.2811200078611547,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM5_L1U1V1Z0G1_all.pkl
+DBM6,L1U1V1Z0G1,dt,0.001,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM6_L1U1V1Z0G1_all.pkl
+DBM6,L1U1V1Z0G1,variance,1.0,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM6_L1U1V1Z0G1_all.pkl
+DBM6,L1U1V1Z0G1,guess_t0,0.3,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM6_L1U1V1Z0G1_all.pkl
+DBM6,L1U1V1Z0G1,sz,0.0,0.0,0.9,True,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM6_L1U1V1Z0G1_all.pkl
+DBM6,L1U1V1Z0G1,ndt,0.21644881249963188,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM6_L1U1V1Z0G1_all.pkl
+DBM6,L1U1V1Z0G1,a,3.9212284843839154,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM6_L1U1V1Z0G1_all.pkl
+DBM6,L1U1V1Z0G1,z,0.4136176159923737,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM6_L1U1V1Z0G1_all.pkl
+DBM6,L1U1V1Z0G1,drift_gain,1.7336558663764023,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM6_L1U1V1Z0G1_all.pkl
+DBM6,L1U1V1Z0G1,drift_offset,0.24372531407109932,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM6_L1U1V1Z0G1_all.pkl
+DBM6,L1U1V1Z0G1,fe_gamma,0.678894605594773,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM6_L1U1V1Z0G1_all.pkl
+DBM6,L1U1V1Z0G1,leak_rate,5.859375e-05,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM6_L1U1V1Z0G1_all.pkl
+DBM6,L1U1V1Z0G1,time_constant,-0.014427033798290467,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM6_L1U1V1Z0G1_all.pkl
+DBM6,L1U1V1Z0G1,sv,1.1004027328011596,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM6_L1U1V1Z0G1_all.pkl
+DBM6,L1U1V1Z0G1,p_guess,0.20063329797135843,0.0,0.6,False,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM6_L1U1V1Z0G1_all.pkl
+DBM6,L1U1V1Z0G1,guess_bias,0.6545135092388319,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM6_L1U1V1Z0G1_all.pkl
+DBM6,L1U1V1Z0G1,guess_tau,0.2815106943087161,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM6_L1U1V1Z0G1_all.pkl
+PSUIM10,L1U1V1Z0G1,dt,0.001,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM10_L1U1V1Z0G1_all.pkl
+PSUIM10,L1U1V1Z0G1,variance,1.0,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM10_L1U1V1Z0G1_all.pkl
+PSUIM10,L1U1V1Z0G1,guess_t0,0.3,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM10_L1U1V1Z0G1_all.pkl
+PSUIM10,L1U1V1Z0G1,sz,0.0,0.0,0.9,True,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM10_L1U1V1Z0G1_all.pkl
+PSUIM10,L1U1V1Z0G1,ndt,0.4696319927090884,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM10_L1U1V1Z0G1_all.pkl
+PSUIM10,L1U1V1Z0G1,a,8.107367550755056,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM10_L1U1V1Z0G1_all.pkl
+PSUIM10,L1U1V1Z0G1,z,0.6640485736104103,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM10_L1U1V1Z0G1_all.pkl
+PSUIM10,L1U1V1Z0G1,drift_gain,4.07986368417617,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM10_L1U1V1Z0G1_all.pkl
+PSUIM10,L1U1V1Z0G1,drift_offset,0.37656370108702425,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM10_L1U1V1Z0G1_all.pkl
+PSUIM10,L1U1V1Z0G1,fe_gamma,1.1498860431863591,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM10_L1U1V1Z0G1_all.pkl
+PSUIM10,L1U1V1Z0G1,leak_rate,0.35772683238135894,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM10_L1U1V1Z0G1_all.pkl
+PSUIM10,L1U1V1Z0G1,time_constant,1.1107650580528761e-16,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM10_L1U1V1Z0G1_all.pkl
+PSUIM10,L1U1V1Z0G1,sv,2.9127301091545985,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM10_L1U1V1Z0G1_all.pkl
+PSUIM10,L1U1V1Z0G1,p_guess,0.07784131432460283,0.0,0.6,False,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM10_L1U1V1Z0G1_all.pkl
+PSUIM10,L1U1V1Z0G1,guess_bias,0.5096924258068514,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM10_L1U1V1Z0G1_all.pkl
+PSUIM10,L1U1V1Z0G1,guess_tau,0.06846038309181307,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM10_L1U1V1Z0G1_all.pkl
+PSUIM5,L1U1V1Z0G1,dt,0.001,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM5_L1U1V1Z0G1_all.pkl
+PSUIM5,L1U1V1Z0G1,variance,1.0,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM5_L1U1V1Z0G1_all.pkl
+PSUIM5,L1U1V1Z0G1,guess_t0,0.3,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM5_L1U1V1Z0G1_all.pkl
+PSUIM5,L1U1V1Z0G1,sz,0.0,0.0,0.9,True,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM5_L1U1V1Z0G1_all.pkl
+PSUIM5,L1U1V1Z0G1,ndt,0.33949655584759614,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM5_L1U1V1Z0G1_all.pkl
+PSUIM5,L1U1V1Z0G1,a,4.545070934776764,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM5_L1U1V1Z0G1_all.pkl
+PSUIM5,L1U1V1Z0G1,z,0.6046418656384867,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM5_L1U1V1Z0G1_all.pkl
+PSUIM5,L1U1V1Z0G1,drift_gain,2.8588697842678825,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM5_L1U1V1Z0G1_all.pkl
+PSUIM5,L1U1V1Z0G1,drift_offset,-0.39402715661967114,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM5_L1U1V1Z0G1_all.pkl
+PSUIM5,L1U1V1Z0G1,fe_gamma,0.725804735995533,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM5_L1U1V1Z0G1_all.pkl
+PSUIM5,L1U1V1Z0G1,leak_rate,1.2767399474365826,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM5_L1U1V1Z0G1_all.pkl
+PSUIM5,L1U1V1Z0G1,time_constant,0.18773810841892688,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM5_L1U1V1Z0G1_all.pkl
+PSUIM5,L1U1V1Z0G1,sv,1.7818844130741032,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM5_L1U1V1Z0G1_all.pkl
+PSUIM5,L1U1V1Z0G1,p_guess,0.10141366031484336,0.0,0.6,False,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM5_L1U1V1Z0G1_all.pkl
+PSUIM5,L1U1V1Z0G1,guess_bias,0.4326862813680482,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM5_L1U1V1Z0G1_all.pkl
+PSUIM5,L1U1V1Z0G1,guess_tau,0.23645299245903062,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM5_L1U1V1Z0G1_all.pkl
+PSUIM6,L1U1V1Z0G1,dt,0.001,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM6_L1U1V1Z0G1_all.pkl
+PSUIM6,L1U1V1Z0G1,variance,1.0,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM6_L1U1V1Z0G1_all.pkl
+PSUIM6,L1U1V1Z0G1,guess_t0,0.3,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM6_L1U1V1Z0G1_all.pkl
+PSUIM6,L1U1V1Z0G1,sz,0.0,0.0,0.9,True,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM6_L1U1V1Z0G1_all.pkl
+PSUIM6,L1U1V1Z0G1,ndt,0.2806300211358529,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM6_L1U1V1Z0G1_all.pkl
+PSUIM6,L1U1V1Z0G1,a,3.853418128181127,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM6_L1U1V1Z0G1_all.pkl
+PSUIM6,L1U1V1Z0G1,z,0.7234064348440651,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM6_L1U1V1Z0G1_all.pkl
+PSUIM6,L1U1V1Z0G1,drift_gain,2.795691282693463,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM6_L1U1V1Z0G1_all.pkl
+PSUIM6,L1U1V1Z0G1,drift_offset,-0.8352533093946857,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM6_L1U1V1Z0G1_all.pkl
+PSUIM6,L1U1V1Z0G1,fe_gamma,0.6520214386047027,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM6_L1U1V1Z0G1_all.pkl
+PSUIM6,L1U1V1Z0G1,leak_rate,1.3112401731483736,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM6_L1U1V1Z0G1_all.pkl
+PSUIM6,L1U1V1Z0G1,time_constant,0.07542114743605205,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM6_L1U1V1Z0G1_all.pkl
+PSUIM6,L1U1V1Z0G1,sv,1.6568594173888518,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM6_L1U1V1Z0G1_all.pkl
+PSUIM6,L1U1V1Z0G1,p_guess,0.08719773959262914,0.0,0.6,False,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM6_L1U1V1Z0G1_all.pkl
+PSUIM6,L1U1V1Z0G1,guess_bias,0.290711338595644,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM6_L1U1V1Z0G1_all.pkl
+PSUIM6,L1U1V1Z0G1,guess_tau,0.29010851692824213,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM6_L1U1V1Z0G1_all.pkl
+PSUIM7,L1U1V1Z0G1,dt,0.001,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM7_L1U1V1Z0G1_all.pkl
+PSUIM7,L1U1V1Z0G1,variance,1.0,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM7_L1U1V1Z0G1_all.pkl
+PSUIM7,L1U1V1Z0G1,guess_t0,0.3,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM7_L1U1V1Z0G1_all.pkl
+PSUIM7,L1U1V1Z0G1,sz,0.0,0.0,0.9,True,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM7_L1U1V1Z0G1_all.pkl
+PSUIM7,L1U1V1Z0G1,ndt,0.32853393244621776,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM7_L1U1V1Z0G1_all.pkl
+PSUIM7,L1U1V1Z0G1,a,4.053539271303566,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM7_L1U1V1Z0G1_all.pkl
+PSUIM7,L1U1V1Z0G1,z,0.6183444354696959,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM7_L1U1V1Z0G1_all.pkl
+PSUIM7,L1U1V1Z0G1,drift_gain,4.8784668655338725,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM7_L1U1V1Z0G1_all.pkl
+PSUIM7,L1U1V1Z0G1,drift_offset,0.5825060086437435,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM7_L1U1V1Z0G1_all.pkl
+PSUIM7,L1U1V1Z0G1,fe_gamma,0.6758203222165169,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM7_L1U1V1Z0G1_all.pkl
+PSUIM7,L1U1V1Z0G1,leak_rate,0.7191663956057919,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM7_L1U1V1Z0G1_all.pkl
+PSUIM7,L1U1V1Z0G1,time_constant,0.06793124368432657,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM7_L1U1V1Z0G1_all.pkl
+PSUIM7,L1U1V1Z0G1,sv,2.8087367812159973,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM7_L1U1V1Z0G1_all.pkl
+PSUIM7,L1U1V1Z0G1,p_guess,0.24855367149155533,0.0,0.6,False,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM7_L1U1V1Z0G1_all.pkl
+PSUIM7,L1U1V1Z0G1,guess_bias,0.4223999069806108,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM7_L1U1V1Z0G1_all.pkl
+PSUIM7,L1U1V1Z0G1,guess_tau,0.23694055061532698,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM7_L1U1V1Z0G1_all.pkl
+DBM12,L1U1V1Z1G1,dt,0.001,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM12_L1U1V1Z1G1_all.pkl
+DBM12,L1U1V1Z1G1,variance,1.0,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM12_L1U1V1Z1G1_all.pkl
+DBM12,L1U1V1Z1G1,guess_t0,0.3,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM12_L1U1V1Z1G1_all.pkl
+DBM12,L1U1V1Z1G1,ndt,0.2013288192197596,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM12_L1U1V1Z1G1_all.pkl
+DBM12,L1U1V1Z1G1,a,5.289470245193197,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM12_L1U1V1Z1G1_all.pkl
+DBM12,L1U1V1Z1G1,z,0.24566541204704184,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM12_L1U1V1Z1G1_all.pkl
+DBM12,L1U1V1Z1G1,drift_gain,3.1630323697086187,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM12_L1U1V1Z1G1_all.pkl
+DBM12,L1U1V1Z1G1,drift_offset,0.5611974415664762,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM12_L1U1V1Z1G1_all.pkl
+DBM12,L1U1V1Z1G1,fe_gamma,0.7819061528855902,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM12_L1U1V1Z1G1_all.pkl
+DBM12,L1U1V1Z1G1,leak_rate,0.44768808569311513,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM12_L1U1V1Z1G1_all.pkl
+DBM12,L1U1V1Z1G1,time_constant,0.0016238693943720927,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM12_L1U1V1Z1G1_all.pkl
+DBM12,L1U1V1Z1G1,sv,2.9914156406027814,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM12_L1U1V1Z1G1_all.pkl
+DBM12,L1U1V1Z1G1,sz,0.0006199351232124063,0.0,0.9,True,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM12_L1U1V1Z1G1_all.pkl
+DBM12,L1U1V1Z1G1,p_guess,0.3522252892155315,0.0,0.6,False,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM12_L1U1V1Z1G1_all.pkl
+DBM12,L1U1V1Z1G1,guess_bias,0.6909276551699051,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM12_L1U1V1Z1G1_all.pkl
+DBM12,L1U1V1Z1G1,guess_tau,0.2780971744246321,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM12_L1U1V1Z1G1_all.pkl
+DBM13,L1U1V1Z1G1,dt,0.001,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM13_L1U1V1Z1G1_all.pkl
+DBM13,L1U1V1Z1G1,variance,1.0,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM13_L1U1V1Z1G1_all.pkl
+DBM13,L1U1V1Z1G1,guess_t0,0.3,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM13_L1U1V1Z1G1_all.pkl
+DBM13,L1U1V1Z1G1,ndt,0.41852591369612,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM13_L1U1V1Z1G1_all.pkl
+DBM13,L1U1V1Z1G1,a,3.979045605688476,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM13_L1U1V1Z1G1_all.pkl
+DBM13,L1U1V1Z1G1,z,0.336900631616614,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM13_L1U1V1Z1G1_all.pkl
+DBM13,L1U1V1Z1G1,drift_gain,2.118397215117046,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM13_L1U1V1Z1G1_all.pkl
+DBM13,L1U1V1Z1G1,drift_offset,0.4949960662840662,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM13_L1U1V1Z1G1_all.pkl
+DBM13,L1U1V1Z1G1,fe_gamma,1.2684728697347833,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM13_L1U1V1Z1G1_all.pkl
+DBM13,L1U1V1Z1G1,leak_rate,1.4395995036822984,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM13_L1U1V1Z1G1_all.pkl
+DBM13,L1U1V1Z1G1,time_constant,0.1815191727879335,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM13_L1U1V1Z1G1_all.pkl
+DBM13,L1U1V1Z1G1,sv,2.9381125412331808,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM13_L1U1V1Z1G1_all.pkl
+DBM13,L1U1V1Z1G1,sz,0.0,0.0,0.9,True,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM13_L1U1V1Z1G1_all.pkl
+DBM13,L1U1V1Z1G1,p_guess,0.25159454481469823,0.0,0.6,False,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM13_L1U1V1Z1G1_all.pkl
+DBM13,L1U1V1Z1G1,guess_bias,0.5026153654990658,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM13_L1U1V1Z1G1_all.pkl
+DBM13,L1U1V1Z1G1,guess_tau,0.19929055113701932,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM13_L1U1V1Z1G1_all.pkl
+DBM14,L1U1V1Z1G1,dt,0.001,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM14_L1U1V1Z1G1_all.pkl
+DBM14,L1U1V1Z1G1,variance,1.0,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM14_L1U1V1Z1G1_all.pkl
+DBM14,L1U1V1Z1G1,guess_t0,0.3,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM14_L1U1V1Z1G1_all.pkl
+DBM14,L1U1V1Z1G1,ndt,0.18387444275588485,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM14_L1U1V1Z1G1_all.pkl
+DBM14,L1U1V1Z1G1,a,5.271149318769217,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM14_L1U1V1Z1G1_all.pkl
+DBM14,L1U1V1Z1G1,z,0.43998348034360313,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM14_L1U1V1Z1G1_all.pkl
+DBM14,L1U1V1Z1G1,drift_gain,2.652376836500998,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM14_L1U1V1Z1G1_all.pkl
+DBM14,L1U1V1Z1G1,drift_offset,-0.10173566257948581,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM14_L1U1V1Z1G1_all.pkl
+DBM14,L1U1V1Z1G1,fe_gamma,0.8315508941471701,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM14_L1U1V1Z1G1_all.pkl
+DBM14,L1U1V1Z1G1,leak_rate,1.3158987328298934,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM14_L1U1V1Z1G1_all.pkl
+DBM14,L1U1V1Z1G1,time_constant,0.07995023197652196,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM14_L1U1V1Z1G1_all.pkl
+DBM14,L1U1V1Z1G1,sv,2.234611598167117,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM14_L1U1V1Z1G1_all.pkl
+DBM14,L1U1V1Z1G1,sz,1.0629131174342499e-05,0.0,0.9,True,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM14_L1U1V1Z1G1_all.pkl
+DBM14,L1U1V1Z1G1,p_guess,0.20454515747834506,0.0,0.6,False,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM14_L1U1V1Z1G1_all.pkl
+DBM14,L1U1V1Z1G1,guess_bias,0.5927187479987206,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM14_L1U1V1Z1G1_all.pkl
+DBM14,L1U1V1Z1G1,guess_tau,0.19628090263054698,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM14_L1U1V1Z1G1_all.pkl
+DBM15,L1U1V1Z1G1,dt,0.001,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM15_L1U1V1Z1G1_all.pkl
+DBM15,L1U1V1Z1G1,variance,1.0,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM15_L1U1V1Z1G1_all.pkl
+DBM15,L1U1V1Z1G1,guess_t0,0.3,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM15_L1U1V1Z1G1_all.pkl
+DBM15,L1U1V1Z1G1,ndt,0.20317661492560604,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM15_L1U1V1Z1G1_all.pkl
+DBM15,L1U1V1Z1G1,a,4.611390723127975,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM15_L1U1V1Z1G1_all.pkl
+DBM15,L1U1V1Z1G1,z,0.3731377278683277,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM15_L1U1V1Z1G1_all.pkl
+DBM15,L1U1V1Z1G1,drift_gain,1.4595004349480476,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM15_L1U1V1Z1G1_all.pkl
+DBM15,L1U1V1Z1G1,drift_offset,-0.07514683157387152,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM15_L1U1V1Z1G1_all.pkl
+DBM15,L1U1V1Z1G1,fe_gamma,0.8975208443635356,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM15_L1U1V1Z1G1_all.pkl
+DBM15,L1U1V1Z1G1,leak_rate,0.14746113755754903,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM15_L1U1V1Z1G1_all.pkl
+DBM15,L1U1V1Z1G1,time_constant,0.019411440000973314,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM15_L1U1V1Z1G1_all.pkl
+DBM15,L1U1V1Z1G1,sv,1.4827784348215922,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM15_L1U1V1Z1G1_all.pkl
+DBM15,L1U1V1Z1G1,sz,0.0007571753242299629,0.0,0.9,True,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM15_L1U1V1Z1G1_all.pkl
+DBM15,L1U1V1Z1G1,p_guess,0.16565485320385986,0.0,0.6,False,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM15_L1U1V1Z1G1_all.pkl
+DBM15,L1U1V1Z1G1,guess_bias,0.6172490248215292,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM15_L1U1V1Z1G1_all.pkl
+DBM15,L1U1V1Z1G1,guess_tau,0.24071043436713574,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM15_L1U1V1Z1G1_all.pkl
+DBM5,L1U1V1Z1G1,dt,0.001,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM5_L1U1V1Z1G1_all.pkl
+DBM5,L1U1V1Z1G1,variance,1.0,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM5_L1U1V1Z1G1_all.pkl
+DBM5,L1U1V1Z1G1,guess_t0,0.3,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM5_L1U1V1Z1G1_all.pkl
+DBM5,L1U1V1Z1G1,ndt,0.5067291552094182,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM5_L1U1V1Z1G1_all.pkl
+DBM5,L1U1V1Z1G1,a,3.9849942839574783,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM5_L1U1V1Z1G1_all.pkl
+DBM5,L1U1V1Z1G1,z,0.4458002017134134,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM5_L1U1V1Z1G1_all.pkl
+DBM5,L1U1V1Z1G1,drift_gain,2.936771754610744,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM5_L1U1V1Z1G1_all.pkl
+DBM5,L1U1V1Z1G1,drift_offset,0.09542041883805936,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM5_L1U1V1Z1G1_all.pkl
+DBM5,L1U1V1Z1G1,fe_gamma,0.9867158869266898,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM5_L1U1V1Z1G1_all.pkl
+DBM5,L1U1V1Z1G1,leak_rate,1.510364447224402,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM5_L1U1V1Z1G1_all.pkl
+DBM5,L1U1V1Z1G1,time_constant,0.026144048169119007,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM5_L1U1V1Z1G1_all.pkl
+DBM5,L1U1V1Z1G1,sv,2.670902979429446,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM5_L1U1V1Z1G1_all.pkl
+DBM5,L1U1V1Z1G1,sz,0.0014502150736430313,0.0,0.9,True,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM5_L1U1V1Z1G1_all.pkl
+DBM5,L1U1V1Z1G1,p_guess,0.24841516963517796,0.0,0.6,False,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM5_L1U1V1Z1G1_all.pkl
+DBM5,L1U1V1Z1G1,guess_bias,0.5586777431897918,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM5_L1U1V1Z1G1_all.pkl
+DBM5,L1U1V1Z1G1,guess_tau,0.2802033023838011,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM5_L1U1V1Z1G1_all.pkl
+DBM6,L1U1V1Z1G1,dt,0.001,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM6_L1U1V1Z1G1_all.pkl
+DBM6,L1U1V1Z1G1,variance,1.0,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM6_L1U1V1Z1G1_all.pkl
+DBM6,L1U1V1Z1G1,guess_t0,0.3,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM6_L1U1V1Z1G1_all.pkl
+DBM6,L1U1V1Z1G1,ndt,0.29610383076537894,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM6_L1U1V1Z1G1_all.pkl
+DBM6,L1U1V1Z1G1,a,5.667533727044406,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM6_L1U1V1Z1G1_all.pkl
+DBM6,L1U1V1Z1G1,z,0.37669062976678513,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM6_L1U1V1Z1G1_all.pkl
+DBM6,L1U1V1Z1G1,drift_gain,3.8577931115373456,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM6_L1U1V1Z1G1_all.pkl
+DBM6,L1U1V1Z1G1,drift_offset,1.0101304959985198,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM6_L1U1V1Z1G1_all.pkl
+DBM6,L1U1V1Z1G1,fe_gamma,0.8454793930476088,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM6_L1U1V1Z1G1_all.pkl
+DBM6,L1U1V1Z1G1,leak_rate,1.0587083959605645,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM6_L1U1V1Z1G1_all.pkl
+DBM6,L1U1V1Z1G1,time_constant,0.035785783546630645,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM6_L1U1V1Z1G1_all.pkl
+DBM6,L1U1V1Z1G1,sv,2.9015735011831465,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM6_L1U1V1Z1G1_all.pkl
+DBM6,L1U1V1Z1G1,sz,6.0546875e-05,0.0,0.9,True,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM6_L1U1V1Z1G1_all.pkl
+DBM6,L1U1V1Z1G1,p_guess,0.17251943236077455,0.0,0.6,False,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM6_L1U1V1Z1G1_all.pkl
+DBM6,L1U1V1Z1G1,guess_bias,0.6615891402613464,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM6_L1U1V1Z1G1_all.pkl
+DBM6,L1U1V1Z1G1,guess_tau,0.2816101384150048,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/DBM6_L1U1V1Z1G1_all.pkl
+PSUIM10,L1U1V1Z1G1,dt,0.001,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM10_L1U1V1Z1G1_all.pkl
+PSUIM10,L1U1V1Z1G1,variance,1.0,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM10_L1U1V1Z1G1_all.pkl
+PSUIM10,L1U1V1Z1G1,guess_t0,0.3,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM10_L1U1V1Z1G1_all.pkl
+PSUIM10,L1U1V1Z1G1,ndt,0.3668351400534199,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM10_L1U1V1Z1G1_all.pkl
+PSUIM10,L1U1V1Z1G1,a,9.033293264063502,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM10_L1U1V1Z1G1_all.pkl
+PSUIM10,L1U1V1Z1G1,z,0.6781627306272016,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM10_L1U1V1Z1G1_all.pkl
+PSUIM10,L1U1V1Z1G1,drift_gain,3.1910421460639595,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM10_L1U1V1Z1G1_all.pkl
+PSUIM10,L1U1V1Z1G1,drift_offset,0.5956777572699214,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM10_L1U1V1Z1G1_all.pkl
+PSUIM10,L1U1V1Z1G1,fe_gamma,0.7530442320322726,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM10_L1U1V1Z1G1_all.pkl
+PSUIM10,L1U1V1Z1G1,leak_rate,0.7928800064567162,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM10_L1U1V1Z1G1_all.pkl
+PSUIM10,L1U1V1Z1G1,time_constant,0.5668969561797395,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM10_L1U1V1Z1G1_all.pkl
+PSUIM10,L1U1V1Z1G1,sv,2.5420577495478183,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM10_L1U1V1Z1G1_all.pkl
+PSUIM10,L1U1V1Z1G1,sz,8.415031411075523e-07,0.0,0.9,True,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM10_L1U1V1Z1G1_all.pkl
+PSUIM10,L1U1V1Z1G1,p_guess,0.08282413055045393,0.0,0.6,False,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM10_L1U1V1Z1G1_all.pkl
+PSUIM10,L1U1V1Z1G1,guess_bias,0.4180810834733588,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM10_L1U1V1Z1G1_all.pkl
+PSUIM10,L1U1V1Z1G1,guess_tau,0.17546673228811033,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM10_L1U1V1Z1G1_all.pkl
+PSUIM5,L1U1V1Z1G1,dt,0.001,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM5_L1U1V1Z1G1_all.pkl
+PSUIM5,L1U1V1Z1G1,variance,1.0,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM5_L1U1V1Z1G1_all.pkl
+PSUIM5,L1U1V1Z1G1,guess_t0,0.3,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM5_L1U1V1Z1G1_all.pkl
+PSUIM5,L1U1V1Z1G1,ndt,0.3395122615092194,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM5_L1U1V1Z1G1_all.pkl
+PSUIM5,L1U1V1Z1G1,a,4.5448035022792315,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM5_L1U1V1Z1G1_all.pkl
+PSUIM5,L1U1V1Z1G1,z,0.6046503599668585,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM5_L1U1V1Z1G1_all.pkl
+PSUIM5,L1U1V1Z1G1,drift_gain,2.858801532261081,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM5_L1U1V1Z1G1_all.pkl
+PSUIM5,L1U1V1Z1G1,drift_offset,-0.3939436245778096,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM5_L1U1V1Z1G1_all.pkl
+PSUIM5,L1U1V1Z1G1,fe_gamma,0.725846858265183,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM5_L1U1V1Z1G1_all.pkl
+PSUIM5,L1U1V1Z1G1,leak_rate,1.2767836606997485,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM5_L1U1V1Z1G1_all.pkl
+PSUIM5,L1U1V1Z1G1,time_constant,0.18768791928240203,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM5_L1U1V1Z1G1_all.pkl
+PSUIM5,L1U1V1Z1G1,sv,1.781588501872302,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM5_L1U1V1Z1G1_all.pkl
+PSUIM5,L1U1V1Z1G1,sz,0.0,0.0,0.9,True,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM5_L1U1V1Z1G1_all.pkl
+PSUIM5,L1U1V1Z1G1,p_guess,0.10144755193369084,0.0,0.6,False,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM5_L1U1V1Z1G1_all.pkl
+PSUIM5,L1U1V1Z1G1,guess_bias,0.4321858306850237,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM5_L1U1V1Z1G1_all.pkl
+PSUIM5,L1U1V1Z1G1,guess_tau,0.23622098393355828,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM5_L1U1V1Z1G1_all.pkl
+PSUIM6,L1U1V1Z1G1,dt,0.001,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM6_L1U1V1Z1G1_all.pkl
+PSUIM6,L1U1V1Z1G1,variance,1.0,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM6_L1U1V1Z1G1_all.pkl
+PSUIM6,L1U1V1Z1G1,guess_t0,0.3,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM6_L1U1V1Z1G1_all.pkl
+PSUIM6,L1U1V1Z1G1,ndt,0.28070813195618116,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM6_L1U1V1Z1G1_all.pkl
+PSUIM6,L1U1V1Z1G1,a,3.853399856492514,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM6_L1U1V1Z1G1_all.pkl
+PSUIM6,L1U1V1Z1G1,z,0.7234317035794688,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM6_L1U1V1Z1G1_all.pkl
+PSUIM6,L1U1V1Z1G1,drift_gain,2.7971219585862683,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM6_L1U1V1Z1G1_all.pkl
+PSUIM6,L1U1V1Z1G1,drift_offset,-0.835181048218101,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM6_L1U1V1Z1G1_all.pkl
+PSUIM6,L1U1V1Z1G1,fe_gamma,0.6523944443948477,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM6_L1U1V1Z1G1_all.pkl
+PSUIM6,L1U1V1Z1G1,leak_rate,1.311468380059404,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM6_L1U1V1Z1G1_all.pkl
+PSUIM6,L1U1V1Z1G1,time_constant,0.07553076886096398,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM6_L1U1V1Z1G1_all.pkl
+PSUIM6,L1U1V1Z1G1,sv,1.6565053321211738,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM6_L1U1V1Z1G1_all.pkl
+PSUIM6,L1U1V1Z1G1,sz,1.4847166969755244e-06,0.0,0.9,True,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM6_L1U1V1Z1G1_all.pkl
+PSUIM6,L1U1V1Z1G1,p_guess,0.08716944000315152,0.0,0.6,False,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM6_L1U1V1Z1G1_all.pkl
+PSUIM6,L1U1V1Z1G1,guess_bias,0.2906827044494098,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM6_L1U1V1Z1G1_all.pkl
+PSUIM6,L1U1V1Z1G1,guess_tau,0.2901370269354404,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM6_L1U1V1Z1G1_all.pkl
+PSUIM7,L1U1V1Z1G1,dt,0.001,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM7_L1U1V1Z1G1_all.pkl
+PSUIM7,L1U1V1Z1G1,variance,1.0,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM7_L1U1V1Z1G1_all.pkl
+PSUIM7,L1U1V1Z1G1,guess_t0,0.3,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM7_L1U1V1Z1G1_all.pkl
+PSUIM7,L1U1V1Z1G1,ndt,0.3285319298724507,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM7_L1U1V1Z1G1_all.pkl
+PSUIM7,L1U1V1Z1G1,a,4.053536243761151,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM7_L1U1V1Z1G1_all.pkl
+PSUIM7,L1U1V1Z1G1,z,0.618346323539065,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM7_L1U1V1Z1G1_all.pkl
+PSUIM7,L1U1V1Z1G1,drift_gain,4.878596492573289,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM7_L1U1V1Z1G1_all.pkl
+PSUIM7,L1U1V1Z1G1,drift_offset,0.582442827707417,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM7_L1U1V1Z1G1_all.pkl
+PSUIM7,L1U1V1Z1G1,fe_gamma,0.6758115448349226,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM7_L1U1V1Z1G1_all.pkl
+PSUIM7,L1U1V1Z1G1,leak_rate,0.7192215809096725,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM7_L1U1V1Z1G1_all.pkl
+PSUIM7,L1U1V1Z1G1,time_constant,0.06793633186900096,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM7_L1U1V1Z1G1_all.pkl
+PSUIM7,L1U1V1Z1G1,sv,2.8087531207623933,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM7_L1U1V1Z1G1_all.pkl
+PSUIM7,L1U1V1Z1G1,sz,5.146746912359494e-07,0.0,0.9,True,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM7_L1U1V1Z1G1_all.pkl
+PSUIM7,L1U1V1Z1G1,p_guess,0.2485710982227013,0.0,0.6,False,False,within 1% of range,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM7_L1U1V1Z1G1_all.pkl
+PSUIM7,L1U1V1Z1G1,guess_bias,0.4224265591515992,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM7_L1U1V1Z1G1_all.pkl
+PSUIM7,L1U1V1Z1G1,guess_tau,0.23694486380850766,,,False,False,not audited here,/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1/PSUIM7_L1U1V1Z1G1_all.pkl

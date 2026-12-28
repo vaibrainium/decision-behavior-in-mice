@@ -1,0 +1,71 @@
+{
+  "common_settings": {
+    "cv_splits": [
+      "cv0",
+      "cv1",
+      "cv2",
+      "cv3",
+      "cv4"
+    ],
+    "front_end": "power",
+    "guess_model": "fast_only",
+    "heldout_seed": 12345,
+    "likelihood": {
+      "include_censored": false,
+      "method": "qmle_censored",
+      "nbins": 9,
+      "rt_nllh_weight": 1.0
+    },
+    "n_reps": 15,
+    "optimizer": {
+      "atol": 1.0,
+      "max_iterations": 1000,
+      "seed": 0,
+      "tol": 0.0
+    },
+    "responded_only": true,
+    "sz_fixed": 0.0,
+    "sz_free_bounds": [
+      0.0,
+      0.9
+    ]
+  },
+  "fit_folder": "/mnt/data/processed/ddm/fits_fast_error_sz_2026-12-22_v1",
+  "git_commit_at_summary": "4b579df62c9fb665d553fab30d7dc45f3f609e65",
+  "joint_input": "/mnt/data/processed/ddm/ddm_inputs_global_ucla_nofreeze.npz",
+  "joint_input_sha256": "dd1563d743656317ac611a7b041b199e05c1852adb544e2f916c757b1c496cd5",
+  "joint_trials_across_mice": 25493,
+  "missing_full_fit_paths": [],
+  "n_complete": 120,
+  "n_expected": 120,
+  "paired_summary": {
+    "bca95_high": 0.0008680895082133459,
+    "bca95_low": -0.0035336819443016077,
+    "bootstrap_reps": 20000,
+    "bootstrap_seed": 20261222,
+    "cohen_dz": -0.3701202452231693,
+    "definition": "free-sz minus fixed-sz held-out log score in bits/trial; positive favors free sz",
+    "mean": -0.0013910196210623837,
+    "median": -0.0005860107109745272,
+    "mice_favoring_free_sz": 5,
+    "mice_tied": 0,
+    "n_mice": 10,
+    "paired_t95_high": 0.0012974998672251725,
+    "paired_t95_low": -0.00407953910934994,
+    "percentile95_high": 0.0008261134910402035,
+    "percentile95_low": -0.003569028948547349,
+    "sd": 0.0037582910932733456
+  },
+  "splits": [
+    "cv0",
+    "cv1",
+    "cv2",
+    "cv3",
+    "cv4",
+    "all"
+  ],
+  "variants": [
+    "L1U1V1Z0G1",
+    "L1U1V1Z1G1"
+  ]
+}
